@@ -1,8 +1,22 @@
+# Global
+.DS_Store
+.env
+
+# Swift / Vapor
 .build/
 .swiftpm/
 Packages/
 DerivedData/
-.env
+
+# Xcode
 *.xcodeproj
-.DS_Store
-.vscode/
+*.xcworkspace
+ 
+ # vscode
+ .vscode/
+
+# Node (future-proofing)
+node_modules/
+
+# Misc
+coverage/
