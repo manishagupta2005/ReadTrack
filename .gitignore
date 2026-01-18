@@ -14,7 +14,6 @@ DerivedData/
  
  # vscode
 .vscode/
-.vscode
 
 # Node (future-proofing)
 node_modules/
