@@ -7,10 +7,20 @@ on:
     branches: [ "master" ]
 
 jobs:
+  
   backend-tests:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Debug root
+        run: |
+          pwd
+          ls -la
+
+      - name: Debug backend dir
+        run: |
+          ls -la backend
+
       - name: Checkout code
         uses: actions/checkout@v4
 
