@@ -7,19 +7,26 @@ on:
     branches: [ "master" ]
 
 jobs:
-  
   backend-tests:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show repo layout
+        run: |
+          pwd
+          ls -la
+          ls -la backend
 
       - name: Build backend
         run: |
           cd backend
+          swift --version
           swift build --build-tests
 
       - name: Run backend tests
         run: |
           cd backend
           swift test
-
