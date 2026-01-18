@@ -12,25 +12,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Debug root
-        run: |
-          pwd
-          ls -la
-
-      - name: Debug backend dir
-        run: |
-          ls -la backend
-
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Verify Swift version
-        run: swift --version
 
       - name: Build backend
-        run: swift build --build-tests
-        working-directory: backend
+        run: |
+          cd backend
+          swift build --build-tests
 
       - name: Run backend tests
-        run: swift test
-        working-directory: backend
+        run: |
+          cd backend
+          swift test
+
