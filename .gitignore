@@ -13,7 +13,8 @@ DerivedData/
 *.xcworkspace
  
  # vscode
- .vscode/
+.vscode/
+.vscode
 
 # Node (future-proofing)
 node_modules/
