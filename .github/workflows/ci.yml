@@ -14,10 +14,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Swift
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "5.8"
+      - name: Verify Swift version
+        run: swift --version
 
       - name: Build backend
         run: swift build --build-tests
