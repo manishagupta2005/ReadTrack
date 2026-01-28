@@ -2,18 +2,35 @@
 //  ContentView.swift
 //  schematic
 //
-//  Created by GU on 19/01/26.
+//  Created by Manisha on 28/01/26.
 //
 
 import SwiftUI
 
 struct ContentView: View {
+
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            TabView {
+                Tab("Chat", systemImage: "person.2.fill") {
+              
+                }
+                .badge(2)
+                
+                
+                Tab("Canvas", systemImage: "pencil") {
+                
+                }
+                
+                
+                Tab("Learn", systemImage: "book.pages.fill") {
+                }
+                .badge("!")
+                
+                Tab("For You", systemImage: "star.fill") {
+                }
+                
+            }
         }
         .padding()
     }
