@@ -8,37 +8,50 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var isCanvas: Bool = false
+    @State private var selectedTab: Int = 0
+    @State private var isCanvasOverlayActive: Bool = false
     var body: some View {
-        VStack {
-            TabView {
-                Tab("Discussion", systemImage: "person.2.fill") {
-                    // Provide valid content for the tab
-                    Text("Discussion")
-                }
-                .badge(2)
-
-                Tab("Canvas", systemImage: "pencil") {
-                    NavigationStack {
-                        CanvasView()
+        ZStack {
+            TabView(selection: $selectedTab) {
+                Text("Discussion")
+                    .tabItem {
+                        Label("Discussion", systemImage: "person.2.fill")
                     }
-                    // Update state in a lifecycle-safe way
-                    .onAppear { isCanvas = true }
-                    .onDisappear { isCanvas = false }
-                }
+                    .badge(2)
+                    .tag(0)
 
-                Tab("Learn", systemImage: "book.pages.fill") {
-                    Text("Learn")
+                NavigationStack {
+                    NavigationLink("canvas") {
+                        CanvasView()
+                            .onAppear { isCanvasOverlayActive = true }
+                            .onDisappear { isCanvasOverlayActive = false }
+                    }
                 }
-                .badge("!")
+                .tabItem {
+                    Label("Canvas", systemImage: "pencil")
+                }
+                .tag(1)
+                
 
-                Tab("For You", systemImage: "star.fill") {
-                    Text("For You")
-                }
+                Text("Learn")
+                    .tabItem {
+                        Label("Learn", systemImage: "book.pages.fill")
+                    }
+                    .badge("!")
+                    .tag(2)
+
+                Text("For You")
+                    .tabItem {
+                        Label("For You", systemImage: "star.fill")
+                    }
+                    .tag(3)
             }
-            .opacity(isCanvas ? 0 : 1)
+            .opacity(isCanvasOverlayActive ? 0 : 1)
+
+            if isCanvasOverlayActive {
+                CanvasView()
+            }
         }
-        .padding()
     }
 }
 
