@@ -13,12 +13,14 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             TabView(selection: $selectedTab) {
-                Text("Discussion")
-                    .tabItem {
-                        Label("Discussion", systemImage: "person.2.fill")
+                Tab("Discussion", systemImage: "person.2.fill") {
+                    // Provide valid content for the tab
+                    NavigationStack{
+                        CommunityFeedView()
                     }
-                    .badge(2)
-                    .tag(0)
+                }
+                .badge(2)
+                .tag(0)
 
                 NavigationStack {
                     NavigationLink("canvas") {
