@@ -8,13 +8,18 @@
 import SwiftUI
 import PencilKit
 
-struct DrawingCanvas: UIViewRepresentable {
+struct ScribbleView: UIViewRepresentable {
     @Binding var canvasView: PKCanvasView
     var toolPicker: PKToolPicker
     var colorScheme: ColorScheme
 
     func makeUIView(context: Context) -> PKCanvasView {
-        canvasView.drawingPolicy = .anyInput // Allows touch and Apple Pencil
+        // Allows touch and Apple Pencil
+        canvasView.drawingPolicy = .anyInput
+        
+        // don't comment it as it makes background usable instead of pure black one
+        canvasView.isOpaque = false
+        canvasView.backgroundColor = .clear
         
         // Connect the tool picker to the canvas
         toolPicker.addObserver(canvasView)
@@ -39,31 +44,4 @@ struct DrawingCanvas: UIViewRepresentable {
     }
 }
 
-
-struct MainDrawingView: View {
-    @Environment(\.colorScheme) private var colorScheme
-    @State private var toolPicker = PKToolPicker()
-    @State private var canvasView = PKCanvasView()
-    @State private var showOptions = false
-
-    var body: some View {
-        ZStack(alignment: .topTrailing) {
-            DrawingCanvas(canvasView: $canvasView, toolPicker: toolPicker, colorScheme: colorScheme)
-                .ignoresSafeArea()
-
-            Button("Options") {
-                showOptions = true
-            }
-            .padding()
-            .buttonStyle(.borderedProminent)
-        }
-        .onChange(of: colorScheme) { _, newScheme in
-            let pickerStyle: UIUserInterfaceStyle = (newScheme == .dark) ? .dark : .light
-            toolPicker.overrideUserInterfaceStyle = pickerStyle
-        }
-    }
-}
-
-#Preview {
-    MainDrawingView()
-}
+// no need for preview here, I can directly add this to main preview of canvas

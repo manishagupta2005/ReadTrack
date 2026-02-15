@@ -20,11 +20,6 @@ struct InfiniteCanvasView: View {
             ZStack {
                 // Grid background for infinite canvas feel
                 GridPatternView(offset: offset, scale: scale)
-
-                // Main canvas content
-                CanvasContentView()
-                    .offset(offset)
-                    .scaleEffect(scale)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(uiColor: .systemBackground))
@@ -90,16 +85,6 @@ struct GridPatternView: View {
             }
 
             context.stroke(Path(), with: .color(.clear))
-        }
-    }
-}
-
-struct CanvasContentView: View {
-    var body: some View {
-        ZStack {
-            Text("Infinite Canvas")
-                .font(.largeTitle)
-                .foregroundColor(.secondary)
         }
     }
 }

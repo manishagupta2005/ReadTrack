@@ -9,8 +9,10 @@ Packages/
 DerivedData/
 
 #XCode
-project.xcworkspace/
-xcuserdata/*
+# project.xcworkspace/
+# xcuserdata/*
+xcuserdata/
+*.xcuserstate
 
 
 # vscode

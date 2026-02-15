@@ -1,7 +1,14 @@
 import SwiftUI
 
 struct BottomBarView: View {
+    
     @Binding var isCheckVisible: Bool
+    @Binding var isScribbleMode: Bool
+    @Binding var isTextBoxMode: Bool
+    @Binding var isSnippetMode: Bool
+    @Binding var isElementsMode: Bool
+    @Binding var isSessionChatMode: Bool
+    
     var body: some View {
         HStack {
             Button {
@@ -19,7 +26,7 @@ struct BottomBarView: View {
             HStack(spacing: 10) {
                 Button {
                     isCheckVisible = true
-                    print("Character box tapped")
+                    isTextBoxMode = true
                 } label: {
                     Image(systemName: "character.textbox")
                         .font(.title2)
@@ -27,7 +34,7 @@ struct BottomBarView: View {
 
                 Button {
                     isCheckVisible = true
-                    print("code snippet tapped")
+                    isSnippetMode = true
                 } label: {
                     Image(systemName: "chevron.left.forwardslash.chevron.right")
                         .font(.title2)
@@ -35,7 +42,7 @@ struct BottomBarView: View {
 
                 Button {
                     isCheckVisible = true
-                    print("elements tapped")
+                    isElementsMode = true
                 } label: {
                     Image(systemName: "square.on.circle")
                         .font(.title2)
@@ -43,7 +50,7 @@ struct BottomBarView: View {
 
                 Button {
                     isCheckVisible = true
-                    print("Draw tapped")
+                    isScribbleMode = true
                 } label: {
                     Image(systemName: "pencil.and.scribble")
                         .font(.title2)
@@ -59,7 +66,7 @@ struct BottomBarView: View {
 
             Button {
                 isCheckVisible = true
-                print("session tapped")
+                isSessionChatMode = true
             } label: {
                 Image(systemName: "message.badge.waveform")
                     .font(.title2)
@@ -72,3 +79,4 @@ struct BottomBarView: View {
         .tint(.primary)
     }
 }
+

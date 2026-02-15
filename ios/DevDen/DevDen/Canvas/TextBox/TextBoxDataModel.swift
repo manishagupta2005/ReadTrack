@@ -8,8 +8,9 @@
 import Foundation
 import SwiftUI
 
+// MARK: - Data Model
 struct CanvasTextBox: Identifiable {
-    let id =  UUID()
+    let id = UUID()
     var attributedText: AttributedString
     var position: CGPoint
     var size: CGSize
