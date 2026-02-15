@@ -7,8 +7,13 @@
 .swiftpm/
 Packages/
 DerivedData/
- 
- # vscode
+
+#XCode
+project.xcworkspace/
+xcuserdata/*
+
+
+# vscode
 .vscode/
 
 # Node (future-proofing)
