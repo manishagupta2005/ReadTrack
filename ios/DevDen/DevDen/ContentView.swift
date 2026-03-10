@@ -35,7 +35,8 @@ struct ContentView: View {
                 .tag(1)
                 
 
-                Text("Learn")
+//                SplashScreenView()
+                ResourcesView()
                     .tabItem {
                         Label("Learn", systemImage: "book.pages.fill")
                     }
