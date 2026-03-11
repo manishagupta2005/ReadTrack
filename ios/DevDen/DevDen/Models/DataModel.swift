@@ -19,6 +19,7 @@ struct User: Codable, Identifiable {
     var status: String
     var createdAt: Date
     var updatedAt: Date
+    
 }
 
 
@@ -142,6 +143,7 @@ struct PostModel: Codable, Identifiable {
     var authorId: String
     var communityId: String?
     
+    
     var title: String
     var description: String
     var mediaURL: String?
@@ -154,6 +156,8 @@ struct PostModel: Codable, Identifiable {
     
     var createdAt: Date
     var updatedAt: Date?
+    
+    var type: String
 }
 
 
@@ -191,20 +195,20 @@ struct PostVote: Codable, Identifiable {
 
 // MARK: - Comment
 
-struct Comment: Codable, Identifiable {
-    let id: String
-    var postId: String
-    var authorId: String
-    
-    var parentCommentId: String?
-    
-    var content: String
-    
-    var likes: Int
-    
-    var createdAt: Date
-    var updatedAt: Date?
-}
+//struct Comment: Codable, Identifiable {
+//    let id: UUID
+//    var postId: String
+//    var authorId: String
+//    
+//    var parentCommentId: String?
+//    
+//    var content: String
+//    
+//    var likes: Int
+//    
+//    var createdAt: Date
+//    var updatedAt: Date?
+//}
 
 
 // MARK: - Comment Like
