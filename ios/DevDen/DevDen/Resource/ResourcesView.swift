@@ -13,26 +13,26 @@ struct ResourcesView: View {
     
     var body: some View {
         
-        NavigationStack {
+//        NavigationStack {
 
                 
-                ScrollView(showsIndicators: false) {
+                ScrollView() {
                     
                     VStack(alignment: .leading, spacing: 24) {
                         
                        
                         
-                        Text("Resources")
-                            .font(.system(size: 34, weight: .bold))
-                            .foregroundColor(.white)
-                        
+//                        Text("Resources")
+//                            .font(.system(size: 34, weight: .bold))
+//                            .foregroundColor(.white)
+//                        
                         HStack {
                             
                             Image(systemName: "magnifyingglass")
                                 .foregroundColor(.gray)
                             
                             TextField("Search Topics", text: .constant(""))
-                                .foregroundColor(.white)
+//                                .foregroundColor(.white)
                             
                             Spacer()
                             
@@ -43,12 +43,7 @@ struct ResourcesView: View {
                         .frame(height: 52)
                         .glassEffect(.clear.interactive(true),
                                      in: RoundedRectangle(cornerRadius: 26))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 26)
-                                .stroke(Color.white.opacity(0.1), lineWidth: 0.5)
-                        )
-                        
-                        
+
                         VStack(spacing: 0) {
                             
                             TopicCard(
@@ -117,9 +112,10 @@ struct ResourcesView: View {
                     }
                     .padding(.horizontal, 24)
                     .padding(.top, 10)
-                }
+//                }
             
-        }
+                }
+                .navigationTitle("Learn")
     }
 }
 

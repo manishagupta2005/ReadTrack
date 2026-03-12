@@ -5,14 +5,16 @@
 //  Created by Kartik Kaushik on 10/02/26.
 //
 
-import SwiftUI
 import PencilKit
+import SwiftUI
 
 struct CanvasView: View {
     // MARK: Declarations
-    
+
     // TopBarView Checkmark
     @State private var isTopBarCheckVisible = false
+    // @Binding var isCheckVisible: Bool
+
 
     // BottomBarView
     @State private var isScribbleMode: Bool = false
@@ -25,6 +27,9 @@ struct CanvasView: View {
     // Text boxes
     @State private var textBoxes: [CanvasTextBox] = []
     @FocusState private var focusedTextBoxId: UUID?
+
+    // Code snippets
+    @State private var codeSnippets: [CanvasCodeSnippet] = []
     @State private var canvasSize: CGSize = .zero
     @State private var offset = CGSize.zero
     @State private var scale: CGFloat = 1.0
@@ -35,7 +40,6 @@ struct CanvasView: View {
     private var toolPicker: PKToolPicker = PKToolPicker()
     private var colorScheme: ColorScheme = .dark
 
-
     var body: some View {
         GeometryReader { geo in
             ZStack {
@@ -45,11 +49,20 @@ struct CanvasView: View {
                     scale: $scale,
                     lastScale: $lastScale
                 )
+                .sheet(isPresented: $isSnippetMode) {
+                    SnippetHighlightingView { code in
+                        let center = CGPoint(
+                            x: canvasSize.width / 2,
+                            y: canvasSize.height / 2
+                        )
+                        codeSnippets.append(
+                            CanvasCodeSnippet(code: code, position: center)
+                        )
+                    }
+                }
                 .onTapGesture {
                     // Deselect text boxes when tapping canvas
-                    if isTextBoxMode {
-                        focusedTextBoxId = nil
-                    }
+                    focusedTextBoxId = nil
                 }
 
                 // Scribble overlay
@@ -63,15 +76,17 @@ struct CanvasView: View {
                     .padding(.horizontal)
                 }
 
-                // Text boxes overlay
-                if isTextBoxMode {
-                    ForEach($textBoxes) { $box in
-                        TextBoxView(
-                            textBox: $box,
-                            focusedBox: $focusedTextBoxId
-                        )
-                    }
-                    .transition(.opacity)
+                // Text boxes always visible on canvas
+                ForEach($textBoxes) { $box in
+                    TextBoxView(
+                        textBox: $box,
+                        focusedBox: $focusedTextBoxId
+                    )
+                }
+
+                // Code snippet boxes on canvas
+                ForEach(codeSnippets) { snippet in
+                    CodeSnippetBoxView(snippet: snippet)
                 }
 
                 // MARK: Floating Bottom Bar
@@ -86,37 +101,38 @@ struct CanvasView: View {
                             isElementsMode: $isElementsMode,
                             isSessionChatMode: $isSessionChatMode
                         )
-                        .padding(.bottom, 30)
+//                        .padding(.bottom, 30)
                         .transition(
                             .move(edge: .bottom).combined(with: .opacity)
                         )
                     }
                 }
+
                 // rn it is a point of debate wether I should show bottom bar in editing window of textbox or not, IG not but then what?
-//                VStack {
-//                    Spacer()
-//                    if isTextBoxMode {
-//                        BottomBarView(
-//                            isCheckVisible: $isCheckVisible,
-//                            isScribbleMode: $isScribbleMode,
-//                            isTextBoxMode: $isTextBoxMode,
-//                            isSnippetMode: $isSnippetMode,
-//                            isElementsMode: $isElementsMode,
-//                            isSessionChatMode: $isSessionChatMode
-//                        )
-//                        .padding(.bottom, 30)
-//                        .transition(
-//                            .move(edge: .bottom).combined(with: .opacity)
-//                        )
-//                    }
-//                }
+                //                VStack {
+                //                    Spacer()
+                //                    if isTextBoxMode {
+                //                        BottomBarView(
+                //                            isCheckVisible: $isCheckVisible,
+                //                            isScribbleMode: $isScribbleMode,
+                //                            isTextBoxMode: $isTextBoxMode,
+                //                            isSnippetMode: $isSnippetMode,
+                //                            isElementsMode: $isElementsMode,
+                //                            isSessionChatMode: $isSessionChatMode
+                //                        )
+                //                        .padding(.bottom, 30)
+                //                        .transition(
+                //                            .move(edge: .bottom).combined(with: .opacity)
+                //                        )
+                //                    }
+                //                }
 
                 // MARK: Floating Top Bar
-                VStack {
-                    TopBarView(isCheckVisible: $isTopBarCheckVisible)
-                        .padding(.top, 50)
-                    Spacer()
-                }
+//                VStack {
+//                    TopBarView(isCheckVisible: $isTopBarCheckVisible)
+////                        .padding(.top, 50)
+//                    Spacer()
+//                }
             }
             .ignoresSafeArea()
             .onAppear {
@@ -138,6 +154,12 @@ struct CanvasView: View {
                 isTextBoxMode = false
             }
         }
+        .onChange(of: isSnippetMode) { _, newValue in
+            isTopBarCheckVisible = newValue
+            if newValue {
+                isTextBoxMode = false
+            }
+        }
         .onChange(of: isTextBoxMode) { _, newValue in
             isTopBarCheckVisible = newValue
             if newValue {
@@ -151,6 +173,51 @@ struct CanvasView: View {
                 focusedTextBoxId = nil
             }
         }
+        .toolbar {
+//            ToolbarItem(placement: .topBarLeading) {
+//                // Leading content (aligns with back button area)
+////                YourLeadingControlsView()
+//            }
+            ToolbarItem(placement: .topBarTrailing) {
+                //                TopBarView(isCheckVisible: $isCheckVisible)
+                Button {
+                    print("undo")
+                } label: {
+                    Image(systemName: "arrow.uturn.backward").font(.title3)
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    print("redo")
+                } label: {
+                    Image(systemName: "arrow.uturn.forward").font(.title3)
+                }
+                .disabled(true)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    print("more")
+                } label: {
+                    Image(systemName: "ellipsis").font(.title3)
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                if isCheckVisible {
+                    
+                    Button {
+                        isCheckVisible.toggle()
+                    } label: {
+                        Image(systemName: "checkmark")
+                            .font(.title3)
+                            .frame(width: 24, height: 34)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.glassProminent)
+                    .tint(.accent)
+                }
+            }
+        }
+        .toolbar(.hidden, for: .tabBar)
     }
 
     private func addNewTextBox(in size: CGSize) {

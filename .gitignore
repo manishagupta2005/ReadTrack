@@ -23,3 +23,5 @@ node_modules/
 
 # Misc
 coverage/
+xcuserdata/
+*.xcuserstate

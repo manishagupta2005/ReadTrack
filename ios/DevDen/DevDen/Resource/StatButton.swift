@@ -17,7 +17,7 @@ struct StatButton: View {
         HStack(spacing: 6) {
             
             Image(systemName: icon)
-                //.foregroundColor(.orange)
+               
             
             Text(value)
                 .foregroundColor(.white)

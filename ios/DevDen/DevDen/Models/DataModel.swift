@@ -10,7 +10,7 @@ import Foundation
 // MARK: - User
 
 struct User: Codable, Identifiable {
-    let id: String
+    let id: UUID
     var username: String
     var email: String
     var passwordHash: String
@@ -26,11 +26,11 @@ struct User: Codable, Identifiable {
 // MARK: - Channel (Community)
 
 struct Channel: Codable, Identifiable {
-    let id: String
+    let id: UUID
     var name: String
     var description: String?
-    var ownerId: String
-    var createdBy: String
+    var ownerId: UUID
+    var createdBy: UUID
     var createdAt: Date
 }
 
@@ -44,9 +44,9 @@ enum ChannelRole: String, Codable {
 }
 
 struct ChannelMember: Codable, Identifiable {
-    let id: String
-    var channelId: String
-    var userId: String
+    let id: UUID
+    var channelId: UUID
+    var userId: UUID
     var role: ChannelRole
     var joinedAt: Date
 }
@@ -61,11 +61,11 @@ enum ConversationType: String, Codable {
 }
 
 struct Conversation: Codable, Identifiable {
-    let id: String
+    let id: UUID
     var type: ConversationType
-    var channelId: String?
+    var channelId: UUID?
     var title: String?
-    var createdBy: String
+    var createdBy: UUID
     var createdAt: Date
     var lastMessageAt: Date?
 }
@@ -74,9 +74,9 @@ struct Conversation: Codable, Identifiable {
 // MARK: - Conversation Participants
 
 struct ConversationParticipant: Codable, Identifiable {
-    let id: String
-    var conversationId: String
-    var userId: String
+    let id: UUID
+    var conversationId: UUID
+    var userId: UUID
     var joinedAt: Date
 }
 
@@ -84,9 +84,9 @@ struct ConversationParticipant: Codable, Identifiable {
 // MARK: - Message
 
 struct Message: Codable, Identifiable {
-    let id: String
-    var conversationId: String
-    var senderId: String
+    let id: UUID
+    var conversationId: UUID
+    var senderId: UUID
     var content: String?
     var mediaURL: String?
     var createdAt: Date
@@ -98,9 +98,9 @@ struct Message: Codable, Identifiable {
 // MARK: - Message Reaction
 
 struct MessageReaction: Codable, Identifiable {
-    let id: String
-    var messageId: String
-    var userId: String
+    let id: UUID
+    var messageId: UUID
+    var userId: UUID
     var emoji: String
     var createdAt: Date
 }
@@ -109,9 +109,9 @@ struct MessageReaction: Codable, Identifiable {
 // MARK: - Message Read Receipts
 
 struct MessageReadReceipt: Codable, Identifiable {
-    let id: String
-    var messageId: String
-    var userId: String
+    let id: UUID
+    var messageId: UUID
+    var userId: UUID
     var readAt: Date
 }
 
@@ -119,16 +119,16 @@ struct MessageReadReceipt: Codable, Identifiable {
 // MARK: - Friend System
 
 struct FriendRequest: Codable, Identifiable {
-    let id: String
-    var senderId: String
-    var receiverId: String
+    let id: UUID
+    var senderId: UUID
+    var receiverId: UUID
     var createdAt: Date
 }
 
 struct Friend: Codable, Identifiable {
-    let id: String
-    var userId: String
-    var friendId: String
+    let id: UUID
+    var userId: UUID
+    var friendId: UUID
     var createdAt: Date
 }
 
@@ -139,9 +139,9 @@ struct Friend: Codable, Identifiable {
 // MARK: - Post
 
 struct PostModel: Codable, Identifiable {
-    let id: String
-    var authorId: String
-    var communityId: String?
+    let id: UUID
+    var authorId: UUID
+    var communityId: UUID?
     
     
     var title: String
@@ -170,8 +170,8 @@ enum MediaType: String, Codable {
 }
 
 struct PostMedia: Codable, Identifiable {
-    let id: String
-    var postId: String
+    let id: UUID
+    var postId: UUID
     var mediaURL: String
     var mediaType: MediaType
 }
@@ -185,9 +185,9 @@ enum VoteType: String, Codable {
 }
 
 struct PostVote: Codable, Identifiable {
-    let id: String
-    var postId: String
-    var userId: String
+    let id: UUID
+    var postId: UUID
+    var userId: UUID
     var voteType: VoteType
     var createdAt: Date
 }
@@ -197,10 +197,10 @@ struct PostVote: Codable, Identifiable {
 
 //struct Comment: Codable, Identifiable {
 //    let id: UUID
-//    var postId: String
-//    var authorId: String
+//    var postId: UUID
+//    var authorId: UUID
 //    
-//    var parentCommentId: String?
+//    var parentCommentId: UUID?
 //    
 //    var content: String
 //    
@@ -214,9 +214,9 @@ struct PostVote: Codable, Identifiable {
 // MARK: - Comment Like
 
 struct CommentLike: Codable, Identifiable {
-    let id: String
-    var commentId: String
-    var userId: String
+    let id: UUID
+    var commentId: UUID
+    var userId: UUID
     var createdAt: Date
 }
 
@@ -224,14 +224,14 @@ struct CommentLike: Codable, Identifiable {
 // MARK: - Community (Discoverable)
 
 struct Community: Codable, Identifiable {
-    let id: String
+    let id: UUID
     var name: String
     var description: String
     var iconURL: String?
     
     var memberCount: Int
     
-    var createdBy: String
+    var createdBy: UUID
     var createdAt: Date
 }
 
@@ -245,12 +245,12 @@ enum RecommendationType: String, Codable {
 }
 
 struct RecommendationModel: Codable, Identifiable {
-    let id: String
+    let id: UUID
     var title: String
     var subtitle: String
     var imageURL: String?
     
-    var referenceId: String?
+    var referenceId: UUID?
     
     var type: RecommendationType
 }
@@ -259,8 +259,8 @@ struct RecommendationModel: Codable, Identifiable {
 // MARK: Resources
 
 //struct Resource: Codable, Identifiable {
-//    let id: String
-//    let createdBy: String
+//    let id: UUID
+//    let createdBy: UUID
 //    let title: String
 //    let description: String
 //    let mediaURL: String?

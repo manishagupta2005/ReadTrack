@@ -9,10 +9,14 @@ import SwiftUI
 
 @main
 struct DevDenApp: App {
+    @State private var dataStore = DataStore()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(isInCanvas: .constant(false))
+                .environment(dataStore)
                 .preferredColorScheme(.dark)
         }
     }
 }
+

@@ -8,7 +8,6 @@
 import Foundation
 import SwiftUI
 
-// MARK: - Data Model
 struct CanvasTextBox: Identifiable {
     let id = UUID()
     var attributedText: AttributedString

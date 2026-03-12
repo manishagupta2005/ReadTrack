@@ -46,10 +46,11 @@ struct ResourceRow: View {
         }
         .padding(.horizontal,15)
         .frame(height: 60)
-        .background(
-            RoundedRectangle(cornerRadius: 18)
-                .fill(Color.white.opacity(0.06))
-        )
+//        .background(
+//            RoundedRectangle(cornerRadius: 18)
+//                .fill(Color.white.opacity(0.06))
+//        )
+        .glassEffect(.clear.interactive(), in: RoundedRectangle(cornerRadius: 18))
     }
 }
 
