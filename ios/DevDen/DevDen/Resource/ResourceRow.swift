@@ -17,17 +17,12 @@ struct ResourceRow: View {
         
         HStack {
             
-            // Resource Logo
             
             Image(image)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 80, height: 80)
-               // .clipShape(Circle())
-            
-            
-            // Text
-            
+               
             VStack(alignment: .leading) {
                 
                 Text(title)

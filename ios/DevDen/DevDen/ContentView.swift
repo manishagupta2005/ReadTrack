@@ -13,41 +13,31 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             TabView(selection: $selectedTab) {
-                NavigationStack {
-                    CommunityFeedView()
-                }
-                .tabItem {
-                    Label("Discussion", systemImage: "person.2.fill")
+                Tab("Discussion", systemImage: "person.2.fill", value: 0) {
+                    NavigationStack {
+                        CommunityFeedView()
+                    }
                 }
                 .badge(2)
-                .tag(0)
-
-                NavigationStack {
-                    NavigationLink("canvas") {
-                        CanvasView()
-                            .onAppear { isCanvasOverlayActive = true }
-                            .onDisappear { isCanvasOverlayActive = false }
-                    }
-                }
-                .tabItem {
-                    Label("Canvas", systemImage: "pencil")
-                }
-                .tag(1)
                 
-
-//                SplashScreenView()
-                ResourcesView()
-                    .tabItem {
-                        Label("Learn", systemImage: "book.pages.fill")
+                Tab("Canvas", systemImage: "pencil", value: 1) {
+                    NavigationStack {
+                        NavigationLink("canvas") {
+                            CanvasView()
+                                .onAppear { isCanvasOverlayActive = true }
+                                .onDisappear { isCanvasOverlayActive = false }
+                        }
                     }
-                    .badge("!")
-                    .tag(2)
-
-                Text("For You")
-                    .tabItem {
-                        Label("For You", systemImage: "star.fill")
-                    }
-                    .tag(3)
+                }
+                
+                Tab("Learn", systemImage: "book.pages.fill", value: 2) {
+                    ResourcesView()
+                }
+                .badge("!")
+                
+                Tab("For You", systemImage: "star.fill", value: 3) {
+                    Text("For You")
+                }
             }
             .opacity(isCanvasOverlayActive ? 0 : 1)
 

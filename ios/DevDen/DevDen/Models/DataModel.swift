@@ -195,20 +195,20 @@ struct PostVote: Codable, Identifiable {
 
 // MARK: - Comment
 
-//struct Comment: Codable, Identifiable {
-//    let id: UUID
-//    var postId: String
-//    var authorId: String
-//    
-//    var parentCommentId: String?
-//    
-//    var content: String
-//    
-//    var likes: Int
-//    
-//    var createdAt: Date
-//    var updatedAt: Date?
-//}
+struct Comment: Codable, Identifiable {
+    let id: UUID
+    var postId: String
+    var authorId: String
+    
+    var parentCommentId: String?
+    
+    var content: String
+    
+    var likes: Int
+    
+    var createdAt: Date
+    var updatedAt: Date?
+}
 
 
 // MARK: - Comment Like
