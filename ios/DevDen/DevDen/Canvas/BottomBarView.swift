@@ -61,9 +61,6 @@ struct BottomBarView: View {
             .glassEffect(.clear.interactive(true), in: Capsule())
 
             Spacer().frame(width: 60)
-
-            Spacer()
-
             Button {
                 isCheckVisible = true
                 isSessionChatMode = true

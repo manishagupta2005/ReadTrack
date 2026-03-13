@@ -9,55 +9,40 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selectedTab: Int = 0
-    @State private var isCanvasOverlayActive: Bool = false
+    @Binding var isInCanvas: Bool
     var body: some View {
         ZStack {
             TabView(selection: $selectedTab) {
-                NavigationStack {
-                    CommunityFeedView()
-                }
-                .tabItem {
-                    Label("Discussion", systemImage: "person.2.fill")
+                Tab("Discussion", systemImage: "person.2.fill", value: 0) {
+                    NavigationStack {
+                        CommunityFeedView()
+                    }
                 }
                 .badge(2)
-                .tag(0)
 
-                NavigationStack {
-                    NavigationLink("canvas") {
-                        CanvasView()
-                            .onAppear { isCanvasOverlayActive = true }
-                            .onDisappear { isCanvasOverlayActive = false }
+                Tab("Canvas", systemImage: "pencil", value: 1) {
+                    NavigationStack {
+                        CanvasHomeView()
                     }
                 }
-                .tabItem {
-                    Label("Canvas", systemImage: "pencil")
+
+                Tab("Learn", systemImage: "book.pages.fill", value: 2) {
+                    NavigationStack {
+                        
+                    ResourcesView()
+                    }
                 }
-                .tag(1)
-                
+                .badge("!")
 
-                Text("Learn")
-                    .tabItem {
-                        Label("Learn", systemImage: "book.pages.fill")
-                    }
-                    .badge("!")
-                    .tag(2)
-
-                Text("For You")
-                    .tabItem {
-                        Label("For You", systemImage: "star.fill")
-                    }
-                    .tag(3)
-            }
-            .opacity(isCanvasOverlayActive ? 0 : 1)
-
-            if isCanvasOverlayActive {
-                CanvasView()
+                Tab("For You", systemImage: "star.fill", value: 3) {
+                    Text("For You")
+                }
             }
         }
+        .toolbar(isInCanvas ? .hidden : .visible, for: .tabBar)
     }
 }
 
-
 #Preview {
-    ContentView()
+    ContentView(isInCanvas: .constant(false))
 }
