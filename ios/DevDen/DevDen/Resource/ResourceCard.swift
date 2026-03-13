@@ -77,7 +77,7 @@ struct ResourceCard: View {
                 StatButton(icon: "arrowshape.turn.up.right", value: "1.1K")
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 150, maxHeight: 150)
+        .frame(width: .infinity, height: 150)
         .padding(22)
         .glassEffect(
             .clear.interactive(true),
@@ -98,4 +98,3 @@ struct ResourceCard: View {
         upvotes: "2.3K"
     )
 }
-

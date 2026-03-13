@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selectedTab: Int = 0
-    @State private var isCanvasOverlayActive: Bool = false
+    @Binding var isInCanvas: Bool
     var body: some View {
         ZStack {
             TabView(selection: $selectedTab) {
@@ -19,36 +19,30 @@ struct ContentView: View {
                     }
                 }
                 .badge(2)
-                
+
                 Tab("Canvas", systemImage: "pencil", value: 1) {
                     NavigationStack {
-                        NavigationLink("canvas") {
-                            CanvasView()
-                                .onAppear { isCanvasOverlayActive = true }
-                                .onDisappear { isCanvasOverlayActive = false }
-                        }
+                        CanvasHomeView()
                     }
                 }
-                
+
                 Tab("Learn", systemImage: "book.pages.fill", value: 2) {
+                    NavigationStack {
+                        
                     ResourcesView()
+                    }
                 }
                 .badge("!")
-                
+
                 Tab("For You", systemImage: "star.fill", value: 3) {
                     Text("For You")
                 }
             }
-            .opacity(isCanvasOverlayActive ? 0 : 1)
-
-            if isCanvasOverlayActive {
-                CanvasView()
-            }
         }
+        .toolbar(isInCanvas ? .hidden : .visible, for: .tabBar)
     }
 }
 
-
 #Preview {
-    ContentView()
+    ContentView(isInCanvas: .constant(false))
 }

@@ -1,0 +1,685 @@
+//
+//  DataStore.swift
+//  DevDen
+//
+//  Created by Kartik Kaushik on 12/03/26.
+//
+
+import Foundation
+import Observation
+
+// MARK: - Mock DataStore
+
+@Observable
+class DataStore {
+    
+    // MARK: - Users
+    
+    var currentUser: User
+    var users: [User]
+    
+    // MARK: - Channels (Communities)
+    
+    var channels: [Channel]
+    var channelMembers: [ChannelMember]
+    
+    // MARK: - Conversations
+    
+    var conversations: [Conversation]
+    var conversationParticipants: [ConversationParticipant]
+    
+    // MARK: - Messages
+    
+    var messages: [Message]
+    var messageReactions: [MessageReaction]
+    var messageReadReceipts: [MessageReadReceipt]
+    
+    // MARK: - Friends
+    
+    var friends: [Friend]
+    var friendRequests: [FriendRequest]
+    
+    // MARK: - Posts
+    
+    var posts: [PostModel]
+    var postMedia: [PostMedia]
+    var postVotes: [PostVote]
+    
+    // MARK: - Communities
+    
+    var communities: [Community]
+    
+    // MARK: - Comments
+    
+    var commentLikes: [CommentLike]
+    
+    // MARK: - Recommendations
+    
+    var recommendations: [RecommendationModel]
+    
+    // MARK: - Init
+    
+    init() {
+        // ──────────────────────────────────
+        // MARK: Mock Users
+        // ──────────────────────────────────
+        
+        let now = Date()
+        let calendar = Calendar.current
+        
+        let userKartik = User(
+            id: UUID(),
+            username: "kartik_k",
+            email: "kartik@devden.app",
+            passwordHash: "hashed_pw_1",
+            avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=kartik",
+            bio: "iOS dev • SwiftUI enthusiast • Building DevDen 🛠️",
+            status: "online",
+            createdAt: calendar.date(byAdding: .month, value: -6, to: now)!,
+            updatedAt: now
+        )
+        
+        let userPriyanshu = User(
+            id: UUID(),
+            username: "priyanshu_dev",
+            email: "priyanshu@devden.app",
+            passwordHash: "hashed_pw_2",
+            avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=priyanshu",
+            bio: "Full-stack developer | Open-source contributor",
+            status: "online",
+            createdAt: calendar.date(byAdding: .month, value: -5, to: now)!,
+            updatedAt: now
+        )
+        
+        let userManisha = User(
+            id: UUID(),
+            username: "manisha_codes",
+            email: "manisha@devden.app",
+            passwordHash: "hashed_pw_3",
+            avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=manisha",
+            bio: "UI/UX + SwiftUI • DSA nerd 📚",
+            status: "idle",
+            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
+            updatedAt: now
+        )
+        
+        let userDevansh = User(
+            id: UUID(),
+            username: "devansh_ps",
+            email: "devansh@devden.app",
+            passwordHash: "hashed_pw_4",
+            avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=devansh",
+            bio: "Backend & systems • Data modeling guru",
+            status: "offline",
+            createdAt: calendar.date(byAdding: .month, value: -3, to: now)!,
+            updatedAt: now
+        )
+        
+        let userAisha = User(
+            id: UUID(),
+            username: "aisha_r",
+            email: "aisha@devden.app",
+            passwordHash: "hashed_pw_5",
+            avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=aisha",
+            bio: "ML engineer • Competitive programmer 🏆",
+            status: "online",
+            createdAt: calendar.date(byAdding: .month, value: -2, to: now)!,
+            updatedAt: now
+        )
+        
+        self.currentUser = userKartik
+        self.users = [userKartik, userPriyanshu, userManisha, userDevansh, userAisha]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Channels
+        // ──────────────────────────────────
+        
+        let channelGeneral = Channel(
+            id: UUID(),
+            name: "general",
+            description: "General discussion about anything and everything",
+            ownerId: userKartik.id,
+            createdBy: userKartik.id,
+            createdAt: calendar.date(byAdding: .month, value: -6, to: now)!
+        )
+        
+        let channelSwiftUI = Channel(
+            id: UUID(),
+            name: "swiftui-help",
+            description: "Get help with SwiftUI questions and share tips",
+            ownerId: userKartik.id,
+            createdBy: userKartik.id,
+            createdAt: calendar.date(byAdding: .month, value: -5, to: now)!
+        )
+        
+        let channelDSA = Channel(
+            id: UUID(),
+            name: "dsa-grind",
+            description: "Daily DSA problems, solutions & discussions",
+            ownerId: userManisha.id,
+            createdBy: userManisha.id,
+            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!
+        )
+        
+        let channelProjects = Channel(
+            id: UUID(),
+            name: "project-showcase",
+            description: "Show off your projects and get feedback",
+            ownerId: userPriyanshu.id,
+            createdBy: userPriyanshu.id,
+            createdAt: calendar.date(byAdding: .month, value: -3, to: now)!
+        )
+        
+        self.channels = [channelGeneral, channelSwiftUI, channelDSA, channelProjects]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Channel Members
+        // ──────────────────────────────────
+        
+        self.channelMembers = [
+            // Everyone in general
+            ChannelMember(id: UUID(), channelId: channelGeneral.id, userId: userKartik.id, role: .owner, joinedAt: channelGeneral.createdAt),
+            ChannelMember(id: UUID(), channelId: channelGeneral.id, userId: userPriyanshu.id, role: .admin, joinedAt: calendar.date(byAdding: .day, value: 1, to: channelGeneral.createdAt)!),
+            ChannelMember(id: UUID(), channelId: channelGeneral.id, userId: userManisha.id, role: .member, joinedAt: calendar.date(byAdding: .day, value: 2, to: channelGeneral.createdAt)!),
+            ChannelMember(id: UUID(), channelId: channelGeneral.id, userId: userDevansh.id, role: .member, joinedAt: calendar.date(byAdding: .day, value: 3, to: channelGeneral.createdAt)!),
+            ChannelMember(id: UUID(), channelId: channelGeneral.id, userId: userAisha.id, role: .member, joinedAt: calendar.date(byAdding: .day, value: 5, to: channelGeneral.createdAt)!),
+            
+            // SwiftUI channel
+            ChannelMember(id: UUID(), channelId: channelSwiftUI.id, userId: userKartik.id, role: .owner, joinedAt: channelSwiftUI.createdAt),
+            ChannelMember(id: UUID(), channelId: channelSwiftUI.id, userId: userManisha.id, role: .member, joinedAt: calendar.date(byAdding: .day, value: 2, to: channelSwiftUI.createdAt)!),
+            ChannelMember(id: UUID(), channelId: channelSwiftUI.id, userId: userAisha.id, role: .member, joinedAt: calendar.date(byAdding: .day, value: 4, to: channelSwiftUI.createdAt)!),
+            
+            // DSA channel
+            ChannelMember(id: UUID(), channelId: channelDSA.id, userId: userManisha.id, role: .owner, joinedAt: channelDSA.createdAt),
+            ChannelMember(id: UUID(), channelId: channelDSA.id, userId: userAisha.id, role: .admin, joinedAt: calendar.date(byAdding: .day, value: 1, to: channelDSA.createdAt)!),
+            ChannelMember(id: UUID(), channelId: channelDSA.id, userId: userDevansh.id, role: .member, joinedAt: calendar.date(byAdding: .day, value: 3, to: channelDSA.createdAt)!),
+            
+            // Projects channel
+            ChannelMember(id: UUID(), channelId: channelProjects.id, userId: userPriyanshu.id, role: .owner, joinedAt: channelProjects.createdAt),
+            ChannelMember(id: UUID(), channelId: channelProjects.id, userId: userKartik.id, role: .member, joinedAt: calendar.date(byAdding: .day, value: 1, to: channelProjects.createdAt)!),
+            ChannelMember(id: UUID(), channelId: channelProjects.id, userId: userDevansh.id, role: .member, joinedAt: calendar.date(byAdding: .day, value: 2, to: channelProjects.createdAt)!),
+        ]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Conversations
+        // ──────────────────────────────────
+        
+        let convGeneral = Conversation(
+            id: UUID(),
+            type: .channel,
+            channelId: channelGeneral.id,
+            title: "general",
+            createdBy: userKartik.id,
+            createdAt: channelGeneral.createdAt,
+            lastMessageAt: calendar.date(byAdding: .minute, value: -15, to: now)
+        )
+        
+        let convSwiftUI = Conversation(
+            id: UUID(),
+            type: .channel,
+            channelId: channelSwiftUI.id,
+            title: "swiftui-help",
+            createdBy: userKartik.id,
+            createdAt: channelSwiftUI.createdAt,
+            lastMessageAt: calendar.date(byAdding: .hour, value: -1, to: now)
+        )
+        
+        let convDSA = Conversation(
+            id: UUID(),
+            type: .channel,
+            channelId: channelDSA.id,
+            title: "dsa-grind",
+            createdBy: userManisha.id,
+            createdAt: channelDSA.createdAt,
+            lastMessageAt: calendar.date(byAdding: .hour, value: -3, to: now)
+        )
+        
+        let convDMKartikPriyanshu = Conversation(
+            id: UUID(),
+            type: .direct,
+            channelId: nil,
+            title: nil,
+            createdBy: userKartik.id,
+            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
+            lastMessageAt: calendar.date(byAdding: .minute, value: -30, to: now)
+        )
+        
+        let convGroupProject = Conversation(
+            id: UUID(),
+            type: .group,
+            channelId: nil,
+            title: "DevDen Core Team",
+            createdBy: userKartik.id,
+            createdAt: calendar.date(byAdding: .month, value: -2, to: now)!,
+            lastMessageAt: calendar.date(byAdding: .hour, value: -2, to: now)
+        )
+        
+        self.conversations = [convGeneral, convSwiftUI, convDSA, convDMKartikPriyanshu, convGroupProject]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Conversation Participants
+        // ──────────────────────────────────
+        
+        self.conversationParticipants = [
+            // DM: Kartik ↔ Priyanshu
+            ConversationParticipant(id: UUID(), conversationId: convDMKartikPriyanshu.id, userId: userKartik.id, joinedAt: convDMKartikPriyanshu.createdAt),
+            ConversationParticipant(id: UUID(), conversationId: convDMKartikPriyanshu.id, userId: userPriyanshu.id, joinedAt: convDMKartikPriyanshu.createdAt),
+            
+            // Group: Core Team
+            ConversationParticipant(id: UUID(), conversationId: convGroupProject.id, userId: userKartik.id, joinedAt: convGroupProject.createdAt),
+            ConversationParticipant(id: UUID(), conversationId: convGroupProject.id, userId: userPriyanshu.id, joinedAt: convGroupProject.createdAt),
+            ConversationParticipant(id: UUID(), conversationId: convGroupProject.id, userId: userManisha.id, joinedAt: convGroupProject.createdAt),
+            ConversationParticipant(id: UUID(), conversationId: convGroupProject.id, userId: userDevansh.id, joinedAt: convGroupProject.createdAt),
+        ]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Messages
+        // ──────────────────────────────────
+        
+        let msg1 = Message(
+            id: UUID(),
+            conversationId: convGeneral.id,
+            senderId: userKartik.id,
+            content: "Hey everyone! Welcome to DevDen 🎉",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .hour, value: -5, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg2 = Message(
+            id: UUID(),
+            conversationId: convGeneral.id,
+            senderId: userPriyanshu.id,
+            content: "Thanks for setting this up! Looks great so far.",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .hour, value: -4, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg3 = Message(
+            id: UUID(),
+            conversationId: convGeneral.id,
+            senderId: userManisha.id,
+            content: "Love the UI! The glass effect cards are 🔥",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .hour, value: -3, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg4 = Message(
+            id: UUID(),
+            conversationId: convGeneral.id,
+            senderId: userDevansh.id,
+            content: "Data models are all set. Let me know if you need any changes to the schema.",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .hour, value: -2, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg5 = Message(
+            id: UUID(),
+            conversationId: convGeneral.id,
+            senderId: userAisha.id,
+            content: "Just joined! Excited to contribute 💪",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .minute, value: -15, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg6 = Message(
+            id: UUID(),
+            conversationId: convSwiftUI.id,
+            senderId: userManisha.id,
+            content: "Anyone know how to get `@Observable` working with environment? I keep getting type errors.",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .hour, value: -2, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg7 = Message(
+            id: UUID(),
+            conversationId: convSwiftUI.id,
+            senderId: userKartik.id,
+            content: "Use `@Environment(DataStore.self) var store` — no key path needed with Observation!",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .hour, value: -1, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg8 = Message(
+            id: UUID(),
+            conversationId: convDMKartikPriyanshu.id,
+            senderId: userPriyanshu.id,
+            content: "Hey, can you review my PR for the post feed? 🙏",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .hour, value: -1, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg9 = Message(
+            id: UUID(),
+            conversationId: convDMKartikPriyanshu.id,
+            senderId: userKartik.id,
+            content: "Sure, on it now! Looks clean btw ✅",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .minute, value: -30, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        let msg10 = Message(
+            id: UUID(),
+            conversationId: convGroupProject.id,
+            senderId: userKartik.id,
+            content: "Team sync at 4pm today — we need to finalize the mock data layer before the demo.",
+            mediaURL: nil,
+            createdAt: calendar.date(byAdding: .hour, value: -2, to: now)!,
+            editedAt: nil,
+            isDeleted: false
+        )
+        
+        self.messages = [msg1, msg2, msg3, msg4, msg5, msg6, msg7, msg8, msg9, msg10]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Message Reactions
+        // ──────────────────────────────────
+        
+        self.messageReactions = [
+            MessageReaction(id: UUID(), messageId: msg1.id, userId: userPriyanshu.id, emoji: "🎉", createdAt: calendar.date(byAdding: .hour, value: -4, to: now)!),
+            MessageReaction(id: UUID(), messageId: msg1.id, userId: userManisha.id, emoji: "🎉", createdAt: calendar.date(byAdding: .hour, value: -4, to: now)!),
+            MessageReaction(id: UUID(), messageId: msg1.id, userId: userAisha.id, emoji: "👋", createdAt: calendar.date(byAdding: .minute, value: -14, to: now)!),
+            MessageReaction(id: UUID(), messageId: msg3.id, userId: userKartik.id, emoji: "🔥", createdAt: calendar.date(byAdding: .hour, value: -2, to: now)!),
+            MessageReaction(id: UUID(), messageId: msg5.id, userId: userKartik.id, emoji: "💪", createdAt: calendar.date(byAdding: .minute, value: -10, to: now)!),
+            MessageReaction(id: UUID(), messageId: msg7.id, userId: userManisha.id, emoji: "🙌", createdAt: calendar.date(byAdding: .minute, value: -50, to: now)!),
+        ]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Read Receipts
+        // ──────────────────────────────────
+        
+        self.messageReadReceipts = [
+            MessageReadReceipt(id: UUID(), messageId: msg1.id, userId: userPriyanshu.id, readAt: calendar.date(byAdding: .hour, value: -4, to: now)!),
+            MessageReadReceipt(id: UUID(), messageId: msg1.id, userId: userManisha.id, readAt: calendar.date(byAdding: .hour, value: -3, to: now)!),
+            MessageReadReceipt(id: UUID(), messageId: msg9.id, userId: userPriyanshu.id, readAt: calendar.date(byAdding: .minute, value: -25, to: now)!),
+        ]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Friends & Requests
+        // ──────────────────────────────────
+        
+        self.friends = [
+            Friend(id: UUID(), userId: userKartik.id, friendId: userPriyanshu.id, createdAt: calendar.date(byAdding: .month, value: -5, to: now)!),
+            Friend(id: UUID(), userId: userKartik.id, friendId: userManisha.id, createdAt: calendar.date(byAdding: .month, value: -4, to: now)!),
+            Friend(id: UUID(), userId: userKartik.id, friendId: userDevansh.id, createdAt: calendar.date(byAdding: .month, value: -3, to: now)!),
+            Friend(id: UUID(), userId: userPriyanshu.id, friendId: userManisha.id, createdAt: calendar.date(byAdding: .month, value: -3, to: now)!),
+            Friend(id: UUID(), userId: userManisha.id, friendId: userAisha.id, createdAt: calendar.date(byAdding: .month, value: -1, to: now)!),
+        ]
+        
+        self.friendRequests = [
+            FriendRequest(id: UUID(), senderId: userAisha.id, receiverId: userKartik.id, createdAt: calendar.date(byAdding: .day, value: -1, to: now)!),
+            FriendRequest(id: UUID(), senderId: userDevansh.id, receiverId: userAisha.id, createdAt: calendar.date(byAdding: .day, value: -2, to: now)!),
+        ]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Communities
+        // ──────────────────────────────────
+        
+        let communityiOS = Community(
+            id: UUID(),
+            name: "iOS Developers",
+            description: "A community for iOS developers to share knowledge, ask questions, and collaborate.",
+            iconURL: "https://api.dicebear.com/7.x/identicon/png?seed=ios",
+            memberCount: 1240,
+            createdBy: userKartik.id,
+            createdAt: calendar.date(byAdding: .month, value: -6, to: now)!
+        )
+        
+        let communityCP = Community(
+            id: UUID(),
+            name: "Competitive Programming",
+            description: "Daily problems, contest discussions, and editorial breakdowns.",
+            iconURL: "https://api.dicebear.com/7.x/identicon/png?seed=cp",
+            memberCount: 890,
+            createdBy: userAisha.id,
+            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!
+        )
+        
+        let communityMLAI = Community(
+            id: UUID(),
+            name: "ML & AI Hub",
+            description: "Explore machine learning, deep learning, and AI research together.",
+            iconURL: "https://api.dicebear.com/7.x/identicon/png?seed=mlai",
+            memberCount: 675,
+            createdBy: userAisha.id,
+            createdAt: calendar.date(byAdding: .month, value: -2, to: now)!
+        )
+        
+        self.communities = [communityiOS, communityCP, communityMLAI]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Posts
+        // ──────────────────────────────────
+        
+        let post1 = PostModel(
+            id: UUID(),
+            authorId: userPriyanshu.id,
+            communityId: communityiOS.id,
+            title: "WWDC 2026 Predictions Thread 🍎",
+            description: "What are your predictions for WWDC this year? I'm betting on major SwiftUI improvements and possibly a new framework for spatial computing.",
+            mediaURL: nil,
+            upvotes: 342,
+            commentsCount: 89,
+            shares: 56,
+            isTrending: true,
+            createdAt: calendar.date(byAdding: .hour, value: -8, to: now)!,
+            updatedAt: nil,
+            type: "discussion"
+        )
+        
+        let post2 = PostModel(
+            id: UUID(),
+            authorId: userManisha.id,
+            communityId: communityCP.id,
+            title: "Solved 500 LeetCode Problems — Here's What I Learned",
+            description: "After grinding for 6 months, here are the patterns that helped me the most. Thread 🧵",
+            mediaURL: nil,
+            upvotes: 1250,
+            commentsCount: 173,
+            shares: 420,
+            isTrending: true,
+            createdAt: calendar.date(byAdding: .hour, value: -12, to: now)!,
+            updatedAt: nil,
+            type: "article"
+        )
+        
+        let post3 = PostModel(
+            id: UUID(),
+            authorId: userKartik.id,
+            communityId: communityiOS.id,
+            title: "Building a Canvas Editor in SwiftUI — DevDen BTS",
+            description: "A behind-the-scenes look at how we built the code snippet editor with live syntax highlighting. Check out the full breakdown.",
+            mediaURL: "https://example.com/canvas-demo.mp4",
+            upvotes: 567,
+            commentsCount: 42,
+            shares: 98,
+            isTrending: true,
+            createdAt: calendar.date(byAdding: .day, value: -1, to: now)!,
+            updatedAt: nil,
+            type: "showcase"
+        )
+        
+        let post4 = PostModel(
+            id: UUID(),
+            authorId: userAisha.id,
+            communityId: communityMLAI.id,
+            title: "Transformer from Scratch in Swift?",
+            description: "Has anyone tried implementing a basic transformer architecture using Accelerate or Metal? Looking for collaborators.",
+            mediaURL: nil,
+            upvotes: 89,
+            commentsCount: 31,
+            shares: 12,
+            isTrending: false,
+            createdAt: calendar.date(byAdding: .day, value: -2, to: now)!,
+            updatedAt: nil,
+            type: "question"
+        )
+        
+        let post5 = PostModel(
+            id: UUID(),
+            authorId: userDevansh.id,
+            communityId: communityiOS.id,
+            title: "Clean Architecture for SwiftUI Apps",
+            description: "How I structure my SwiftUI projects with clear separation between data, domain, and presentation layers.",
+            mediaURL: nil,
+            upvotes: 234,
+            commentsCount: 55,
+            shares: 78,
+            isTrending: false,
+            createdAt: calendar.date(byAdding: .day, value: -3, to: now)!,
+            updatedAt: nil,
+            type: "article"
+        )
+        
+        self.posts = [post1, post2, post3, post4, post5]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Post Media
+        // ──────────────────────────────────
+        
+        self.postMedia = [
+            PostMedia(id: UUID(), postId: post3.id, mediaURL: "https://example.com/canvas-screenshot-1.png", mediaType: .image),
+            PostMedia(id: UUID(), postId: post3.id, mediaURL: "https://example.com/canvas-demo.mp4", mediaType: .video),
+        ]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Post Votes
+        // ──────────────────────────────────
+        
+        self.postVotes = [
+            PostVote(id: UUID(), postId: post1.id, userId: userKartik.id, voteType: .upvote, createdAt: calendar.date(byAdding: .hour, value: -7, to: now)!),
+            PostVote(id: UUID(), postId: post1.id, userId: userManisha.id, voteType: .upvote, createdAt: calendar.date(byAdding: .hour, value: -6, to: now)!),
+            PostVote(id: UUID(), postId: post2.id, userId: userKartik.id, voteType: .upvote, createdAt: calendar.date(byAdding: .hour, value: -10, to: now)!),
+            PostVote(id: UUID(), postId: post2.id, userId: userPriyanshu.id, voteType: .upvote, createdAt: calendar.date(byAdding: .hour, value: -9, to: now)!),
+            PostVote(id: UUID(), postId: post3.id, userId: userPriyanshu.id, voteType: .upvote, createdAt: calendar.date(byAdding: .hour, value: -20, to: now)!),
+            PostVote(id: UUID(), postId: post4.id, userId: userDevansh.id, voteType: .downvote, createdAt: calendar.date(byAdding: .day, value: -1, to: now)!),
+        ]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Comment Likes
+        // ──────────────────────────────────
+        
+        // Since Comment is commented out in DataModel, we use placeholder UUIDs  
+        let placeholderComment1 = UUID()
+        let placeholderComment2 = UUID()
+        
+        self.commentLikes = [
+            CommentLike(id: UUID(), commentId: placeholderComment1, userId: userKartik.id, createdAt: calendar.date(byAdding: .hour, value: -3, to: now)!),
+            CommentLike(id: UUID(), commentId: placeholderComment1, userId: userPriyanshu.id, createdAt: calendar.date(byAdding: .hour, value: -2, to: now)!),
+            CommentLike(id: UUID(), commentId: placeholderComment2, userId: userManisha.id, createdAt: calendar.date(byAdding: .hour, value: -1, to: now)!),
+        ]
+        
+        // ──────────────────────────────────
+        // MARK: Mock Recommendations
+        // ──────────────────────────────────
+        
+        self.recommendations = [
+            RecommendationModel(
+                id: UUID(),
+                title: "DP Squad",
+                subtitle: "Be part of DP Squad and level up with fellow creators",
+                imageURL: "https://api.dicebear.com/7.x/identicon/png?seed=dp",
+                referenceId: communityCP.id,
+                type: .community
+            ),
+            RecommendationModel(
+                id: UUID(),
+                title: "Apple Prep",
+                subtitle: "Explore Apple Prep — a community built for collaboration",
+                imageURL: "https://api.dicebear.com/7.x/identicon/png?seed=apple",
+                referenceId: nil,
+                type: .community
+            ),
+            RecommendationModel(
+                id: UUID(),
+                title: "Trending: SwiftUI Canvas Editor",
+                subtitle: "See how the DevDen team built their code editor",
+                imageURL: nil,
+                referenceId: post3.id,
+                type: .post
+            ),
+            RecommendationModel(
+                id: UUID(),
+                title: "Follow @aisha_r",
+                subtitle: "ML engineer & competitive programmer with 50+ solved problems",
+                imageURL: "https://api.dicebear.com/7.x/avataaars/png?seed=aisha",
+                referenceId: userAisha.id,
+                type: .user
+            ),
+        ]
+    }
+    
+    // MARK: - Convenience Helpers
+    
+    /// Look up a user by their ID
+    func user(for id: UUID) -> User? {
+        users.first { $0.id == id }
+    }
+    
+    /// Get all messages for a given conversation, sorted chronologically
+    func messages(for conversationId: UUID) -> [Message] {
+        messages
+            .filter { $0.conversationId == conversationId }
+            .sorted { $0.createdAt < $1.createdAt }
+    }
+    
+    /// Get all members of a channel
+    func members(of channelId: UUID) -> [ChannelMember] {
+        channelMembers.filter { $0.channelId == channelId }
+    }
+    
+    /// Get conversations for the current user (DMs and groups they participate in)
+    func conversationsForCurrentUser() -> [Conversation] {
+        let participatingIds = Set(
+            conversationParticipants
+                .filter { $0.userId == currentUser.id }
+                .map { $0.conversationId }
+        )
+        return conversations.filter { participatingIds.contains($0.id) || $0.type == .channel }
+    }
+    
+    /// Get all posts for a community
+    func posts(for communityId: UUID) -> [PostModel] {
+        posts.filter { $0.communityId == communityId }
+    }
+    
+    /// Get trending posts
+    var trendingPosts: [PostModel] {
+        posts.filter { $0.isTrending }
+    }
+    
+    /// Get reactions for a specific message
+    func reactions(for messageId: UUID) -> [MessageReaction] {
+        messageReactions.filter { $0.messageId == messageId }
+    }
+    
+    /// Get friends of a specific user
+    func friends(of userId: UUID) -> [User] {
+        let friendIds = friends
+            .filter { $0.userId == userId || $0.friendId == userId }
+            .map { $0.userId == userId ? $0.friendId : $0.userId }
+        return users.filter { friendIds.contains($0.id) }
+    }
+    
+    /// Get pending friend requests for a user
+    func pendingRequests(for userId: UUID) -> [FriendRequest] {
+        friendRequests.filter { $0.receiverId == userId }
+    }
+}

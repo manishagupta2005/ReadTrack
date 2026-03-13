@@ -17,12 +17,17 @@ struct ResourceRow: View {
         
         HStack {
             
+            // Resource Logo
             
             Image(image)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 80, height: 80)
-               
+               // .clipShape(Circle())
+            
+            
+            // Text
+            
             VStack(alignment: .leading) {
                 
                 Text(title)
@@ -41,10 +46,11 @@ struct ResourceRow: View {
         }
         .padding(.horizontal,15)
         .frame(height: 60)
-        .background(
-            RoundedRectangle(cornerRadius: 18)
-                .fill(Color.white.opacity(0.06))
-        )
+//        .background(
+//            RoundedRectangle(cornerRadius: 18)
+//                .fill(Color.white.opacity(0.06))
+//        )
+        .glassEffect(.clear.interactive(), in: RoundedRectangle(cornerRadius: 18))
     }
 }
 

@@ -13,6 +13,8 @@ enum FormattingCommand: Equatable {
     case toggleBold, toggleItalic, toggleUnderline
     case alignLeft, alignCenter, alignRight
     case bullets, numbered
+    case increaseFontSize, decreaseFontSize
+    case textColor
 }
 
 struct RichTextEditor: UIViewRepresentable {
@@ -26,11 +28,30 @@ struct RichTextEditor: UIViewRepresentable {
         let tv = UITextView()
         tv.isScrollEnabled = false
         tv.backgroundColor = .clear
-        tv.textContainerInset = UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12)
+        tv.textContainerInset = UIEdgeInsets(top: 14, left: 14, bottom: 14, right: 14)
         tv.delegate = context.coordinator
         tv.allowsEditingTextAttributes = true
         tv.keyboardDismissMode = .interactive
-        tv.attributedText = NSAttributedString(self.attributedText)
+
+        // Apply default attributes to the initial text
+        let mutable = NSMutableAttributedString(attributedText)
+        let fullRange = NSRange(location: 0, length: mutable.length)
+        // Ensure foreground color is .label (theme-adaptive)
+        mutable.addAttribute(.foregroundColor, value: UIColor.label, range: fullRange)
+        // Ensure default font
+        mutable.enumerateAttribute(.font, in: fullRange, options: []) { value, range, _ in
+            if value == nil {
+                mutable.addAttribute(.font, value: UIFont.systemFont(ofSize: 18), range: range)
+            }
+        }
+        tv.attributedText = mutable
+
+        // Set typing attributes for new text
+        tv.typingAttributes = [
+            .font: UIFont.systemFont(ofSize: 18),
+            .foregroundColor: UIColor.label
+        ]
+
         applyParagraphAlignment(in: tv, alignment: alignment)
         return tv
     }
@@ -75,6 +96,9 @@ struct RichTextEditor: UIViewRepresentable {
             case .alignRight: setAlignment(.right, in: uiView)
             case .bullets: insertBullets(in: uiView)
             case .numbered: insertNumbered(in: uiView)
+            case .increaseFontSize: adjustFontSize(by: 2, in: uiView)
+            case .decreaseFontSize: adjustFontSize(by: -2, in: uiView)
+            case .textColor: break // Color picker handled at view level
             }
             self.attributedText = AttributedString(uiView.attributedText)
             self.selectedRange = uiView.selectedRange
@@ -201,6 +225,24 @@ struct RichTextEditor: UIViewRepresentable {
             return UIFont(descriptor: desc, size: base.pointSize)
         }
         return base
+    }
+
+    func adjustFontSize(by delta: CGFloat, in textView: UITextView) {
+        let range = textView.selectedRange
+        if range.length == 0 {
+            let currentFont = (textView.typingAttributes[.font] as? UIFont) ?? .systemFont(ofSize: 18)
+            let newSize = max(10, min(72, currentFont.pointSize + delta))
+            textView.typingAttributes[.font] = currentFont.withSize(newSize)
+            return
+        }
+        let mutable = NSMutableAttributedString(attributedString: textView.attributedText)
+        mutable.enumerateAttribute(.font, in: range, options: []) { value, subrange, _ in
+            let baseFont = (value as? UIFont) ?? .systemFont(ofSize: 18)
+            let newSize = max(10, min(72, baseFont.pointSize + delta))
+            mutable.addAttribute(.font, value: baseFont.withSize(newSize), range: subrange)
+        }
+        textView.attributedText = mutable
+        textView.selectedRange = range
     }
 
     func insertBullets(in textView: UITextView) {

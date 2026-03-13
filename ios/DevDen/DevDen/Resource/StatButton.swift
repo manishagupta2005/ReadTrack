@@ -14,19 +14,18 @@ struct StatButton: View {
     
     var body: some View {
         
-        VStack(spacing: 4) {
+        HStack(spacing: 6) {
             
             Image(systemName: icon)
-                .foregroundColor(.orange)
-                .font(.system(size: 16))
+               
             
             Text(value)
-                
-                .font(.system(size: 13, weight: .medium))
+                .foregroundColor(.white)
+                .font(.system(size: 14))
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, 12)
         .padding(.vertical, 6)
-       
-        .cornerRadius(14)
+        .background(Color.white.opacity(0.06))
+        .cornerRadius(16)
     }
 }
