@@ -1,9 +1,11 @@
+
 //
 //  ResourceRow.swift
 //  DevDen
 //
 //  Created by Manisha on 06/03/26.
 //
+
 
 import SwiftUI
 
@@ -13,52 +15,70 @@ struct ResourceRow: View {
     var title: String
     var subtitle: String
     
+    private let shape = RoundedRectangle(cornerRadius: 22)
+    
     var body: some View {
         
-        HStack {
+        HStack(spacing: 16) {
+            VStack {
+                Image(image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 50, height: 60)
+                
+            }
             
-            // Resource Logo
-            
-            Image(image)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 80, height: 80)
-               // .clipShape(Circle())
-            
-            
-            // Text
-            
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: 2) {
                 
                 Text(title)
-                    .foregroundColor(.white)
-                    .font(.headline)
+                    .font(.headline .bold())
                 
                 Text(subtitle)
-                    .foregroundColor(.gray)
-                    .font(.subheadline)
+                    .font(.caption.bold())
+                    .foregroundStyle(.secondary)
             }
             
             Spacer()
             
             Image(systemName: "chevron.right")
-                .foregroundColor(.gray)
+                .foregroundStyle(.secondary)
         }
-        .padding(.horizontal,15)
-        .frame(height: 60)
-//        .background(
-//            RoundedRectangle(cornerRadius: 18)
-//                .fill(Color.white.opacity(0.06))
-//        )
-        .glassEffect(.clear.interactive(), in: RoundedRectangle(cornerRadius: 18))
+        .padding(14)
+        
+        .background(shape.fill(.clear))
+        
+        .glassEffect(.clear.interactive(true), in: shape)
     }
 }
 
 #Preview {
-    ResourceRow(
-        image: "tuf",
-        title: "A2Z DSA Sheet",
-        subtitle: "TakeUForward"
-    )
-    .background(.black)
+    
+    ZStack {
+        
+        Color(.systemBackground)
+            .ignoresSafeArea()
+        
+        VStack(spacing: 16) {
+            
+            ResourceRow(
+                image: "tuf",
+                title: "A2Z DSA Sheet",
+                subtitle: "TakeUForward"
+            )
+            
+            ResourceRow(
+                image: "gfg",
+                title: "Arrays Reference",
+                subtitle: "GeeksforGeeks"
+            )
+            
+            ResourceRow(
+                image: "harvard",
+                title: "Lecture 2 – Arrays",
+                subtitle: "Harvard CS50"
+            )
+        }
+        .padding()
+    }
 }
+

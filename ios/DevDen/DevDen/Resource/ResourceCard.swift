@@ -9,92 +9,92 @@ import SwiftUI
 
 struct ResourceCard: View {
     
-    var image: String
-    var title: String
-    var source: String
-    var subtitle: String
-    var upvotes: String
+    let resource: Resource
     
     var body: some View {
         
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 14) {
             
-            HStack(spacing: 10) {
+            HStack(spacing: 14) {
                 
-                Image(image)
-                    .resizable()
-                    .scaledToFill()
-//                    .frame(width: 125, height: 125)
-                    .clipShape(RoundedRectangle(cornerRadius: 24))
+                AsyncImage(url: URL(string: resource.mediaURL ?? "")) { image in
+                    image.resizable()
+                } placeholder: {
+                    RoundedRectangle(cornerRadius: 16)
+                        .fill(Color.white.opacity(0.1))
+                }
+                .frame(width: 70, height: 70)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
                 
-                VStack(alignment: .leading, spacing: 6) {
+             
+                VStack(alignment: .leading, spacing: 4) {
                     
-                    Text(title)
-                        .font(.title3)
-                        .fontWeight(.bold)
-                        .lineLimit(2)
+                    Text(resource.title)
+                        .font(.headline)
+                        .foregroundStyle(.white)
                     
-                    Text("(\(source))")
-                        .font(.title3)
-                        .fontWeight(.bold)
-                    
-                    Text(subtitle)
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
+                    Text(resource.description)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
                 
                 Spacer()
             }
             
+            
+            // MARK: Stats
             
             HStack(spacing: 16) {
                 
-                HStack(spacing: 6) {
-                    
-                    Image(systemName: "arrowshape.up.fill")
-                        .foregroundColor(.orange)
-                    
-                    Text(upvotes)
-                        .foregroundColor(.orange)
-                        .font(.system(size: 14, weight: .medium))
-                    
-                    Divider()
-                        .frame(height: 14)
-                    
-                    Image(systemName: "arrowshape.down")
-                        .foregroundColor(.gray)
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(Color.white.opacity(0.06))
-                .cornerRadius(18)
+                StatView(icon: "arrowshape.up.fill", value: format(resource.upvotes))
                 
-                
-                StatButton(icon: "message", value: "173")
+                StatView(icon: "message", value: "\(resource.comments)")
                 
                 Spacer()
                 
-                StatButton(icon: "arrowshape.turn.up.right", value: "1.1K")
+                StatView(icon: "arrowshape.turn.up.right", value: format(resource.shares))
+                
+               
             }
         }
-        .frame(width: .infinity, height: 150)
-        .padding(22)
-        .glassEffect(
-            .clear.interactive(true),
-            in: RoundedRectangle(cornerRadius: 30)
+        .padding(16)
+        .background(
+            RoundedRectangle(cornerRadius: 22)
+                .fill(Color.white.opacity(0.06))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 30)
-                .stroke(Color.white.opacity(0.15), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: 22)
+                .stroke(Color.white.opacity(0.05))
         )
     }
 }
-#Preview {
-    ResourceCard(
-        image: "tuf",
-        title: "A2Z DSA Sheet",
-        source: "Take U Forward",
-        subtitle: "Foundational Roadmap",
-        upvotes: "2.3K"
-    )
+
+
+func format(_ num: Int) -> String {
+    if num >= 1000 {
+        return String(format: "%.1fK", Double(num)/1000)
+    }
+    return "\(num)"
 }
+
+
+#Preview {
+    
+        
+        ResourceCard(
+            resource: Resource(
+                id: UUID(),
+                createdBy: UUID(),
+                title: "A2Z DSA Sheet",
+                description: "Foundational Roadmap",
+                mediaURL: nil,
+                createdAt: .now,
+                type: .practice,
+                upvotes: 2300,
+                comments: 173,
+                shares: 1100
+            )
+        )
+        .padding()
+    }
+

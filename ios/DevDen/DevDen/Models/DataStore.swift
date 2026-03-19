@@ -50,12 +50,16 @@ class DataStore {
     var communities: [Community]
     
     // MARK: - Comments
-    
+    var comments: [Comment]
     var commentLikes: [CommentLike]
     
     // MARK: - Recommendations
     
     var recommendations: [RecommendationModel]
+    
+    // MARK: - Resources
+    
+    var resources: [Resource]
     
     // MARK: - Init
     
@@ -572,6 +576,57 @@ class DataStore {
             PostVote(id: UUID(), postId: post4.id, userId: userDevansh.id, voteType: .downvote, createdAt: calendar.date(byAdding: .day, value: -1, to: now)!),
         ]
         
+        
+        // ──────────────────────────────────
+        // MARK: Mock Comments
+        // ──────────────────────────────────
+
+        let comment1 = Comment(
+            id: UUID(),
+            postId: post1.id,
+            authorId: userManisha.id,
+            parentCommentId: nil,
+            content: "Efforts finally paid off.",
+            likes: 23,
+            createdAt: calendar.date(byAdding: .hour, value: -7, to: now)!,
+            updatedAt: nil
+        )
+
+        let comment2 = Comment(
+            id: UUID(),
+            postId: post1.id,
+            authorId: userKartik.id,
+            parentCommentId: comment1.id,
+            content: "So done with this",
+            likes: 120,
+            createdAt: calendar.date(byAdding: .hour, value: -6, to: now)!,
+            updatedAt: nil
+        )
+
+        let comment3 = Comment(
+            id: UUID(),
+            postId: post1.id,
+            authorId: userDevansh.id,
+            parentCommentId: comment1.id,
+            content: "Is the result out?",
+            likes: 98,
+            createdAt: calendar.date(byAdding: .hour, value: -5, to: now)!,
+            updatedAt: nil
+        )
+
+        let comment4 = Comment(
+            id: UUID(),
+            postId: post2.id,
+            authorId: userAisha.id,
+            parentCommentId: nil,
+            content: "Great breakdown!",
+            likes: 45,
+            createdAt: calendar.date(byAdding: .hour, value: -4, to: now)!,
+            updatedAt: nil
+        )
+
+        self.comments = [comment1, comment2, comment3, comment4]
+        
         // ──────────────────────────────────
         // MARK: Mock Comment Likes
         // ──────────────────────────────────
@@ -624,6 +679,46 @@ class DataStore {
                 type: .user
             ),
         ]
+        let resource1 = Resource(
+            id: UUID(),
+            createdBy: userManisha.id,
+            title: "A2Z DSA Sheet",
+            description: "Foundational Roadmap",
+            mediaURL: "https://example.com/tuf.png",
+            createdAt: now,
+            type: .practice,
+            upvotes: 2300,
+            comments: 173,
+            shares: 1100
+        )
+
+        let resource2 = Resource(
+            id: UUID(),
+            createdBy: userKartik.id,
+            title: "Operating System Notes",
+            description: "Full OS theory for exams",
+            mediaURL: nil,
+            createdAt: now,
+            type: .theory,
+            upvotes: 1200,
+            comments: 95,
+            shares: 400
+        )
+
+        let resource3 = Resource(
+            id: UUID(),
+            createdBy: userPriyanshu.id,
+            title: "SwiftUI Full Course",
+            description: "Learn SwiftUI from scratch",
+            mediaURL: nil,
+            createdAt: now,
+            type: .video,
+            upvotes: 800,
+            comments: 60,
+            shares: 250
+        )
+
+        self.resources = [resource1, resource2, resource3]
     }
     
     // MARK: - Convenience Helpers

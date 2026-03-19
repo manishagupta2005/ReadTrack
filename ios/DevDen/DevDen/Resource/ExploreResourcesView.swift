@@ -9,9 +9,34 @@ import SwiftUI
 
 struct ExploreResourcesView: View {
     
-    @State private var selectedFilter = "All"
+    @Environment(DataStore.self) private var store
     
-    let filters = ["All","Practice","Theory","Videos"]
+    @State private var selectedFilter = "All"
+    @State private var searchText = ""
+    
+    let filters = ["All"] + ResourceType.allCases.map { $0.rawValue }
+    
+    var filteredResources: [Resource] {
+        
+        var results = store.resources
+        
+        // Search
+        if !searchText.isEmpty {
+            results = results.filter {
+                $0.title.localizedCaseInsensitiveContains(searchText) ||
+                $0.description.localizedCaseInsensitiveContains(searchText)
+            }
+        }
+        
+        // Filter
+        if selectedFilter != "All" {
+            results = results.filter {
+                $0.type.rawValue == selectedFilter
+            }
+        }
+        
+        return results
+    }
     
     var body: some View {
         
@@ -19,39 +44,36 @@ struct ExploreResourcesView: View {
             
             Color.black.ignoresSafeArea()
             
-            ScrollView(showsIndicators: false) {
+            ScrollView {
                 
                 VStack(spacing: 20) {
                     
-                    // MARK: Search Bar
+                    // MARK: Search
                     
                     HStack {
-                        
                         Image(systemName: "magnifyingglass")
-                            .foregroundColor(.gray)
+                            .foregroundStyle(.gray)
                         
-                        TextField("Search Learning Resources", text: .constant(""))
-                            .foregroundColor(.white)
+                        TextField("Search Learning Resources", text: $searchText)
+                            .foregroundStyle(.white)
                         
                         Spacer()
                         
                         Image(systemName: "mic.fill")
-                            .foregroundColor(.gray)
+                            .foregroundStyle(.gray)
                     }
-                    .padding(.horizontal,16)
-                    .frame(height:50)
+                    .padding(.horizontal, 16)
+                    .frame(height: 50)
                     .background(Color.white.opacity(0.06))
-                    .cornerRadius(25)
+                    .clipShape(RoundedRectangle(cornerRadius: 25))
                     
                     
                     // MARK: Filters
                     
                     ScrollView(.horizontal, showsIndicators: false) {
-                        
-                        HStack(spacing:16){
+                        HStack(spacing: 16) {
                             
-                            ForEach(filters,id:\.self){ filter in
-                                
+                            ForEach(filters, id: \.self) { filter in
                                 FilterChip(
                                     title: filter,
                                     isSelected: selectedFilter == filter
@@ -61,90 +83,38 @@ struct ExploreResourcesView: View {
                                 }
                             }
                         }
-                        .padding(.vertical,7)
+                        .padding(.vertical, 7)
                     }
                     
                     
-                    // MARK: Resource Cards
+                    // MARK: Cards
                     
-                    VStack(spacing:24){
+                    VStack(spacing: 20) {
                         
-                        NavigationLink {
-                            ResourceOverviewView()
-                        } label: {
-                            ResourceCard(
-                                image: "tuf",
-                                title: "A2Z DSA Sheet",
-                                source: "Take U Forward",
-                                subtitle: "Foundational Roadmap",
-                                upvotes: "2.3K"
-                            )
+                        if filteredResources.isEmpty {
+                            
+                            Text("No resources found")
+                                .foregroundStyle(.gray)
+                                .padding(.top, 40)
+                            
+                        } else {
+                            
+                            ForEach(filteredResources, id: \.id) { resource in
+                                
+                                NavigationLink {
+                                    ResourceOverviewView(resource: resource)
+                                } label: {
+                                    ResourceCard(resource: resource)
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
-                        .buttonStyle(.plain)
-                        
-                        
-                        NavigationLink {
-                            ResourceOverviewView()
-                        } label: {
-                            ResourceCard(
-                                image: "tuf",
-                                title: "Intro to Algorithms",
-                                source: "CLRS",
-                                subtitle: "Algorithmic Reference",
-                                upvotes: "2.1K"
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        
-                        
-                        NavigationLink {
-                            ResourceOverviewView()
-                        } label: {
-                            ResourceCard(
-                                image: "harvard",
-                                title: "Lecture 2 - Arrays",
-                                source: "Harvard CS50",
-                                subtitle: "Foundational DSA Topic",
-                                upvotes: "1K"
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        
-                        
-                        NavigationLink {
-                            ResourceOverviewView()
-                        } label: {
-                            ResourceCard(
-                                image: "gfg",
-                                title: "Arrays Reference",
-                                source: "GeeksforGeeks",
-                                subtitle: "Foundational DSA Topic",
-                                upvotes: "1.5K"
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        
-                        
-                        NavigationLink {
-                            ResourceOverviewView()
-                        } label: {
-                            ResourceCard(
-                                image: "gfg",
-                                title: "Arrays Sheet",
-                                source: "NeetCode",
-                                subtitle: "Foundational DSA Topic",
-                                upvotes: "1.5K"
-                            )
-                        }
-                        .buttonStyle(.plain)
                     }
-                    
-                    .padding(.bottom,30)
+                    .padding(.bottom, 30)
                 }
-                .padding(.horizontal,16)
+                .padding(.horizontal, 16)
             }
         }
-        
         .navigationTitle("Resources")
         .navigationBarTitleDisplayMode(.inline)
         .tint(.orange)
@@ -154,5 +124,6 @@ struct ExploreResourcesView: View {
 #Preview {
     NavigationStack {
         ExploreResourcesView()
+            .environment(DataStore())
     }
 }

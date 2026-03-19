@@ -9,7 +9,13 @@ import SwiftUI
 
 struct ResourceOverviewView: View {
     
-    let upvotes = "2.3K"
+    @Environment(DataStore.self) private var store
+    
+    let resource: Resource
+    
+    var author: User? {
+        store.user(for: resource.createdBy)
+    }
     
     var body: some View {
         
@@ -20,30 +26,60 @@ struct ResourceOverviewView: View {
                 
                 VStack(alignment: .leading, spacing: 22) {
                     
+                    // MARK: Header
                     
                     HStack(spacing: 16) {
                         
-                        Image("tuf")
-                            .resizable()
-                            .scaledToFill()
+                        if let mediaURL = resource.mediaURL,
+                           let url = URL(string: mediaURL) {
+                            
+                            AsyncImage(url: url) { image in
+                                image
+                                    .resizable()
+                                    .scaledToFill()
+                            } placeholder: {
+                                RoundedRectangle(cornerRadius: 22)
+                                    .fill(Color.white.opacity(0.1))
+                            }
                             .frame(width: 120, height: 120)
                             .clipShape(RoundedRectangle(cornerRadius: 22))
+                            
+                        } else {
+                            
+                            RoundedRectangle(cornerRadius: 22)
+                                .fill(Color.white.opacity(0.1))
+                                .frame(width: 120, height: 120)
+                                .overlay(
+                                    Image(systemName: "doc.text")
+                                        .foregroundStyle(.gray)
+                                )
+                        }
+                        
                         
                         VStack(alignment: .leading, spacing: 6) {
                             
-                            Text("A2Z DSA Sheet")
+                            Text(resource.title)
                                 .font(.system(size: 18, weight: .bold))
-                                .foregroundColor(.primary)
+                                .foregroundStyle(.white)
                             
-                            // Source
-                            Text("(Take U Forward)")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(.primary)
+                            if let author {
+                                Text(author.username)
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundStyle(.gray)
+                            }
                             
-                            // Subtitle
-                            Text("Foundational Roadmap")
-                                .foregroundColor(.secondary)
+                            Text(resource.createdAt, style: .date)
+                                .foregroundStyle(.secondary)
                                 .font(.system(size: 14))
+                            
+                            // 🔥 Type Badge
+                            Text(resource.type.rawValue)
+                                .font(.caption)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(Color.orange.opacity(0.2))
+                                .foregroundStyle(.orange)
+                                .clipShape(Capsule())
                         }
                         
                         Spacer()
@@ -56,93 +92,33 @@ struct ResourceOverviewView: View {
                         
                         Text("Description")
                             .font(.headline)
-                            .foregroundColor(.primary)
+                            .foregroundStyle(.white)
                         
-                        Text("A step-by-step problem roadmap for mastering core DSA concepts.")
+                        Text(resource.description)
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                     
                     
-                    // MARK: Info
+                    // MARK: Open Resource
                     
-                    VStack(alignment: .leading, spacing: 10) {
+                    if let mediaURL = resource.mediaURL,
+                       let url = URL(string: mediaURL) {
                         
-                        HStack {
-                            Text("Level")
-                                .foregroundColor(.primary)
-                                .frame(width: 80, alignment: .leading)
+                        Link(destination: url) {
                             
-                            Text("Beginner → Intermediate")
-                                .foregroundColor(.white)
-                        }
-                        
-                        HStack {
-                            Text("Topic")
-                                .foregroundColor(.primary)
-                                .frame(width: 80, alignment: .leading)
-                            
-                            Text("Arrays fundamentals, patterns")
+                            HStack {
+                                Image(systemName: "arrow.up.right.circle.fill")
                                 
+                                Text("Open Resource")
+                                    .fontWeight(.medium)
+                            }
+                            .foregroundColor(.black)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 50)
+                            .background(Color.orange)
+                            .clipShape(RoundedRectangle(cornerRadius: 30))
                         }
-                        
-                        HStack {
-                            Text("Format")
-                                .foregroundColor(.primary)
-                                .frame(width: 80, alignment: .leading)
-                            
-                            Text("Practice-driven")
-                                
-                        }
-                    }
-                    
-                    
-                    Button {
-                        
-                    } label: {
-                        
-                        HStack {
-                            Image(systemName: "arrow.up.right.circle.fill")
-                            
-                            Text("Open Resources")
-                                .fontWeight(.medium)
-                        }
-                        .foregroundColor(.black)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 50)
-                        .background(Color.orange)
-                        .cornerRadius(30)
-                    }
-                    
-                
-                    
-                    HStack(spacing: 16) {
-                        
-                        HStack(spacing: 6) {
-                            
-                            Image(systemName: "arrowshape.up.fill")
-                                .foregroundColor(.orange)
-                            
-                            Text(upvotes)
-                                .foregroundColor(.orange)
-                                .font(.system(size: 14, weight: .medium))
-                            
-                            Divider()
-                                .frame(height: 14)
-                            
-                            Image(systemName: "arrowshape.down")
-                               
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.06))
-                        .cornerRadius(18)
-                        
-                        StatButton(icon: "message", value: "173")
-                        
-                        Spacer()
-                        
-                        StatButton(icon: "arrowshape.turn.up.right", value: "1.1K")
                     }
                     
                     
@@ -151,9 +127,11 @@ struct ResourceOverviewView: View {
                     Text("Comments")
                         .font(.title3)
                         .fontWeight(.bold)
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                     
-                    CommentCard()
+                    Text("Comments will be available when resources support discussions.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
                 .padding(24)
             }
@@ -164,8 +142,3 @@ struct ResourceOverviewView: View {
     }
 }
 
-#Preview {
-    NavigationStack {
-        ResourceOverviewView()
-    }
-}

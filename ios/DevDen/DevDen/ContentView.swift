@@ -32,7 +32,7 @@ struct ContentView: View {
                     ResourcesView()
                     }
                 }
-                .badge("!")
+               
 
                 Tab("For You", systemImage: "star.fill", value: 3) {
                     Text("For You")
