@@ -19,10 +19,8 @@ struct SnippetHighlightingView: View {
     var body: some View {
         NavigationStack {
             HighlightedCodeEditor(code: $codeText)
-                .background(Color(red: 0.12, green: 0.12, blue: 0.14))
-                .navigationTitle("Code Snippet")
+                
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbarBackground(.visible, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button {
@@ -31,15 +29,37 @@ struct SnippetHighlightingView: View {
                             Image(systemName: "xmark")
                         }
                     }
+                    ToolbarItem(placement: .principal) {
+                        Menu {
+                            // File interactions menu placeholder
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text(codeText.isEmpty ? "Untitled" : "Code Snippet")
+                                    .font(.headline)
+                                    .foregroundColor(.white)
+                                Image(systemName: "chevron.down")
+                                    .font(.caption)
+                                    .foregroundColor(.orange)
+                            }
+                        }
+                    }
                     ToolbarItem(placement: .confirmationAction) {
                         Button {
-                            onDone(codeText)
-                            dismiss()
+                            if !codeText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                onDone(codeText)
+                                dismiss()
+                            }
                         } label: {
-                            Image(systemName: "checkmark")
+                            Group {
+                                if codeText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                    Text("Add")
+                                } else {
+                                    Image(systemName: "checkmark")
+                                        
+                                }
+                            }
                         }
                         .buttonStyle(.glassProminent)
-                        .disabled(codeText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
                 }
         }

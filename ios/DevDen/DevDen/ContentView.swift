@@ -15,7 +15,7 @@ struct ContentView: View {
             TabView(selection: $selectedTab) {
                 Tab("Discussion", systemImage: "person.2.fill", value: 0) {
                     NavigationStack {
-                        CommunityFeedView()
+                        
                     }
                 }
                 .badge(2)
@@ -35,7 +35,9 @@ struct ContentView: View {
                
 
                 Tab("For You", systemImage: "star.fill", value: 3) {
-                    Text("For You")
+                    NavigationStack {
+                        CommunityFeedView()
+                    }
                 }
             }
         }
@@ -44,5 +46,8 @@ struct ContentView: View {
 }
 
 #Preview {
+    let dataStore = DataStore()
+    
     ContentView(isInCanvas: .constant(false))
+        .environment(dataStore)
 }

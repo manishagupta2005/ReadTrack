@@ -6,85 +6,134 @@
 //
 
 import SwiftUI
+import UIKit
 
-struct InfiniteCanvasView: View {
+struct InfiniteCanvasView: UIViewRepresentable {
+    var transform: CanvasTransformState
+    var isEditingMode: Bool
+    var onTap: () -> Void
 
-    @Binding var offset: CGSize
-    @Binding var scale: CGFloat
-    @Binding var lastScale: CGFloat
+    func makeUIView(context: Context) -> InfiniteCanvasUIView {
+        let view = InfiniteCanvasUIView()
+        view.coordinator = context.coordinator
+        view.onTap = onTap
+        return view
+    }
 
-    @State private var currentOffset = CGSize.zero
+    func updateUIView(_ uiView: InfiniteCanvasUIView, context: Context) {
+        context.coordinator.transform = transform
+        uiView.setEditingMode(isEditingMode)
+        uiView.updateTransform(offset: transform.offset, scale: transform.scale)
+    }
 
-    var body: some View {
-        GeometryReader { geometry in
-            ZStack {
-                // Grid background for infinite canvas feel
-                GridPatternView(offset: offset, scale: scale)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color(uiColor: .systemBackground))
-            .gesture(
-                DragGesture()
-                    .onChanged { value in
-                        offset = CGSize(
-                            width: currentOffset.width
-                                + value.translation.width,
-                            height: currentOffset.height
-                                + value.translation.height
-                        )
-                    }
-                    .onEnded { _ in
-                        currentOffset = offset
-                    }
-            )
-            .gesture(
-                MagnificationGesture()
-                    .onChanged { value in
-                        let delta = value / lastScale
-                        lastScale = value
-                        scale *= delta
-                    }
-                    .onEnded { _ in
-                        lastScale = 1.0
-                    }
-            )
+    func makeCoordinator() -> Coordinator { Coordinator(transform) }
+
+    class Coordinator: NSObject {
+        var transform: CanvasTransformState
+        init(_ transform: CanvasTransformState) { self.transform = transform }
+
+        func onPan(delta: CGSize) {
+            transform.applyPan(delta: delta)
+        }
+
+        func onPinch(delta: CGFloat, midpoint: CGPoint) {
+            transform.applyPinch(delta: delta, midpoint: midpoint)
         }
     }
 }
 
-struct GridPatternView: View {
-    let offset: CGSize
-    let scale: CGFloat
+final class InfiniteCanvasUIView: UIView {
 
-    var body: some View {
-        Canvas { context, size in
-            let step: CGFloat = 40 * scale
-            let dotRadius: CGFloat = max(0.75, 1.5 * min(scale, 1.0))
+    weak var coordinator: InfiniteCanvasView.Coordinator?
+    var onTap: (() -> Void)?
 
-            // Calculate starting offsets so dots align with panning/zooming
-            let startX = (offset.width).truncatingRemainder(dividingBy: step)
-            let startY = (offset.height).truncatingRemainder(dividingBy: step)
+    private let gridLayer = GridLayer()
+    private var panStart: CGSize = .zero
+    private var lastPinchScale: CGFloat = 1.0
 
-            var y = startY
-            while y < size.height {
-                var x = startX
-                while x < size.width {
-                    let rect = CGRect(
-                        x: x - dotRadius,
-                        y: y - dotRadius,
-                        width: dotRadius * 2,
-                        height: dotRadius * 2
-                    )
-                    context.fill(
-                        Path(ellipseIn: rect),
-                        with: .color(Color.secondary.opacity(0.2))
-                    )
-                    x += step
-                }
-                y += step
-            }
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setup()
+    }
 
-            context.stroke(Path(), with: .color(.clear))
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        setup()
+    }
+
+    private func setup() {
+        backgroundColor = .clear
+        layer.addSublayer(gridLayer)
+
+        let pan = UIPanGestureRecognizer(target: self, action: #selector(handlePan))
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = self
+        addGestureRecognizer(pan)
+
+        let pinch = UIPinchGestureRecognizer(target: self, action: #selector(handlePinch))
+        pinch.delegate = self
+        addGestureRecognizer(pinch)
+
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+        addGestureRecognizer(tap)
+    }
+
+    func setEditingMode(_ editing: Bool) {
+        gestureRecognizers?.forEach { $0.isEnabled = !editing }
+    }
+
+    func updateTransform(offset: CGSize, scale: CGFloat) {
+        gridLayer.offset = offset
+        gridLayer.scale  = scale
+        gridLayer.setNeedsDisplay()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        gridLayer.frame = bounds
+        gridLayer.setNeedsDisplay()
+    }
+
+    @objc private func handleTap(_ g: UITapGestureRecognizer) {
+        onTap?()
+    }
+
+    @objc private func handlePan(_ g: UIPanGestureRecognizer) {
+        switch g.state {
+        case .began:
+            panStart = .zero
+        case .changed:
+            let t = g.translation(in: self)
+            let delta = CGSize(width: t.x - panStart.width, height: t.y - panStart.height)
+            panStart = CGSize(width: t.x, height: t.y)
+            coordinator?.onPan(delta: delta)
+        default: break
         }
     }
+
+    @objc private func handlePinch(_ g: UIPinchGestureRecognizer) {
+        switch g.state {
+        case .began:
+            lastPinchScale = g.scale
+        case .changed:
+            let delta = g.scale / lastPinchScale
+            lastPinchScale = g.scale
+            let midpoint: CGPoint = g.numberOfTouches == 2 ? {
+                let p1 = g.location(ofTouch: 0, in: self)
+                let p2 = g.location(ofTouch: 1, in: self)
+                return CGPoint(x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2)
+            }() : CGPoint(x: bounds.midX, y: bounds.midY)
+            coordinator?.onPinch(delta: delta, midpoint: midpoint)
+        case .ended, .cancelled:
+            lastPinchScale = 1.0
+        default: break
+        }
+    }
+}
+
+extension InfiniteCanvasUIView: UIGestureRecognizerDelegate {
+    func gestureRecognizer(
+        _ g: UIGestureRecognizer,
+        shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
+    ) -> Bool { true }
 }

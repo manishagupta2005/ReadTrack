@@ -52,6 +52,63 @@ struct ResourcesView: View {
                             .onTapGesture {
                                 withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
                                     showArrays = true
+                    VStack(alignment: .leading, spacing: 24) {
+                        
+                       
+                        
+//                        Text("Resources")
+//                            .font(.system(size: 34, weight: .bold))
+//                            .foregroundColor(.white)
+//                        
+                        HStack {
+                            
+                            Image(systemName: "magnifyingglass")
+                                .foregroundColor(.gray)
+                            
+                            TextField("Search Topics", text: .constant(""))
+//                                .foregroundColor(.white)
+                            
+                            Spacer()
+                            
+                            Image(systemName: "mic.fill")
+                                .foregroundColor(.gray)
+                        }
+                        .padding(.horizontal, 16)
+                        .frame(height: 52)
+                        .glassEffect(.clear.interactive(true),
+                                     in: RoundedRectangle(cornerRadius: 26))
+
+                        VStack(spacing: 0) {
+                            
+                            TopicCard(
+                                title: "Basics",
+                                icon: "bolt.fill",
+                                state: .completed
+                            )
+                            
+                            ConnectorLine()
+                            
+                            
+                            if showArrays {
+                                
+                                ExpandedArraysView()
+                                    .transition(.opacity)
+                                
+                            } else {
+                                
+                                TopicCard(
+                                    title: "Arrays I",
+                                    icon: "square.grid.3x2",
+                                    state: .current
+                                )
+                                .onTapGesture {
+                                    
+                                    withAnimation(.spring(
+                                        response: 0.4,
+                                        dampingFraction: 0.85
+                                    )) {
+                                        showArrays = true
+                                    }
                                 }
                             }
                     }

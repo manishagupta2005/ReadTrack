@@ -29,6 +29,8 @@ struct ExpandedArraysView: View {
                 Image(systemName: "square.grid.3x2.fill")
                     .font(.title2)
                     .foregroundStyle(.accent)
+                Image(systemName: "square.grid.3x2")
+                    .foregroundColor(.orange)
             }
             
             Text("Master dynamic arrays, memory layout and static array techniques.")

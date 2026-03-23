@@ -12,90 +12,85 @@ import SwiftUI
 struct TextFormattingToolbar: View {
     @Binding var command: FormattingCommand?
     @Binding var alignment: TextAlignment
+    @State private var showColorPicker = false
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 8) {
             // MARK: Font Size Controls
-            Group {
-                Button { command = .decreaseFontSize } label: {
-                    Image(systemName: "textformat.size.smaller")
-                        .frame(width: 28, height: 28)
-                }
-                Button { command = .increaseFontSize } label: {
-                    Image(systemName: "textformat.size.larger")
-                        .frame(width: 28, height: 28)
-                }
+            Button(action: { command = .decreaseFontSize }) {
+                Image(systemName: "textformat.size.smaller")
+            }
+            Button(action: { command = .increaseFontSize }) {
+                Image(systemName: "textformat.size.larger")
             }
 
-            divider
+            Divider()
 
             // MARK: Text Style
-            Group {
-                Button { command = .toggleBold } label: {
-                    Image(systemName: "bold")
-                        .frame(width: 28, height: 28)
-                }
-                Button { command = .toggleItalic } label: {
-                    Image(systemName: "italic")
-                        .frame(width: 28, height: 28)
-                }
-                Button { command = .toggleUnderline } label: {
-                    Image(systemName: "underline")
-                        .frame(width: 28, height: 28)
-                }
+            Button(action: { command = .toggleBold }) {
+                Image(systemName: "bold")
+            }
+            Button(action: { command = .toggleItalic }) {
+                Image(systemName: "italic")
+            }
+            Button(action: { command = .toggleUnderline }) {
+                Image(systemName: "underline")
             }
 
-            divider
+            Divider()
 
-            // MARK: Alignment
-            Group {
-                Button { alignment = .leading; command = .alignLeft } label: {
-                    Image(systemName: "text.alignleft")
-                        .frame(width: 28, height: 28)
+            // MARK: Alignment Menu
+            Menu {
+                Button(action: { alignment = .leading; command = .alignLeft }) {
+                    Label("Left", systemImage: "text.alignleft")
                 }
-                Button { alignment = .center; command = .alignCenter } label: {
-                    Image(systemName: "text.aligncenter")
-                        .frame(width: 28, height: 28)
+                Button(action: { alignment = .center; command = .alignCenter }) {
+                    Label("Center", systemImage: "text.aligncenter")
                 }
-                Button { alignment = .trailing; command = .alignRight } label: {
-                    Image(systemName: "text.alignright")
-                        .frame(width: 28, height: 28)
+                Button(action: { alignment = .trailing; command = .alignRight }) {
+                    Label("Right", systemImage: "text.alignright")
                 }
+            } label: {
+                Image(systemName: "text.alignleft")
             }
 
-            divider
+            Divider()
 
-            // MARK: Lists
-            Group {
-                Button { command = .bullets } label: {
-                    Image(systemName: "list.bullet")
-                        .frame(width: 28, height: 28)
+            // MARK: Lists Menu
+            Menu {
+                Button(action: { command = .bullets }) {
+                    Label("Bullets", systemImage: "list.bullet")
                 }
-                Button { command = .numbered } label: {
-                    Image(systemName: "list.number")
-                        .frame(width: 28, height: 28)
+                Button(action: { command = .numbered }) {
+                    Label("Numbered", systemImage: "list.number")
                 }
+            } label: {
+                Image(systemName: "list.bullet")
             }
 
-            divider
+            Divider()
 
             // MARK: Text Color
-            Button { command = .textColor } label: {
+            Button(action: { showColorPicker = true }) {
                 Image(systemName: "paintpalette")
-                    .frame(width: 28, height: 28)
             }
+
+            Spacer()
         }
         .font(.callout)
         .buttonStyle(.plain)
         .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-
-        .glassEffect(.clear.interactive(), in: Capsule())
-    }
-
-    private var divider: some View {
-        Rectangle()
-            .fill(Color.secondary.opacity(0.3))
-            .frame(width: 1, height: 18)
+        .padding(.vertical, 8)
+        .confirmationDialog(
+            "Text Color",
+            isPresented: $showColorPicker,
+            actions: {
+                Button("Black") { command = .textColor }
+                Button("Red") { command = .textColor }
+                Button("Blue") { command = .textColor }
+                Button("Green") { command = .textColor }
+                Button("Cancel", role: .cancel) { }
+            }
+        )
     }
 }

@@ -61,6 +61,7 @@ private struct _CodeEditorRepresentable: UIViewRepresentable {
         var externalChangeInFlight = false
 
         private let highlight = Highlight()
+        private var debounceTask: Task<Void, Never>?
         private var highlightTask: Task<Void, Never>?
         private let fontSize: CGFloat
         private let gutterWidth: CGFloat
@@ -70,8 +71,21 @@ private struct _CodeEditorRepresentable: UIViewRepresentable {
             self.gutterWidth = gutterWidth
         }
 
+        func detectLanguage(from text: String) -> String? {
+            if text.contains("import SwiftUI") { return "swift" }
+            if text.contains("fun ") || text.contains("val ") { return "kotlin" }
+            if text.contains("def ") { return "python" }
+            if text.contains("#include") { return "cpp" }
+            if text.contains("function ") || text.contains("=>") { return "javascript" }
+            if text.contains("<html") { return "xml" }
+            return nil
+        }
+
         func scheduleHighlight(text: String, container: CodeEditorContainerView) {
+            debounceTask?.cancel()
             highlightTask?.cancel()
+
+            guard text.count < 20000 else { return }
 
             // Nothing meaningful to highlight
             let core = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -80,52 +94,74 @@ private struct _CodeEditorRepresentable: UIViewRepresentable {
                 return
             }
 
-            highlightTask = Task { @MainActor [weak self, weak container] in
-                guard let self, let container else { return }
+            debounceTask = Task { [weak self, weak container] in
                 do {
-                    // ✅ Only send trimmed content to highlighter —
-                    //    trailing whitespace/newlines are re-appended manually below
-                    let result = try await highlight.request(core, colors: .dark(.atomOne))
-
-                    guard !Task.isCancelled, container.textView.text == text else { return }
-
-                    let mutable = NSMutableAttributedString(result.attributedText)
-
-                    // ✅ Re-attach trailing whitespace the highlighter stripped
-                    let trailingSuffix = text.suffix(text.count - mutable.string.count)
-                    if !trailingSuffix.isEmpty {
-                        mutable.append(NSAttributedString(
-                            string: String(trailingSuffix),
-                            attributes: container.defaultTypingAttributes
-                        ))
-                    }
-
-                    // Enforce monospaced font across the whole string
-                    mutable.addAttribute(
-                        .font,
-                        value: UIFont.monospacedSystemFont(ofSize: fontSize, weight: .regular),
-                        range: NSRange(location: 0, length: mutable.length)
-                    )
-
-                    let textView = container.textView
-                    let savedRange = textView.selectedRange
-
-                    // ✅ beginEditing/endEditing suppresses the flicker flash
-                    textView.textStorage.beginEditing()
-                    textView.textStorage.setAttributedString(mutable)
-                    textView.textStorage.endEditing()
-
-                    // Restore cursor + typing attrs so next keypress inherits correct style
-                    textView.typingAttributes = container.defaultTypingAttributes
-                    let safeEnd = textView.textStorage.length
-                    textView.selectedRange = NSRange(
-                        location: min(savedRange.location, safeEnd),
-                        length: min(savedRange.length, max(0, safeEnd - savedRange.location))
-                    )
-
-                    container.gutterView.update(for: textView)
+                    try await Task.sleep(nanoseconds: 120_000_000) // ~120ms
                 } catch {
-                    // Plain text remains visible — silent fail
+                    return // aborted early due to new keystroke
+                }
+
+                guard let self, let container else { return }
+                guard !Task.isCancelled else { return }
+
+                self.highlightTask = Task { [weak self, weak container] in
+                    guard let self, let container else { return }
+
+                    do {
+                        let lang = self.detectLanguage(from: text)
+                        let reqMode: HighlightMode = lang != nil ? .languageAlias(lang!) : .automatic
+
+                        //    trailing whitespace/newlines are re-appended manually below
+                        let result = try await self.highlight.request(
+                            core,
+                            mode: reqMode,
+                            colors: .dark(.atomOne)
+                        )
+
+                        guard !Task.isCancelled else { return }
+                        
+                        // Hop back to MainActor to update the UITextView safely
+                        await MainActor.run {
+                            guard container.textView.text == text else { return }
+
+                            let mutable = NSMutableAttributedString(result.attributedText)
+                            
+                            // We need to append back any trailing whitespaces/newlines stripped from `core`
+                            let trailingSuffix = text.suffix(text.count - mutable.string.count)
+                            if !trailingSuffix.isEmpty {
+                                mutable.append(NSAttributedString(
+                                    string: String(trailingSuffix),
+                                    attributes: container.defaultTypingAttributes
+                                ))
+                            }
+                            mutable.addAttribute(
+                                .font,
+                                value: UIFont.monospacedSystemFont(ofSize: self.fontSize, weight: .regular),
+                                range: NSRange(location: 0, length: mutable.length)
+                            )
+
+                            let textView = container.textView
+                            let savedRange = textView.selectedRange
+
+                            // beginEditing/endEditing suppresses the flicker flash
+                            textView.textStorage.beginEditing()
+                            textView.textStorage.setAttributedString(mutable)
+                            textView.textStorage.endEditing()
+
+                            // Restore cursor + typing attrs so next keypress inherits correct style
+                            textView.typingAttributes = container.defaultTypingAttributes
+                            let safeEnd = textView.textStorage.length
+                            textView.selectedRange = NSRange(
+                                location: min(savedRange.location, safeEnd),
+                                length: min(savedRange.length, max(0, safeEnd - savedRange.location))
+                            )
+
+                            container.gutterView.update(for: textView)
+                            container.highlightCurrentLine()
+                        }
+                    } catch {
+                        // Plain text remains visible — silent fail
+                    }
                 }
             }
         }
@@ -133,6 +169,38 @@ private struct _CodeEditorRepresentable: UIViewRepresentable {
 }
 
 // MARK: - Container View
+
+final class DashedSeparatorView: UIView {
+    var isVertical: Bool = true
+    var dashColor: UIColor = .white.withAlphaComponent(0.15)
+    
+    private let shapeLayer = CAShapeLayer()
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        layer.addSublayer(shapeLayer)
+        isUserInteractionEnabled = false
+    }
+    required init?(coder: NSCoder) { fatalError() }
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        shapeLayer.strokeColor = dashColor.cgColor
+        shapeLayer.lineDashPattern = [4, 4]
+        shapeLayer.lineWidth = 1
+        shapeLayer.fillColor = nil
+        
+        let path = UIBezierPath()
+        if isVertical {
+            path.move(to: CGPoint(x: bounds.midX, y: 0))
+            path.addLine(to: CGPoint(x: bounds.midX, y: bounds.height))
+        } else {
+            path.move(to: CGPoint(x: 0, y: bounds.midY))
+            path.addLine(to: CGPoint(x: bounds.width, y: bounds.midY))
+        }
+        shapeLayer.path = path.cgPath
+    }
+}
 
 protocol _CodeEditorDelegate: AnyObject {
     func scheduleHighlight(text: String, container: CodeEditorContainerView)
@@ -146,6 +214,10 @@ final class CodeEditorContainerView: UIView, UITextViewDelegate, UIScrollViewDel
     let gutterView: LineNumberGutterView
     let scrollView: UIScrollView
     let textView: UITextView
+    
+    let placeholderLabel: UILabel
+    let topSeparator: DashedSeparatorView
+    let verticalSeparator: DashedSeparatorView
 
     private let gutterWidth: CGFloat
     private let fontSize: CGFloat
@@ -167,6 +239,17 @@ final class CodeEditorContainerView: UIView, UITextViewDelegate, UIScrollViewDel
         gutterView = LineNumberGutterView(fontSize: fontSize, width: gutterWidth)
         gutterView.backgroundColor = .clear
         gutterView.isUserInteractionEnabled = false
+        
+        topSeparator = DashedSeparatorView()
+        topSeparator.isVertical = false
+        verticalSeparator = DashedSeparatorView()
+        verticalSeparator.isVertical = true
+        
+        placeholderLabel = UILabel()
+        placeholderLabel.text = "Paste or write your code here"
+        placeholderLabel.textColor = UIColor.white.withAlphaComponent(0.3)
+        placeholderLabel.font = .monospacedSystemFont(ofSize: fontSize, weight: .regular)
+        placeholderLabel.isUserInteractionEnabled = false
 
         scrollView = UIScrollView()
         scrollView.backgroundColor = .clear
@@ -174,6 +257,7 @@ final class CodeEditorContainerView: UIView, UITextViewDelegate, UIScrollViewDel
         scrollView.keyboardDismissMode = .interactive
 
         textView = UITextView()
+        textView.tintColor = .systemOrange // cursor color
         textView.isScrollEnabled = false
         textView.backgroundColor = .clear
         textView.textColor = .white
@@ -185,7 +269,7 @@ final class CodeEditorContainerView: UIView, UITextViewDelegate, UIScrollViewDel
         textView.smartQuotesType = .no
         textView.smartInsertDeleteType = .no
         textView.keyboardAppearance = .dark
-        textView.textContainerInset = UIEdgeInsets(top: 12, left: 8, bottom: 12, right: 12)
+        textView.textContainerInset = UIEdgeInsets(top: 8, left: 8, bottom: 12, right: 22)
 
         super.init(frame: .zero)
 
@@ -194,15 +278,12 @@ final class CodeEditorContainerView: UIView, UITextViewDelegate, UIScrollViewDel
         scrollView.delegate = self
 
         scrollView.addSubview(textView)
+        scrollView.addSubview(placeholderLabel)
+        
         addSubview(scrollView)
         addSubview(gutterView) // on top so it occludes scroll content behind it
-
-        textView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            textView.topAnchor.constraint(equalTo: scrollView.topAnchor),
-            textView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
-            textView.widthAnchor.constraint(equalTo: scrollView.widthAnchor),
-        ])
+        addSubview(topSeparator)
+        addSubview(verticalSeparator)
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -211,9 +292,25 @@ final class CodeEditorContainerView: UIView, UITextViewDelegate, UIScrollViewDel
         super.layoutSubviews()
         // Gutter: fixed strip on the left, always full height
         gutterView.frame = CGRect(x: 0, y: 0, width: gutterWidth, height: bounds.height)
-        // ScrollView: full bounds; content inset keeps text clear of gutter
-        scrollView.frame = bounds
-        scrollView.contentInset = UIEdgeInsets(top: 0, left: gutterWidth, bottom: 0, right: 0)
+        
+        // Separators
+        topSeparator.frame = CGRect(x: 0, y: 0, width: bounds.width, height: 1)
+        verticalSeparator.frame = CGRect(x: gutterWidth, y: 0, width: 1, height: bounds.height)
+        
+        // ScrollView: shift to right to prevent text overlap and inset resetting bugs (account for separator width)
+        scrollView.frame = CGRect(x: gutterWidth + 1, y: 0, width: bounds.width - gutterWidth - 1, height: bounds.height)
+        scrollView.contentInset = .zero
+        
+        let textInset = textView.textContainerInset
+        let fitWidth = max(scrollView.bounds.width, 1)
+        let placeholderSize = placeholderLabel.sizeThatFits(CGSize(width: fitWidth - textInset.left - textInset.right, height: .greatestFiniteMagnitude))
+        placeholderLabel.frame = CGRect(
+            x: textInset.left + 5,
+            y: textInset.top,
+            width: placeholderSize.width,
+            height: placeholderSize.height
+        )
+        
         refreshContentSize()
     }
 
@@ -227,16 +324,18 @@ final class CodeEditorContainerView: UIView, UITextViewDelegate, UIScrollViewDel
     private func refreshContentSize() {
         let fitWidth = max(scrollView.bounds.width, 1)
         let size = textView.sizeThatFits(CGSize(width: fitWidth, height: .greatestFiniteMagnitude))
-        textView.frame.size = CGSize(width: fitWidth, height: size.height)
-        scrollView.contentSize = CGSize(width: fitWidth, height: size.height)
+        
+        // explicitly size and position textView inside scrollView without AutoLayout
+        textView.frame = CGRect(x: 0, y: 0, width: fitWidth, height: max(size.height, scrollView.bounds.height))
+        scrollView.contentSize = textView.frame.size
+        
         gutterView.contentHeight = size.height
+        placeholderLabel.isHidden = !textView.text.isEmpty
     }
 
     // MARK: UITextViewDelegate
 
     func textViewDidChange(_ textView: UITextView) {
-        // ✅ Always restore typing attributes immediately on change —
-        //    this is what makes trailing spaces/newlines stick
         textView.typingAttributes = defaultTypingAttributes
 
         refreshContentSize()
@@ -245,6 +344,47 @@ final class CodeEditorContainerView: UIView, UITextViewDelegate, UIScrollViewDel
         let text = textView.text ?? ""
         onCodeChange?(text)
         coordinator?.scheduleHighlight(text: text, container: self)
+        
+        highlightCurrentLine()
+    }
+
+    func textViewDidChangeSelection(_ textView: UITextView) {
+        highlightCurrentLine()
+    }
+
+    func highlightCurrentLine() {
+        guard let textRange = textView.selectedTextRange else { return }
+
+        let cursor = textView.offset(from: textView.beginningOfDocument, to: textRange.start)
+        let nsText = textView.text as NSString
+
+        let lineRange = nsText.lineRange(for: NSRange(location: cursor, length: 0))
+
+        let layoutManager = textView.layoutManager
+        let textContainer = textView.textContainer
+
+        let glyphRange = layoutManager.glyphRange(forCharacterRange: lineRange, actualCharacterRange: nil)
+        let rect = layoutManager.boundingRect(forGlyphRange: glyphRange, in: textContainer)
+        
+//        if rect.height == 0 {
+//            rect.height = UIFont.monospacedSystemFont(ofSize: fontSize, weight: .regular).lineHeight
+//        }
+
+        let highlightViewTag = 999
+
+        scrollView.viewWithTag(highlightViewTag)?.removeFromSuperview()
+
+        let highlightView = UIView(frame: CGRect(
+            x: 0,
+            y: rect.origin.y + textView.textContainerInset.top,
+            width: scrollView.bounds.width,
+            height: rect.height
+        ))
+
+        highlightView.backgroundColor = UIColor.systemOrange.withAlphaComponent(0.1)
+        highlightView.tag = highlightViewTag
+
+        scrollView.insertSubview(highlightView, belowSubview: textView)
     }
 
     // MARK: UIScrollViewDelegate — sync gutter vertically with scroll
@@ -296,14 +436,14 @@ final class LineNumberGutterView: UIView {
                 origins.append(rect.origin.y + topInset)
             } else {
                 // Empty line — extrapolate from previous
-                origins.append((origins.last ?? topInset) + font.lineHeight)
+                origins.append(origins.isEmpty ? topInset : origins.last! + font.lineHeight)
             }
             charIndex = NSMaxRange(lineRange)
         }
 
         // Trailing newline = one extra blank line shown
         if text.hasSuffix("\n") || text.isEmpty {
-            origins.append((origins.last ?? topInset) + font.lineHeight)
+            origins.append(origins.isEmpty ? topInset : origins.last! + font.lineHeight)
         }
 
         lineOrigins = origins

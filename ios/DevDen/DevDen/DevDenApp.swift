@@ -16,6 +16,7 @@ struct DevDenApp: App {
             ContentView(isInCanvas: .constant(false))
                 .environment(dataStore)
                // .preferredColorScheme(.dark)
+//                .preferredColorScheme(.dark)
         }
     }
 }

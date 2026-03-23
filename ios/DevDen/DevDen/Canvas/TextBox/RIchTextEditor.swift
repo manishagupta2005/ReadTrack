@@ -1,5 +1,5 @@
 //
-//  RIchTextEditor.swift
+//  RichTextEditor.swift
 //  DevDen
 //
 //  Created by Kartik Kaushik on 16/02/26.
@@ -7,6 +7,11 @@
 
 import SwiftUI
 import UIKit
+
+extension NSNotification.Name {
+    static let undoTextEdits = NSNotification.Name("UndoTextEdits")
+    static let redoTextEdits = NSNotification.Name("RedoTextEdits")
+}
 
 // MARK: - Rich Text Editor
 enum FormattingCommand: Equatable {
@@ -23,22 +28,25 @@ struct RichTextEditor: UIViewRepresentable {
     @Binding var isFocused: Bool
     @Binding var selectedRange: NSRange
     @Binding var command: FormattingCommand?
+    @Binding var contentHeight: CGFloat
+    
+    var maxWidth: CGFloat = 300
 
     func makeUIView(context: Context) -> UITextView {
         let tv = UITextView()
         tv.isScrollEnabled = false
         tv.backgroundColor = .clear
-        tv.textContainerInset = UIEdgeInsets(top: 14, left: 14, bottom: 14, right: 14)
+        tv.textContainerInset = .zero
+        tv.textContainer.lineFragmentPadding = 0
+        tv.textContainer.widthTracksTextView = true
         tv.delegate = context.coordinator
         tv.allowsEditingTextAttributes = true
         tv.keyboardDismissMode = .interactive
 
-        // Apply default attributes to the initial text
         let mutable = NSMutableAttributedString(attributedText)
         let fullRange = NSRange(location: 0, length: mutable.length)
-        // Ensure foreground color is .label (theme-adaptive)
+        
         mutable.addAttribute(.foregroundColor, value: UIColor.label, range: fullRange)
-        // Ensure default font
         mutable.enumerateAttribute(.font, in: fullRange, options: []) { value, range, _ in
             if value == nil {
                 mutable.addAttribute(.font, value: UIFont.systemFont(ofSize: 18), range: range)
@@ -46,34 +54,43 @@ struct RichTextEditor: UIViewRepresentable {
         }
         tv.attributedText = mutable
 
-        // Set typing attributes for new text
         tv.typingAttributes = [
             .font: UIFont.systemFont(ofSize: 18),
             .foregroundColor: UIColor.label
         ]
 
         applyParagraphAlignment(in: tv, alignment: alignment)
+        
+        // Report initial size
+        DispatchQueue.main.async {
+            contentHeight = tv.contentSize.height
+        }
+        
+        context.coordinator.textView = tv
+        NotificationCenter.default.addObserver(context.coordinator, selector: #selector(Coordinator.handleUndo), name: .undoTextEdits, object: nil)
+        NotificationCenter.default.addObserver(context.coordinator, selector: #selector(Coordinator.handleRedo), name: .redoTextEdits, object: nil)
+        
         return tv
     }
 
     func updateUIView(_ uiView: UITextView, context: Context) {
+        // Force layout to recalculate
+        uiView.setNeedsLayout()
+        uiView.layoutIfNeeded()
+        
         // Sync focus state
-        if isFocused {
-            if !uiView.isFirstResponder {
-                uiView.becomeFirstResponder()
-            }
-        } else {
-            if uiView.isFirstResponder {
-                uiView.resignFirstResponder()
-            }
+        if isFocused && !uiView.isFirstResponder {
+            uiView.becomeFirstResponder()
+        } else if !isFocused && uiView.isFirstResponder {
+            uiView.resignFirstResponder()
         }
 
-        // Only update text if it differs (avoid cursor jumps)
+        // Update text only if changed
         let incoming = NSAttributedString(attributedText)
         if uiView.attributedText.string != incoming.string {
             let currentSelection = uiView.selectedRange
             uiView.attributedText = incoming
-            // Restore selection if possible
+            
             if currentSelection.location <= incoming.length {
                 uiView.selectedRange = currentSelection
             }
@@ -86,6 +103,7 @@ struct RichTextEditor: UIViewRepresentable {
             uiView.selectedRange = clamped
         }
 
+        // Handle formatting commands
         if let cmd = command {
             switch cmd {
             case .toggleBold: toggleTrait(.traitBold, in: uiView)
@@ -98,7 +116,7 @@ struct RichTextEditor: UIViewRepresentable {
             case .numbered: insertNumbered(in: uiView)
             case .increaseFontSize: adjustFontSize(by: 2, in: uiView)
             case .decreaseFontSize: adjustFontSize(by: -2, in: uiView)
-            case .textColor: break // Color picker handled at view level
+            case .textColor: break
             }
             self.attributedText = AttributedString(uiView.attributedText)
             self.selectedRange = uiView.selectedRange
@@ -110,10 +128,31 @@ struct RichTextEditor: UIViewRepresentable {
 
     class Coordinator: NSObject, UITextViewDelegate {
         var parent: RichTextEditor
+        weak var textView: UITextView?
+
         init(_ parent: RichTextEditor) { self.parent = parent }
+
+        @objc func handleUndo() {
+            if textView?.isFirstResponder == true {
+                textView?.undoManager?.undo()
+            }
+        }
+        
+        @objc func handleRedo() {
+            if textView?.isFirstResponder == true {
+                textView?.undoManager?.redo()
+            }
+        }
 
         func textViewDidChange(_ textView: UITextView) {
             parent.attributedText = AttributedString(textView.attributedText)
+            // Force layout before measuring
+            textView.setNeedsLayout()
+            textView.layoutIfNeeded()
+            // Update content size
+            DispatchQueue.main.async {
+                self.parent.contentHeight = textView.contentSize.height
+            }
         }
 
         func textViewDidChangeSelection(_ textView: UITextView) {

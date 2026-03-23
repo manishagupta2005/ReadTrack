@@ -209,6 +209,20 @@ struct Comment: Codable, Identifiable {
     var createdAt: Date
     var updatedAt: Date?
 }
+//struct Comment: Codable, Identifiable {
+//    let id: UUID
+//    var postId: UUID
+//    var authorId: UUID
+//    
+//    var parentCommentId: UUID?
+//    
+//    var content: String
+//    
+//    var likes: Int
+//    
+//    var createdAt: Date
+//    var updatedAt: Date?
+//} 
 
 
 // MARK: - Comment Like
@@ -254,6 +268,7 @@ struct RecommendationModel: Codable, Identifiable {
     
     var type: RecommendationType
 }
+
 
 // MARK: Manisha's Part
 
