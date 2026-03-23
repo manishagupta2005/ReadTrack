@@ -1,4 +1,3 @@
-
 //
 //  ResourceRow.swift
 //  DevDen
@@ -11,29 +10,23 @@ import SwiftUI
 
 struct ResourceRow: View {
     
-    var image: String
-    var title: String
-    var subtitle: String
-    
-    private let shape = RoundedRectangle(cornerRadius: 22)
+    let resource: Resource   
     
     var body: some View {
-        
         HStack(spacing: 16) {
-            VStack {
-                Image(image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 50, height: 60)
-                
-            }
+            
+            Image(resource.imageName)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 50, height: 50)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
             
             VStack(alignment: .leading, spacing: 2) {
                 
-                Text(title)
-                    .font(.headline .bold())
+                Text(resource.title)
+                    .font(.subheadline.bold())
                 
-                Text(subtitle)
+                Text(resource.source)
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
             }
@@ -44,41 +37,14 @@ struct ResourceRow: View {
                 .foregroundStyle(.secondary)
         }
         .padding(14)
-        
-        .background(shape.fill(.clear))
-        
-        .glassEffect(.clear.interactive(true), in: shape)
-    }
-}
-
-#Preview {
-    
-    ZStack {
-        
-        Color(.systemBackground)
-            .ignoresSafeArea()
-        
-        VStack(spacing: 16) {
-            
-            ResourceRow(
-                image: "tuf",
-                title: "A2Z DSA Sheet",
-                subtitle: "TakeUForward"
-            )
-            
-            ResourceRow(
-                image: "gfg",
-                title: "Arrays Reference",
-                subtitle: "GeeksforGeeks"
-            )
-            
-            ResourceRow(
-                image: "harvard",
-                title: "Lecture 2 – Arrays",
-                subtitle: "Harvard CS50"
-            )
-        }
-        .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 22)
+                .fill(.background)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22)
+                .stroke(Color(.separator))
+        )
     }
 }
 

@@ -268,13 +268,23 @@ enum ResourceType: String, Codable, CaseIterable {
 struct Resource: Codable, Identifiable {
     let id: UUID
     let createdBy: UUID
-    let title: String
+    var title: String
+    var source: String
     let description: String
-    let mediaURL: String?
+    
+    var imageName: String
     let createdAt: Date
     let type: ResourceType
     
     let upvotes: Int
     let comments: Int
     let shares: Int
+    
+    // resource over view
+    
+    var level: String?
+    var topic: String?
+    var format: String?
+    var overViewDescription: String?
+    var link: String?
 }

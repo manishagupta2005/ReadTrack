@@ -9,12 +9,7 @@ import SwiftUI
 
 struct ExpandedArraysView: View {
     
-    struct IdentifiableURL: Identifiable {
-        let id = UUID()
-        let url: URL
-    }
-    
-    @State private var selectedURL: IdentifiableURL?
+    @Environment(DataStore.self) private var store
     
     private let shape = RoundedRectangle(cornerRadius: 32, style: .continuous)
     
@@ -22,18 +17,18 @@ struct ExpandedArraysView: View {
         
         VStack(alignment: .leading, spacing: 22) {
             
-            // MARK: Header
+        
             
             HStack {
                 Text("Arrays I")
-                    .font(.system(size: 26, weight: .bold))
-                    .foregroundStyle(.white)
+                    .font(.title)
+                    .bold()
                 
                 Spacer()
                 
                 Image(systemName: "square.grid.3x2.fill")
                     .font(.title2)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.accent)
             }
             
             Text("Master dynamic arrays, memory layout and static array techniques.")
@@ -41,29 +36,28 @@ struct ExpandedArraysView: View {
                 .foregroundStyle(.secondary)
             
             
-            // MARK: Resume Button
             
             Button {
-                print("Hello hye")
+                print("Resume tapped")
             } label: {
                 HStack(spacing: 10) {
-                    
                     Image(systemName: "play.fill")
-                        .font(.title2)
-                    
                     Text("Resume Learning")
                         .font(.headline.bold())
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 52)
-                .background(Color.white.opacity(0.08))
-                .clipShape(RoundedRectangle(cornerRadius: 26))
+                .background(
+                    RoundedRectangle(cornerRadius: 22)
+                        .fill(.background)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22)
+                        .stroke(Color(.separator))
+                )
             }
             
             Divider()
-            
-            
-            // MARK: Community Picks
             
             Text("Community Picks")
                 .font(.title3.bold())
@@ -72,40 +66,18 @@ struct ExpandedArraysView: View {
             
             VStack(spacing: 14) {
                 
-                ResourceRow(
-                    image: "tuf",
-                    title: "A2Z DSA Sheet",
-                    subtitle: "TakeUForward"
-                )
-                .onTapGesture {
-                    selectedURL = URL(string: "https://takeuforward.org/strivers-a2z-dsa-course/")
-                        .map { IdentifiableURL(url: $0) }
-                }
-                
-                ResourceRow(
-                    image: "gfg",
-                    title: "Arrays Reference",
-                    subtitle: "GeeksforGeeks"
-                )
-                .onTapGesture {
-                    selectedURL = URL(string: "https://www.geeksforgeeks.org/array-data-structure/")
-                        .map { IdentifiableURL(url: $0) }
-                }
-                
-                ResourceRow(
-                    image: "harvard",
-                    title: "Lecture 2 – Arrays",
-                    subtitle: "Harvard CS50"
-                )
-                .onTapGesture {
-                    selectedURL = URL(string: "https://cs50.harvard.edu")
-                        .map { IdentifiableURL(url: $0) }
+                ForEach(store.resources.prefix(3)) { resource in
+                    
+                    NavigationLink {
+                        ResourceOverviewView(resource: resource)
+                    } label: {
+                        ResourceRow(resource: resource)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             
-            
-            // MARK: Navigation (WORKING)
-            
+           
             
             NavigationLink(destination: ExploreResourcesView()) {
                 HStack {
@@ -115,10 +87,7 @@ struct ExpandedArraysView: View {
                         .foregroundStyle(.orange)
                     Spacer()
                 }
-                .padding(.vertical, 16) // Give it a bigger hit target
-                .frame(maxWidth: .infinity)
-                .background(Color.white.opacity(0.001)) // Invisible but catches taps
-                .contentShape(Rectangle()) // 🔥 CRITICAL: Tells SwiftUI this area is tappable
+                .padding(.vertical, 16)
             }
             .buttonStyle(.plain)
         }
@@ -127,22 +96,17 @@ struct ExpandedArraysView: View {
         .background(shape.fill(.clear))
         .overlay(
             shape.stroke(Color.orange, lineWidth: 2)
-                .allowsHitTesting(false)   // 🔥 prevents blocking taps
+                .allowsHitTesting(false)
         )
-        .sheet(item: $selectedURL) { identifiable in
-            WebView(url: identifiable.url)
-        }
     }
 }
 
 #Preview {
     NavigationStack {
         ScrollView {
-            VStack(spacing: 40) {
-                ExpandedArraysView()
-            }
-            .padding()
+            ExpandedArraysView()
+                .padding()
         }
+        .environment(DataStore())
     }
-    .environment(DataStore())
 }

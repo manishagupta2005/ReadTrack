@@ -7,9 +7,17 @@
 
 import SwiftUI
 
+struct IdentifiableURL: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
 struct ResourceOverviewView: View {
     
     @Environment(DataStore.self) private var store
+    
+    @State private var selectedURL: IdentifiableURL?
+    @State private var showShare = false
     
     let resource: Resource
     
@@ -19,126 +27,180 @@ struct ResourceOverviewView: View {
     
     var body: some View {
         
-        ZStack {
-            Color.black.ignoresSafeArea()
+        ScrollView {
             
-            ScrollView {
-                
-                VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 24) {
+               
+                HStack(spacing: 16) {
                     
-                    // MARK: Header
+                    Image(resource.imageName)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 110, height: 110)
+                        .clipShape(RoundedRectangle(cornerRadius: 24))
                     
-                    HStack(spacing: 16) {
+                    VStack(alignment: .leading, spacing: 6) {
                         
-                        if let mediaURL = resource.mediaURL,
-                           let url = URL(string: mediaURL) {
-                            
-                            AsyncImage(url: url) { image in
-                                image
-                                    .resizable()
-                                    .scaledToFill()
-                            } placeholder: {
-                                RoundedRectangle(cornerRadius: 22)
-                                    .fill(Color.white.opacity(0.1))
-                            }
-                            .frame(width: 120, height: 120)
-                            .clipShape(RoundedRectangle(cornerRadius: 22))
-                            
-                        } else {
-                            
-                            RoundedRectangle(cornerRadius: 22)
-                                .fill(Color.white.opacity(0.1))
-                                .frame(width: 120, height: 120)
-                                .overlay(
-                                    Image(systemName: "doc.text")
-                                        .foregroundStyle(.gray)
-                                )
-                        }
+                        Text(resource.title)
+                            .font(.title3)
+                            .bold()
                         
-                        
-                        VStack(alignment: .leading, spacing: 6) {
-                            
-                            Text(resource.title)
-                                .font(.system(size: 18, weight: .bold))
-                                .foregroundStyle(.white)
-                            
-                            if let author {
-                                Text(author.username)
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundStyle(.gray)
-                            }
-                            
-                            Text(resource.createdAt, style: .date)
-                                .foregroundStyle(.secondary)
-                                .font(.system(size: 14))
-                            
-                            // 🔥 Type Badge
-                            Text(resource.type.rawValue)
-                                .font(.caption)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
-                                .background(Color.orange.opacity(0.2))
-                                .foregroundStyle(.orange)
-                                .clipShape(Capsule())
-                        }
-                        
-                        Spacer()
-                    }
-                    
-                    
-                    // MARK: Description
-                    
-                    VStack(alignment: .leading, spacing: 10) {
-                        
-                        Text("Description")
+                        Text("(\(resource.source))")
                             .font(.headline)
-                            .foregroundStyle(.white)
+                            .bold()
                         
                         Text(resource.description)
-                            .font(.footnote)
+                            .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
                     
+                    Spacer()
+                }
+                
+                
+                
+                VStack(alignment: .leading, spacing: 8) {
                     
-                    // MARK: Open Resource
+                    Text("Description")
+                        .font(.headline)
                     
-                    if let mediaURL = resource.mediaURL,
-                       let url = URL(string: mediaURL) {
-                        
-                        Link(destination: url) {
-                            
-                            HStack {
-                                Image(systemName: "arrow.up.right.circle.fill")
-                                
-                                Text("Open Resource")
-                                    .fontWeight(.medium)
-                            }
-                            .foregroundColor(.black)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50)
-                            .background(Color.orange)
-                            .clipShape(RoundedRectangle(cornerRadius: 30))
+                    Text(resource.overViewDescription ?? resource.description)
+                        .foregroundStyle(.secondary)
+                }
+                
+                VStack(spacing: 8) {
+                    
+                    if let level = resource.level {
+                        HStack {
+                            Text("Level").bold()
+                            Spacer()
+                            Text(level).foregroundStyle(.secondary)
                         }
                     }
                     
+                    if let topic = resource.topic {
+                        HStack {
+                            Text("Topic").bold()
+                            Spacer()
+                            Text(topic).foregroundStyle(.secondary)
+                        }
+                    }
                     
-                    // MARK: Comments
-                    
-                    Text("Comments")
-                        .font(.title3)
-                        .fontWeight(.bold)
-                        .foregroundStyle(.white)
-                    
-                    Text("Comments will be available when resources support discussions.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    if let format = resource.format {
+                        HStack {
+                            Text("Format").bold()
+                            Spacer()
+                            Text(format).foregroundStyle(.secondary)
+                        }
+                    }
                 }
-                .padding(24)
+                
+                
+                Button {
+                    if let link = resource.link,
+                       let url = URL(string: link) {
+                        selectedURL = IdentifiableURL(url: url)
+                    }
+                } label: {
+                    HStack {
+                        Image(systemName: "arrow.up.right.circle.fill")
+                        Text("Open Resource")
+                            .font(.headline)
+                    }
+                    .foregroundColor(.black)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 56)
+                    .background(Color.accentColor)
+                    .foregroundStyle(.white)
+                    .clipShape(Capsule())
+                }
+                
+                
+                HStack(spacing: 16) {
+                    
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrowshape.up.fill")
+                        Text(format(resource.upvotes))
+                    }
+                    .foregroundColor(.accentColor)
+                    .padding(10)
+                    .background(Color(.systemGray6))
+                    .clipShape(Capsule())
+                    
+                    HStack(spacing: 6) {
+                        Image(systemName: "message")
+                        Text("\(resource.comments)")
+                    }
+                    .padding(10)
+                    .background(Color(.systemGray6))
+                    .clipShape(Capsule())
+                    
+                    
+                    Spacer()
+                    
+                    Button {
+                            showShare = true
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "arrowshape.turn.up.right")
+                                Text(format(resource.shares))
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .padding(10)
+                        .background(Color(.systemGray6))
+                        .clipShape(Capsule())
+                }
+                
+                
+                Text("Comments")
+                    .font(.title2)
+                    .bold()
+                
+                CommentCard(resourceId: resource.id)
             }
+            .padding(20)
         }
         .navigationTitle("Overview")
         .navigationBarTitleDisplayMode(.inline)
-        .tint(.orange)
+        
+        .sheet(item: $selectedURL) {
+            WebView(url: $0.url)
+        }
+        
+      
+        .sheet(isPresented: $showShare) {
+            if let link = resource.link {
+                ShareSheet(items: [resource.title, link])
+            }
+        }
     }
 }
+
+#Preview {
+        NavigationStack {
+            ResourceOverviewView(
+                resource: Resource(
+                    id: UUID(),
+                    createdBy: UUID(),
+                    title: "A2Z DSA Sheet",
+                    source: "TakeUForward",
+                    description: "Complete roadmap for DSA preparation",
+                    imageName: "tuf",
+                    createdAt: .now,
+                    type: .practice,
+                    upvotes: 1200,
+                    comments: 80,
+                    shares: 300,
+                    level: "Beginner → Intermediate",
+                    topic: "DSA, Patterns",
+                    format: "Practice",
+                    overViewDescription: "Structured roadmap for mastering DSA",
+                    link: "https://takeuforward.org/strivers-a2z-dsa-course/"
+                )
+            )
+            .environment(DataStore())
+        }
+    }
+    
 

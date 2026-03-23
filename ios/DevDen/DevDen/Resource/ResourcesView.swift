@@ -43,8 +43,7 @@ struct ResourcesView: View {
                     ConnectorLine()
                     
                     if showArrays {
-                        // NO .onTapGesture here.
-                        // This ensures ExpandedArraysView is the sole "owner" of its touches.
+                      
                         ExpandedArraysView()
                             .transition(.opacity.combined(with: .move(edge: .top)))
                     } else {

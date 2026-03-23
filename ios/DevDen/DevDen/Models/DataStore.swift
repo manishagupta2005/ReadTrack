@@ -581,51 +581,218 @@ class DataStore {
         // MARK: Mock Comments
         // ──────────────────────────────────
 
-        let comment1 = Comment(
+        
+        
+        let resource1 = Resource(
             id: UUID(),
-            postId: post1.id,
-            authorId: userManisha.id,
-            parentCommentId: nil,
-            content: "Efforts finally paid off.",
-            likes: 23,
-            createdAt: calendar.date(byAdding: .hour, value: -7, to: now)!,
-            updatedAt: nil
+            createdBy: userManisha.id,
+            title: "A2Z DSA Sheet",
+            source: "TakeUForward",
+            description: "Foundational Roadmap",
+            imageName: "tuf",
+            createdAt: now,
+            type: .practice,
+            upvotes: 2300,
+            comments: 173,
+            shares: 1100,
+            level: "Beginner → Intermediate",
+            topic: "Arrays, Patterns",
+            format: "Practice-driven",
+            overViewDescription: "A complete step-by-step roadmap covering all essential DSA topics...",
+            
+            link: "https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z"   // ✅ ADD
         )
 
-        let comment2 = Comment(
+        let resource2 = Resource(
             id: UUID(),
-            postId: post1.id,
-            authorId: userKartik.id,
-            parentCommentId: comment1.id,
-            content: "So done with this",
-            likes: 120,
-            createdAt: calendar.date(byAdding: .hour, value: -6, to: now)!,
-            updatedAt: nil
+            createdBy: userKartik.id,
+            title: "Introduction to Algo",
+            source: "CLRS",
+            description: "Algorithmic Reference",
+            imageName: "Image 2",
+            createdAt: now,
+            type: .theory,
+            upvotes: 1200,
+            comments: 95,
+            shares: 400,
+            level: "Intermediate → Advanced",
+            topic: "Algorithms, Complexity",
+            format: "Theory",
+            overViewDescription: "A foundational book...",
+            
+            link: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"   // ✅ ADD
         )
 
-        let comment3 = Comment(
+        let resource3 = Resource(
             id: UUID(),
-            postId: post1.id,
-            authorId: userDevansh.id,
-            parentCommentId: comment1.id,
-            content: "Is the result out?",
-            likes: 98,
-            createdAt: calendar.date(byAdding: .hour, value: -5, to: now)!,
-            updatedAt: nil
+            createdBy: userPriyanshu.id,
+            title: "SwiftUI Full Course",
+            source: "Fundamentals of Swift",
+            description: "Learn SwiftUI from scratch",
+            imageName: "swift",
+            createdAt: now,
+            type: .video,
+            upvotes: 1600,
+            comments: 389,
+            shares: 870,
+            level: "Beginner",
+            topic: "SwiftUI, iOS Development",
+            format: "Video",
+            overViewDescription: "A complete beginner-friendly course...",
+            
+            link: "https://www.youtube.com/watch?v=F2ojC6TNwws"   // ✅ ADD
         )
 
-        let comment4 = Comment(
+        let resource4 = Resource(
             id: UUID(),
-            postId: post2.id,
-            authorId: userAisha.id,
-            parentCommentId: nil,
-            content: "Great breakdown!",
-            likes: 45,
-            createdAt: calendar.date(byAdding: .hour, value: -4, to: now)!,
-            updatedAt: nil
+            createdBy: userPriyanshu.id,
+            title: "Arrays Reference",
+            source: "GeeksforGeeks",
+            description: "Fundamental DSA topic",
+            imageName: "gfg",
+            createdAt: now,
+            type: .video,
+            upvotes: 300,
+            comments: 60,
+            shares: 20,
+            level: "Beginner",
+            topic: "Arrays",
+            format: "Article",
+            overViewDescription: "Covers all important array concepts...",
+            
+            link: "https://www.geeksforgeeks.org/array-data-structure/"   // ✅ ADD
         )
 
-        self.comments = [comment1, comment2, comment3, comment4]
+        let resource5 = Resource(
+            id: UUID(),
+            createdBy: userManisha.id,
+            title: "A2Z DSA Sheet",
+            source: "TakeUForward",
+            description: "Foundational Roadmap",
+            imageName: "tuf",
+            createdAt: now,
+            type: .practice,
+            upvotes: 2300,
+            comments: 173,
+            shares: 1100,
+            level: "Beginner → Intermediate",
+            topic: "DSA, Patterns",
+            format: "Practice",
+            overViewDescription: "Structured problem list designed...",
+            
+            link: "https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z"   // ✅ ADD
+        )
+
+        self.resources = [resource1, resource2, resource3, resource4, resource5]
+
+        // ──────────────────────────────────
+        // MARK: Comments
+        // ──────────────────────────────────
+
+        // ---------- RESOURCE 1 ----------
+
+        let c1 = Comment(id: UUID(), postId: resource1.id, authorId: userManisha.id, parentCommentId: nil, content: "Efforts finally paid off.", likes: 23, createdAt: now, updatedAt: nil)
+
+        let c2 = Comment(id: UUID(), postId: resource1.id, authorId: userKartik.id, parentCommentId: c1.id, content: "Same here 🔥", likes: 40, createdAt: now, updatedAt: nil)
+
+        let c3 = Comment(id: UUID(), postId: resource1.id, authorId: userDevansh.id, parentCommentId: c1.id, content: "Best sheet honestly", likes: 55, createdAt: now, updatedAt: nil)
+
+        let c4 = Comment(id: UUID(), postId: resource1.id, authorId: userAisha.id, parentCommentId: nil, content: "Loved the structure", likes: 30, createdAt: now, updatedAt: nil)
+
+        let c5 = Comment(id: UUID(), postId: resource1.id, authorId: userKartik.id, parentCommentId: c4.id, content: "Yes very organized", likes: 18, createdAt: now, updatedAt: nil)
+
+        let c6 = Comment(id: UUID(), postId: resource1.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "Helped in interviews", likes: 60, createdAt: now, updatedAt: nil)
+
+        let c7 = Comment(id: UUID(), postId: resource1.id, authorId: userDevansh.id, parentCommentId: nil, content: "Must do for beginners", likes: 21, createdAt: now, updatedAt: nil)
+
+        let c8 = Comment(id: UUID(), postId: resource1.id, authorId: userAisha.id, parentCommentId: nil, content: "Highly recommended", likes: 33, createdAt: now, updatedAt: nil)
+
+
+        // ---------- RESOURCE 2 ----------
+
+        let c9 = Comment(id: UUID(), postId: resource2.id, authorId: userKartik.id, parentCommentId: nil, content: "CLRS is tough but gold", likes: 90, createdAt: now, updatedAt: nil)
+
+        let c10 = Comment(id: UUID(), postId: resource2.id, authorId: userDevansh.id, parentCommentId: c9.id, content: "Agree 💯", likes: 40, createdAt: now, updatedAt: nil)
+
+        let c11 = Comment(id: UUID(), postId: resource2.id, authorId: userAisha.id, parentCommentId: nil, content: "Not beginner friendly", likes: 22, createdAt: now, updatedAt: nil)
+
+        let c12 = Comment(id: UUID(), postId: resource2.id, authorId: userManisha.id, parentCommentId: nil, content: "Great for concepts", likes: 60, createdAt: now, updatedAt: nil)
+
+        let c13 = Comment(id: UUID(), postId: resource2.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "Loved greedy section", likes: 35, createdAt: now, updatedAt: nil)
+
+        let c14 = Comment(id: UUID(), postId: resource2.id, authorId: userKartik.id, parentCommentId: nil, content: "Classic book", likes: 45, createdAt: now, updatedAt: nil)
+
+        let c15 = Comment(id: UUID(), postId: resource2.id, authorId: userDevansh.id, parentCommentId: nil, content: "Heavy but worth it", likes: 27, createdAt: now, updatedAt: nil)
+
+        let c16 = Comment(id: UUID(), postId: resource2.id, authorId: userAisha.id, parentCommentId: nil, content: "Helped in exams", likes: 19, createdAt: now, updatedAt: nil)
+
+
+        // ---------- RESOURCE 3 ----------
+
+        let c17 = Comment(id: UUID(), postId: resource3.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "Best SwiftUI course", likes: 120, createdAt: now, updatedAt: nil)
+
+        let c18 = Comment(id: UUID(), postId: resource3.id, authorId: userManisha.id, parentCommentId: c17.id, content: "Loved animations part", likes: 50, createdAt: now, updatedAt: nil)
+
+        let c19 = Comment(id: UUID(), postId: resource3.id, authorId: userAisha.id, parentCommentId: nil, content: "Very beginner friendly", likes: 70, createdAt: now, updatedAt: nil)
+
+        let c20 = Comment(id: UUID(), postId: resource3.id, authorId: userDevansh.id, parentCommentId: nil, content: "Clear explanation", likes: 60, createdAt: now, updatedAt: nil)
+
+        let c21 = Comment(id: UUID(), postId: resource3.id, authorId: userKartik.id, parentCommentId: nil, content: "Helped me build app", likes: 80, createdAt: now, updatedAt: nil)
+
+        let c22 = Comment(id: UUID(), postId: resource3.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "Loved UI section", likes: 35, createdAt: now, updatedAt: nil)
+
+        let c23 = Comment(id: UUID(), postId: resource3.id, authorId: userAisha.id, parentCommentId: nil, content: "Super helpful", likes: 44, createdAt: now, updatedAt: nil)
+
+        let c24 = Comment(id: UUID(), postId: resource3.id, authorId: userDevansh.id, parentCommentId: nil, content: "Clean code teaching", likes: 29, createdAt: now, updatedAt: nil)
+
+
+        // ---------- RESOURCE 4 ----------
+
+        let c25 = Comment(id: UUID(), postId: resource4.id, authorId: userAisha.id, parentCommentId: nil, content: "Good reference", likes: 20, createdAt: now, updatedAt: nil)
+
+        let c26 = Comment(id: UUID(), postId: resource4.id, authorId: userManisha.id, parentCommentId: nil, content: "Simple explanation", likes: 25, createdAt: now, updatedAt: nil)
+
+        let c27 = Comment(id: UUID(), postId: resource4.id, authorId: userKartik.id, parentCommentId: nil, content: "Nice examples", likes: 18, createdAt: now, updatedAt: nil)
+
+        let c28 = Comment(id: UUID(), postId: resource4.id, authorId: userDevansh.id, parentCommentId: nil, content: "Good for revision", likes: 21, createdAt: now, updatedAt: nil)
+
+        let c29 = Comment(id: UUID(), postId: resource4.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "Short and crisp", likes: 16, createdAt: now, updatedAt: nil)
+
+        let c30 = Comment(id: UUID(), postId: resource4.id, authorId: userAisha.id, parentCommentId: nil, content: "Beginner friendly", likes: 30, createdAt: now, updatedAt: nil)
+
+        let c31 = Comment(id: UUID(), postId: resource4.id, authorId: userManisha.id, parentCommentId: nil, content: "Helpful notes", likes: 22, createdAt: now, updatedAt: nil)
+
+        let c32 = Comment(id: UUID(), postId: resource4.id, authorId: userKartik.id, parentCommentId: nil, content: "Good coverage", likes: 14, createdAt: now, updatedAt: nil)
+
+
+        // ---------- RESOURCE 5 ----------
+
+        let c33 = Comment(id: UUID(), postId: resource5.id, authorId: userManisha.id, parentCommentId: nil, content: "Best practice sheet", likes: 90, createdAt: now, updatedAt: nil)
+
+        let c34 = Comment(id: UUID(), postId: resource5.id, authorId: userKartik.id, parentCommentId: nil, content: "Improved my logic", likes: 75, createdAt: now, updatedAt: nil)
+
+        let c35 = Comment(id: UUID(), postId: resource5.id, authorId: userDevansh.id, parentCommentId: nil, content: "Good difficulty progression", likes: 60, createdAt: now, updatedAt: nil)
+
+        let c36 = Comment(id: UUID(), postId: resource5.id, authorId: userAisha.id, parentCommentId: nil, content: "Loved patterns section", likes: 44, createdAt: now, updatedAt: nil)
+
+        let c37 = Comment(id: UUID(), postId: resource5.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "Great practice", likes: 39, createdAt: now, updatedAt: nil)
+
+        let c38 = Comment(id: UUID(), postId: resource5.id, authorId: userManisha.id, parentCommentId: nil, content: "Highly recommended", likes: 52, createdAt: now, updatedAt: nil)
+
+        let c39 = Comment(id: UUID(), postId: resource5.id, authorId: userKartik.id, parentCommentId: nil, content: "Must try", likes: 33, createdAt: now, updatedAt: nil)
+
+        let c40 = Comment(id: UUID(), postId: resource5.id, authorId: userDevansh.id, parentCommentId: nil, content: "Solid roadmap", likes: 27, createdAt: now, updatedAt: nil)
+
+
+        // FINAL ARRAY
+
+        self.comments = [
+            c1,c2,c3,c4,c5,c6,c7,c8,
+            c9,c10,c11,c12,c13,c14,c15,c16,
+            c17,c18,c19,c20,c21,c22,c23,c24,
+            c25,c26,c27,c28,c29,c30,c31,c32,
+            c33,c34,c35,c36,c37,c38,c39,c40
+        ]
         
         // ──────────────────────────────────
         // MARK: Mock Comment Likes
@@ -679,46 +846,102 @@ class DataStore {
                 type: .user
             ),
         ]
-        let resource1 = Resource(
-            id: UUID(),
-            createdBy: userManisha.id,
-            title: "A2Z DSA Sheet",
-            description: "Foundational Roadmap",
-            mediaURL: "https://example.com/tuf.png",
-            createdAt: now,
-            type: .practice,
-            upvotes: 2300,
-            comments: 173,
-            shares: 1100
-        )
-
-        let resource2 = Resource(
-            id: UUID(),
-            createdBy: userKartik.id,
-            title: "Operating System Notes",
-            description: "Full OS theory for exams",
-            mediaURL: nil,
-            createdAt: now,
-            type: .theory,
-            upvotes: 1200,
-            comments: 95,
-            shares: 400
-        )
-
-        let resource3 = Resource(
-            id: UUID(),
-            createdBy: userPriyanshu.id,
-            title: "SwiftUI Full Course",
-            description: "Learn SwiftUI from scratch",
-            mediaURL: nil,
-            createdAt: now,
-            type: .video,
-            upvotes: 800,
-            comments: 60,
-            shares: 250
-        )
-
-        self.resources = [resource1, resource2, resource3]
+//        let resource1 = Resource(
+//            id: UUID(),
+//            createdBy: userManisha.id,
+//            title: "A2Z DSA Sheet",
+//            source: "TakeUForward",
+//            description: "Foundational Roadmap",
+//            imageName: "tuf",
+//            createdAt: now,
+//            type: .practice,
+//            upvotes: 2300,
+//            comments: 173,
+//            shares: 1100,
+//            level: "Beginner → Intermediate",
+//            topic: "Arrays, Patterns",
+//            format: "Practice-driven",
+//            
+//            overViewDescription: "A complete step-by-step roadmap covering all essential DSA topics with curated problems to build strong problem-solving skills."
+//        )
+//
+//        let resource2 = Resource(
+//            id: UUID(),
+//            createdBy: userKartik.id,
+//            title: "Introduction to Algo",
+//            source: "CLRS",
+//            description: "Algorithmic Reference",
+//            imageName: "Image 2",
+//            createdAt: now,
+//            type: .theory,
+//            upvotes: 1200,
+//            comments: 95,
+//            shares: 400,
+//            level: "Intermediate → Advanced",
+//            topic: "Algorithms, Complexity",
+//            format: "Theory",
+//            
+//            overViewDescription: "A foundational book that explains algorithms, complexity analysis, and problem-solving techniques used in computer science."
+//        )
+//
+//        let resource3 = Resource(
+//            id: UUID(),
+//            createdBy: userPriyanshu.id,
+//            title: "SwiftUI Full Course",
+//            source: "Fundamentals of Swift",
+//            description: "Learn SwiftUI from scratch",
+//            imageName: "swift",
+//            createdAt: now,
+//            type: .video,
+//            upvotes: 1600,
+//            comments: 389,
+//            shares: 870,
+//            level: "Beginner",
+//            topic: "SwiftUI, iOS Development",
+//            format: "Video",
+//            
+//            overViewDescription: "A complete beginner-friendly course covering SwiftUI concepts, layouts, animations, and real-world iOS app development."
+//        )
+//
+//        let resource4 = Resource(
+//            id: UUID(),
+//            createdBy: userPriyanshu.id,
+//            title: "Arrays Reference",
+//            source: "GeeksforGeeks",
+//            description: "Fundamental DSA topic",
+//            imageName: "gfg",
+//            createdAt: now,
+//            type: .video,
+//            upvotes: 300,
+//            comments: 60,
+//            shares: 20,
+//            level: "Beginner",
+//            topic: "Arrays",
+//            format: "Article",
+//            
+//            overViewDescription: "Covers all important array concepts including traversal, searching, sorting, and common interview patterns."
+//        )
+//
+//        let resource5 = Resource(
+//            id: UUID(),
+//            createdBy: userManisha.id,
+//            title: "A2Z DSA Sheet",
+//            source: "TakeUForward",
+//            description: "Foundational Roadmap",
+//            imageName: "tuf",
+//            createdAt: now,
+//            type: .practice,
+//            upvotes: 2300,
+//            comments: 173,
+//            shares: 1100,
+//            level: "Beginner → Intermediate",
+//            topic: "DSA, Patterns",
+//            format: "Practice",
+//            
+//            overViewDescription: "Structured problem list designed to strengthen DSA fundamentals and improve coding interview preparation."
+//        )
+//
+//        self.resources = [resource1, resource2, resource3, resource4, resource5]
     }
     
     // MARK: - Convenience Helpers

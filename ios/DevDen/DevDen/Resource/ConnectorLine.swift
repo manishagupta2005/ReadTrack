@@ -13,7 +13,7 @@ struct ConnectorLine: View {
         
         Rectangle()
             .opacity(0.25)
-//            .fill(Color.white.opacity(0.15))
+
             .frame(width: 2, height: 100)
     }
 }

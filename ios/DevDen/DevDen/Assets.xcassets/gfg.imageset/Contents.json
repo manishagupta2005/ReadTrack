@@ -5,11 +5,11 @@
       "scale" : "1x"
     },
     {
+      "filename" : "gfg.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "gfg.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

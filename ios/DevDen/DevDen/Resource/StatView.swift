@@ -22,10 +22,10 @@ struct StatView: View {
             Text(value)
                 .font(.caption)
         }
-        .foregroundStyle(.white)
+
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .background(Color.white.opacity(0.08))
+        .background(.secondary)
         .clipShape(Capsule())
     }
 }
