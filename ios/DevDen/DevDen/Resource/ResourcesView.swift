@@ -64,7 +64,7 @@ struct ResourcesView: View {
                                 
                                 TopicCard(
                                     title: "Arrays I",
-                                    icon: "square.split.3x1.fill",
+                                    icon: "square.grid.3x2",
                                     state: .current
                                 )
                                 .onTapGesture {

@@ -1,0 +1,9 @@
+Target dependency graph (4 targets)
+Target 'DevDen' in project 'DevDen'
+➜ Explicit dependency on target 'HighlightSwift' in project 'HighlightSwift'
+Target 'HighlightSwift' in project 'HighlightSwift'
+➜ Explicit dependency on target 'HighlightSwift' in project 'HighlightSwift'
+➜ Explicit dependency on target 'HighlightSwift_HighlightSwift' in project 'HighlightSwift'
+Target 'HighlightSwift' in project 'HighlightSwift'
+➜ Explicit dependency on target 'HighlightSwift_HighlightSwift' in project 'HighlightSwift'
+Target 'HighlightSwift_HighlightSwift' in project 'HighlightSwift' (no dependencies)

@@ -1,0 +1,251 @@
+{
+  "" : {
+    "const-values" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDen-primary.swiftconstvalues",
+    "dependencies" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDen-primary.d",
+    "diagnostics" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDen-primary.dia",
+    "emit-module-dependencies" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDen-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDen-primary-emit-module.dia",
+    "pch" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDen-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDen-primary.swiftdeps"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/BottomBarView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/BottomBarView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/BottomBarView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/BottomBarView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/CanvasView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/CodeSnippetEditor/CodeSnippetBox.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CodeSnippetBox.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CodeSnippetBox.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CodeSnippetBox.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/CodeSnippetEditor/HighlightedCodeEditor.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/HighlightedCodeEditor.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/HighlightedCodeEditor.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/HighlightedCodeEditor.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/CodeSnippetEditor/SnippetHighlightingView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SnippetHighlightingView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SnippetHighlightingView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SnippetHighlightingView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/Elements/ShapeElementView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ShapeElementView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ShapeElementView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ShapeElementView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/HomeView/CanvasHomeView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasHomeView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasHomeView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasHomeView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/HomeView/CanvasPreviewCard.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasPreviewCard.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasPreviewCard.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasPreviewCard.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/InfiniteCanvasView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/InfiniteCanvasView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/InfiniteCanvasView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/InfiniteCanvasView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/TextBox/RIchTextEditor.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/RIchTextEditor.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/RIchTextEditor.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/RIchTextEditor.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/TextBox/TextBoxDataModel.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextBoxDataModel.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextBoxDataModel.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextBoxDataModel.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/TextBox/TextBoxView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextBoxView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextBoxView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextBoxView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/TextBox/TextFormattingToolbar.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextFormattingToolbar.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextFormattingToolbar.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TextFormattingToolbar.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Canvas/scribble/ScribbleView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ScribbleView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ScribbleView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ScribbleView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Components/SearchBarWithDictation.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SearchBarWithDictation.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SearchBarWithDictation.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SearchBarWithDictation.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/ContentView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ContentView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/DevDenApp.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDenApp.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDenApp.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DevDenApp.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/ForYou/CreatePostView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CreatePostView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CreatePostView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CreatePostView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/ForYou/ForYouView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ForYouView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ForYouView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ForYouView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/ForYou/PostCards.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/PostCards.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/PostCards.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/PostCards.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/ForYou/PostsDetailView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/PostsDetailView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/PostsDetailView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/PostsDetailView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/ForYou/SharedComponents.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SharedComponents.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SharedComponents.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SharedComponents.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Login/CreateNewPasswordView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CreateNewPasswordView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CreateNewPasswordView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CreateNewPasswordView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Login/ForgotPasswordView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ForgotPasswordView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ForgotPasswordView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ForgotPasswordView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Login/LoginView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/LoginView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/LoginView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/LoginView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Login/SignupView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SignupView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SignupView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SignupView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Login/SplashScreenView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SplashScreenView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SplashScreenView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/SplashScreenView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Models/CanvasDataModel.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasDataModel.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasDataModel.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasDataModel.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Models/CanvasDataStore.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasDataStore.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasDataStore.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CanvasDataStore.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Models/DataModel.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DataModel.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DataModel.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DataModel.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Models/DataStore.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DataStore.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DataStore.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/DataStore.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/Comment.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/Comment.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/Comment.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/Comment.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/CommentCard.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CommentCard.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CommentCard.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CommentCard.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/CommentRow.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CommentRow.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CommentRow.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/CommentRow.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/Components.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/Components.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/Components.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/Components.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/ConnectorLine.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ConnectorLine.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ConnectorLine.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ConnectorLine.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/ExpandedArraysView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ExpandedArraysView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ExpandedArraysView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ExpandedArraysView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/ExploreResourcesView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ExploreResourcesView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ExploreResourcesView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ExploreResourcesView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/FilterChip.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/FilterChip.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/FilterChip.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/FilterChip.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/ResourceCard.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceCard.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceCard.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceCard.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/ResourceOverviewView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceOverviewView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceOverviewView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceOverviewView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/ResourceRow.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceRow.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceRow.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourceRow.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/ResourcesView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourcesView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourcesView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ResourcesView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/StatButton.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/StatButton.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/StatButton.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/StatButton.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/ThreadLine.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ThreadLine.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ThreadLine.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/ThreadLine.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/TopicCard.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TopicCard.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TopicCard.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/TopicCard.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/DevDen/Resource/WebView.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/WebView.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/WebView.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/WebView.o"
+  },
+  "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/kartik/Music/schematic/ios/DevDen/build/DevDen.build/Release-iphoneos/DevDen.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}

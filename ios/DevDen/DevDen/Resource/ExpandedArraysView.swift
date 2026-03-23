@@ -30,7 +30,7 @@ struct ExpandedArraysView: View {
                 
                 Spacer()
                 
-                Image(systemName: "square.split.3x1.fill")
+                Image(systemName: "square.grid.3x2")
                     .foregroundColor(.orange)
             }
             

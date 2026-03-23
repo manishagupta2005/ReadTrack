@@ -20,12 +20,52 @@ struct CodeSnippetBoxView: View {
     let snippet: CanvasCodeSnippet
 
     var body: some View {
-        CodeText(snippet.code)
-            .highlightLanguage(.python)
-            .codeTextColors(.custom(dark: .dark(.atomOne), light: .light(.atomOne)))
-            .codeTextStyle(.card(cornerRadius: 12))
-            .font(.system(.callout, design: .monospaced))
-            .frame(maxWidth: 340)
-            .position(snippet.position)
+        VStack(spacing: 0) {
+            // Header
+            HStack {
+                HStack(spacing: 6) {
+                    Image(systemName: "chevron.left.forwardslash.chevron.right")
+                        .font(.caption)
+                        .foregroundColor(.orange)
+                    Text("Code Snippet")
+                        .font(.caption)
+                        
+                }
+                
+                Spacer()
+                
+                Button {
+                    UIPasteboard.general.string = snippet.code
+                } label: {
+                    Image(systemName: "doc.on.doc")
+                        .font(.caption)
+                        .padding(5)
+                }
+//                .buttonStyle(.glass)
+            }
+            .padding(5)
+            .padding(.horizontal, 8)
+            .glassEffect(.clear.interactive(), in: RoundedRectangle(cornerRadius: 24))
+            // Code Content
+            CodeText(snippet.code)
+//                .highlightLanguage(.)
+                .codeTextColors(.custom(dark: .dark(.atomOne), light: .light(.atomOne)))
+                .codeTextStyle(.plain)
+//                .font(.system(size: 12, design: .monospaced))
+                .font(.caption2.monospaced())
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+            
+            // Footer
+            HStack(spacing: 4) {
+                Image(systemName: "chevron.down")
+                Text("Show full code")
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
+        .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 24))
+        .frame(maxWidth: 320, maxHeight: 300)
+        .position(snippet.position)
     }
 }

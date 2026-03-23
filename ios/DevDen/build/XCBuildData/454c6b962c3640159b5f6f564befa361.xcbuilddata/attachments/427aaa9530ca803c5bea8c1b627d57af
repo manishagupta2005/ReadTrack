@@ -1,0 +1,106 @@
+{
+  "" : {
+    "const-values" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightSwift-primary.swiftconstvalues",
+    "dependencies" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightSwift-primary.d",
+    "diagnostics" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightSwift-primary.dia",
+    "emit-module-dependencies" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightSwift-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightSwift-primary-emit-module.dia",
+    "pch" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightSwift-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightSwift-primary.swiftdeps"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/CodeText/CodeText.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeText.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeText.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeText.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/CodeText/CodeTextCardView.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextCardView.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextCardView.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextCardView.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/CodeText/CodeTextColors.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextColors.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextColors.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextColors.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/CodeText/CodeTextModifiers.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextModifiers.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextModifiers.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextModifiers.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/CodeText/CodeTextStyle.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextStyle.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextStyle.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextStyle.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/CodeText/CodeTextView.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextView.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextView.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/CodeTextView.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/HLJS/HLJS.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJS.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJS.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJS.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/HLJS/HLJSError.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJSError.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJSError.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJSError.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/HLJS/HLJSResult.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJSResult.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJSResult.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HLJSResult.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/Highlight.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/Highlight.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/Highlight.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/Highlight.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/HighlightBackground.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightBackground.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightBackground.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightBackground.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/HighlightCSS.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightCSS.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightCSS.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightCSS.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/HighlightColors.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightColors.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightColors.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightColors.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/HighlightEntry.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightEntry.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightEntry.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightEntry.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/HighlightLanguage.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightLanguage.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightLanguage.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightLanguage.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/HighlightMode.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightMode.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightMode.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightMode.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/HighlightResult.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightResult.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightResult.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightResult.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/Sources/HighlightSwift/Highlight/HighlightTheme.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightTheme.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightTheme.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/HighlightTheme.o"
+  },
+  "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/DerivedSources/resource_bundle_accessor.swift" : {
+    "index-unit-output-path" : "/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/resource_bundle_accessor.o",
+    "llvm-bc" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/resource_bundle_accessor.bc",
+    "object" : "/Users/kartik/Library/Developer/Xcode/DerivedData/DevDen-eihikmpfqsmvtofhjlritsnxfeiw/SourcePackages/checkouts/HighlightSwift/build/HighlightSwift.build/Release-iphoneos/HighlightSwift.build/Objects-normal/arm64/resource_bundle_accessor.o"
+  }
+}
