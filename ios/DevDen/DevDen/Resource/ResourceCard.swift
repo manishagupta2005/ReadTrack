@@ -9,92 +9,122 @@ import SwiftUI
 
 struct ResourceCard: View {
     
-    var image: String
-    var title: String
-    var source: String
-    var subtitle: String
-    var upvotes: String
+    let resource: Resource
+    @State private var showShare = false
     
     var body: some View {
         
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 14) {
             
-            HStack(spacing: 10) {
+         
+            
+            HStack(spacing: 18) {
                 
-                Image(image)
+                Image(resource.imageName)
                     .resizable()
                     .scaledToFill()
-//                    .frame(width: 125, height: 125)
-                    .clipShape(RoundedRectangle(cornerRadius: 24))
+                    .frame(width: 80, height: 80)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
                 
                 VStack(alignment: .leading, spacing: 6) {
                     
-                    Text(title)
-                        .font(.title3)
-                        .fontWeight(.bold)
-                        .lineLimit(2)
+                    Text(resource.title)
+                        .font(.headline)
+                        .bold()
                     
-                    Text("(\(source))")
-                        .font(.title3)
-                        .fontWeight(.bold)
+                    Text(resource.source)
+                        .font(.subheadline)
+                        .bold()
                     
-                    Text(subtitle)
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
+                    Text(resource.description)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
                 
                 Spacer()
             }
             
+          
             
-            HStack(spacing: 16) {
+            HStack(spacing: 12) {
+               
+                HStack(spacing: 6) {
+                    Image(systemName: "arrowshape.up.fill")
+                    Text(format(resource.upvotes))
+                }
+                .foregroundColor(.accentColor)
+                .padding(10)
+                .background(Color(.systemGray6))
+                .clipShape(Capsule())
+                
                 
                 HStack(spacing: 6) {
-                    
-                    Image(systemName: "arrowshape.up.fill")
-                        .foregroundColor(.orange)
-                    
-                    Text(upvotes)
-                        .foregroundColor(.orange)
-                        .font(.system(size: 14, weight: .medium))
-                    
-                    Divider()
-                        .frame(height: 14)
-                    
-                    Image(systemName: "arrowshape.down")
-                        .foregroundColor(.gray)
+                    Image(systemName: "message")
+                    Text("\(resource.comments)")
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(Color.white.opacity(0.06))
-                .cornerRadius(18)
+                .padding(10)
+                .background(Color(.systemGray6))
+                .clipShape(Capsule())
                 
-                
-                StatButton(icon: "message", value: "173")
                 
                 Spacer()
                 
-                StatButton(icon: "arrowshape.turn.up.right", value: "1.1K")
+               
+                Button {
+                        showShare = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrowshape.turn.up.right")
+                            Text(format(resource.shares))
+                        }
+                    }
+                    .buttonStyle(.plain)   
+                    .padding(10)
+                    .background(Color(.systemGray6))
+                    .clipShape(Capsule())
             }
         }
-        .frame(width: .infinity, height: 150)
-        .padding(22)
-        .glassEffect(
-            .clear.interactive(true),
-            in: RoundedRectangle(cornerRadius: 30)
+        .padding(20)
+        .background(
+            RoundedRectangle(cornerRadius: 22)
+                .fill(.background)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 30)
-                .stroke(Color.white.opacity(0.15), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: 22)
+                .stroke(Color(.separator))
         )
+       
+        .sheet(isPresented: $showShare) {
+            if let link = resource.link {
+                ShareSheet(items: [resource.title, link])
+            }
+        }
     }
 }
+func format(_ num: Int) -> String {
+    if num >= 1000 {
+        return String(format: "%.1fK", Double(num)/1000)
+    }
+    return "\(num)"
+}
+
+
 #Preview {
     ResourceCard(
-        image: "tuf",
-        title: "A2Z DSA Sheet",
-        source: "Take U Forward",
-        subtitle: "Foundational Roadmap",
-        upvotes: "2.3K"
+        resource: Resource(
+            id: UUID(),
+            createdBy: UUID(),
+            title: "Introduction to algo",
+            source: "TakeUForward",
+            description: "Complete roadmap for DSA preparation",
+          
+            imageName: "tuf", 
+            createdAt: .now,
+            type: .practice,
+            upvotes: 2300,
+            comments: 173,
+            shares: 1100
+        )
     )
+    .padding()
 }

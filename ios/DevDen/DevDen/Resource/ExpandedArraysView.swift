@@ -9,143 +9,106 @@ import SwiftUI
 
 struct ExpandedArraysView: View {
     
-    struct IdentifiableURL: Identifiable {
-        let id = UUID()
-        let url: URL
-    }
+    @Environment(DataStore.self) private var store
     
-    @State private var selectedURL: IdentifiableURL?
+    private let shape = RoundedRectangle(cornerRadius: 32, style: .continuous)
     
     var body: some View {
         
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 22) {
             
-            // MARK: Header
+        
             
             HStack {
-                
                 Text("Arrays I")
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundColor(.white)
+                    .font(.title)
+                    .bold()
                 
                 Spacer()
                 
+                Image(systemName: "square.grid.3x2.fill")
+                    .font(.title2)
+                    .foregroundStyle(.accent)
                 Image(systemName: "square.grid.3x2")
                     .foregroundColor(.orange)
             }
             
-            
-            // MARK: Description
-            
             Text("Master dynamic arrays, memory layout and static array techniques.")
-                .foregroundColor(.gray)
-                .font(.system(size: 15))
+                .font(.headline)
+                .foregroundStyle(.secondary)
             
             
-            // MARK: Resume Button
             
             Button {
-                
+                print("Resume tapped")
             } label: {
-                
-                HStack(spacing: 8) {
-                    
+                HStack(spacing: 10) {
                     Image(systemName: "play.fill")
-                    
                     Text("Resume Learning")
-                        .fontWeight(.medium)
+                        .font(.headline.bold())
                 }
-                .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
-                .frame(height: 44)
-                .background(Color.white.opacity(0.08))
-                .cornerRadius(24)
+                .frame(height: 52)
+                .background(
+                    RoundedRectangle(cornerRadius: 22)
+                        .fill(.background)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22)
+                        .stroke(Color(.separator))
+                )
             }
-            
             
             Divider()
-                .background(Color.white.opacity(0.1))
-            
-            
-            // MARK: Community Picks
             
             Text("Community Picks")
-                .font(.system(size: 14, weight: .medium))
-                .foregroundColor(.gray)
+                .font(.title3.bold())
+                .foregroundStyle(.secondary)
             
             
-            VStack(spacing: 12) {
+            VStack(spacing: 14) {
                 
-                ResourceRow(
-                    image: "tuf",
-                    title: "A2Z DSA Sheet",
-                    subtitle: "TakeUForward"
-                )
-                .onTapGesture {
-                    selectedURL = URL(string: "https://takeuforward.org/strivers-a2z-dsa-course/").map { IdentifiableURL(url: $0) }
-                }
-                
-                
-                ResourceRow(
-                    image: "gfg",
-                    title: "Arrays Reference",
-                    subtitle: "GeeksforGeeks"
-                )
-                .onTapGesture {
-                    selectedURL = URL(string: "https://www.geeksforgeeks.org/array-data-structure/").map { IdentifiableURL(url: $0) }
-                }
-                
-                
-                ResourceRow(
-                    image: "harvard",
-                    title: "Lecture 2 – Arrays",
-                    subtitle: "Harvard-CS50"
-                )
-                .onTapGesture {
-                    selectedURL = URL(string: "https://cs50.harvard.edu").map { IdentifiableURL(url: $0) }
+                ForEach(store.resources.prefix(3)) { resource in
+                    
+                    NavigationLink {
+                        ResourceOverviewView(resource: resource)
+                    } label: {
+                        ResourceRow(resource: resource)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             
+           
             
-            // MARK: Explore
-            
-            NavigationLink {
-                ExploreResourcesView()
-            } label: {
-                
+            NavigationLink(destination: ExploreResourcesView()) {
                 HStack {
                     Spacer()
-                    
                     Text("Explore More Resources →")
-                        .foregroundColor(.orange)
-                    
+                        .font(.headline)
+                        .foregroundStyle(.orange)
                     Spacer()
                 }
+                .padding(.vertical, 16)
             }
+            .buttonStyle(.plain)
         }
-        .padding(20)
-        .background(
-            RoundedRectangle(cornerRadius: 28)
-                .fill(Color.black)
-        )
+        .padding(24)
+        .frame(maxWidth: 420)
+        .background(shape.fill(.clear))
         .overlay(
-            RoundedRectangle(cornerRadius: 28)
-                .stroke(Color.orange, lineWidth: 2)
+            shape.stroke(Color.orange, lineWidth: 2)
+                .allowsHitTesting(false)
         )
-        .padding(.vertical, 12)
-        
-        
-        // MARK: Web Browser
-        
-        .sheet(item: $selectedURL) { identifiable in
-            WebView(url: identifiable.url)
-        }
     }
 }
 
-
 #Preview {
     NavigationStack {
-        ExpandedArraysView()
+        ScrollView {
+            ExpandedArraysView()
+                .padding()
+        }
+        .environment(DataStore())
     }
 }

@@ -12,8 +12,8 @@ struct ConnectorLine: View {
     var body: some View {
         
         Rectangle()
-            .fill(Color.white.opacity(0.15))
-            .frame(width: 2, height: 50)
-            .frame(maxWidth: .infinity)
+            .opacity(0.25)
+
+            .frame(width: 2, height: 100)
     }
 }

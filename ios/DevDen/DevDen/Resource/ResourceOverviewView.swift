@@ -7,165 +7,200 @@
 
 import SwiftUI
 
+struct IdentifiableURL: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
 struct ResourceOverviewView: View {
     
-    let upvotes = "2.3K"
+    @Environment(DataStore.self) private var store
+    
+    @State private var selectedURL: IdentifiableURL?
+    @State private var showShare = false
+    
+    let resource: Resource
+    
+    var author: User? {
+        store.user(for: resource.createdBy)
+    }
     
     var body: some View {
         
-        ZStack {
-            Color.black.ignoresSafeArea()
+        ScrollView {
             
-            ScrollView {
-                
-                VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 24) {
+               
+                HStack(spacing: 16) {
                     
+                    Image(resource.imageName)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 110, height: 110)
+                        .clipShape(RoundedRectangle(cornerRadius: 24))
                     
-                    HStack(spacing: 16) {
+                    VStack(alignment: .leading, spacing: 6) {
                         
-                        Image("tuf")
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 120, height: 120)
-                            .clipShape(RoundedRectangle(cornerRadius: 22))
+                        Text(resource.title)
+                            .font(.title3)
+                            .bold()
                         
-                        VStack(alignment: .leading, spacing: 6) {
-                            
-                            Text("A2Z DSA Sheet")
-                                .font(.system(size: 18, weight: .bold))
-                                .foregroundColor(.primary)
-                            
-                            // Source
-                            Text("(Take U Forward)")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(.primary)
-                            
-                            // Subtitle
-                            Text("Foundational Roadmap")
-                                .foregroundColor(.secondary)
-                                .font(.system(size: 14))
-                        }
-                        
-                        Spacer()
-                    }
-                    
-                    
-                    // MARK: Description
-                    
-                    VStack(alignment: .leading, spacing: 10) {
-                        
-                        Text("Description")
+                        Text("(\(resource.source))")
                             .font(.headline)
-                            .foregroundColor(.primary)
+                            .bold()
                         
-                        Text("A step-by-step problem roadmap for mastering core DSA concepts.")
-                            .font(.footnote)
-                            .foregroundColor(.secondary)
+                        Text(resource.description)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
                     
+                    Spacer()
+                }
+                
+                
+                
+                VStack(alignment: .leading, spacing: 8) {
                     
-                    // MARK: Info
+                    Text("Description")
+                        .font(.headline)
                     
-                    VStack(alignment: .leading, spacing: 10) {
-                        
+                    Text(resource.overViewDescription ?? resource.description)
+                        .foregroundStyle(.secondary)
+                }
+                
+                VStack(spacing: 8) {
+                    
+                    if let level = resource.level {
                         HStack {
-                            Text("Level")
-                                .foregroundColor(.primary)
-                                .frame(width: 80, alignment: .leading)
-                            
-                            Text("Beginner → Intermediate")
-                                .foregroundColor(.white)
-                        }
-                        
-                        HStack {
-                            Text("Topic")
-                                .foregroundColor(.primary)
-                                .frame(width: 80, alignment: .leading)
-                            
-                            Text("Arrays fundamentals, patterns")
-                                
-                        }
-                        
-                        HStack {
-                            Text("Format")
-                                .foregroundColor(.primary)
-                                .frame(width: 80, alignment: .leading)
-                            
-                            Text("Practice-driven")
-                                
+                            Text("Level").bold()
+                            Spacer()
+                            Text(level).foregroundStyle(.secondary)
                         }
                     }
                     
+                    if let topic = resource.topic {
+                        HStack {
+                            Text("Topic").bold()
+                            Spacer()
+                            Text(topic).foregroundStyle(.secondary)
+                        }
+                    }
+                    
+                    if let format = resource.format {
+                        HStack {
+                            Text("Format").bold()
+                            Spacer()
+                            Text(format).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                
+                
+                Button {
+                    if let link = resource.link,
+                       let url = URL(string: link) {
+                        selectedURL = IdentifiableURL(url: url)
+                    }
+                } label: {
+                    HStack {
+                        Image(systemName: "arrow.up.right.circle.fill")
+                        Text("Open Resource")
+                            .font(.headline)
+                    }
+                    .foregroundColor(.black)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 56)
+                    .background(Color.accentColor)
+                    .foregroundStyle(.white)
+                    .clipShape(Capsule())
+                }
+                
+                
+                HStack(spacing: 16) {
+                    
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrowshape.up.fill")
+                        Text(format(resource.upvotes))
+                    }
+                    .foregroundColor(.accentColor)
+                    .padding(10)
+                    .background(Color(.systemGray6))
+                    .clipShape(Capsule())
+                    
+                    HStack(spacing: 6) {
+                        Image(systemName: "message")
+                        Text("\(resource.comments)")
+                    }
+                    .padding(10)
+                    .background(Color(.systemGray6))
+                    .clipShape(Capsule())
+                    
+                    
+                    Spacer()
                     
                     Button {
-                        
-                    } label: {
-                        
-                        HStack {
-                            Image(systemName: "arrow.up.right.circle.fill")
-                            
-                            Text("Open Resources")
-                                .fontWeight(.medium)
+                            showShare = true
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "arrowshape.turn.up.right")
+                                Text(format(resource.shares))
+                            }
                         }
-                        .foregroundColor(.black)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 50)
-                        .background(Color.orange)
-                        .cornerRadius(30)
-                    }
-                    
-                
-                    
-                    HStack(spacing: 16) {
-                        
-                        HStack(spacing: 6) {
-                            
-                            Image(systemName: "arrowshape.up.fill")
-                                .foregroundColor(.orange)
-                            
-                            Text(upvotes)
-                                .foregroundColor(.orange)
-                                .font(.system(size: 14, weight: .medium))
-                            
-                            Divider()
-                                .frame(height: 14)
-                            
-                            Image(systemName: "arrowshape.down")
-                               
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.06))
-                        .cornerRadius(18)
-                        
-                        StatButton(icon: "message", value: "173")
-                        
-                        Spacer()
-                        
-                        StatButton(icon: "arrowshape.turn.up.right", value: "1.1K")
-                    }
-                    
-                    
-                    // MARK: Comments
-                    
-                    Text("Comments")
-                        .font(.title3)
-                        .fontWeight(.bold)
-                        .foregroundColor(.white)
-                    
-                    CommentCard()
+                        .buttonStyle(.plain)
+                        .padding(10)
+                        .background(Color(.systemGray6))
+                        .clipShape(Capsule())
                 }
-                .padding(24)
+                
+                
+                Text("Comments")
+                    .font(.title2)
+                    .bold()
+                
+                CommentCard(resourceId: resource.id)
             }
+            .padding(20)
         }
         .navigationTitle("Overview")
         .navigationBarTitleDisplayMode(.inline)
-        .tint(.orange)
+        
+        .sheet(item: $selectedURL) {
+            WebView(url: $0.url)
+        }
+        
+      
+        .sheet(isPresented: $showShare) {
+            if let link = resource.link {
+                ShareSheet(items: [resource.title, link])
+            }
+        }
     }
 }
 
 #Preview {
-    NavigationStack {
-        ResourceOverviewView()
+        NavigationStack {
+            ResourceOverviewView(
+                resource: Resource(
+                    id: UUID(),
+                    createdBy: UUID(),
+                    title: "A2Z DSA Sheet",
+                    source: "TakeUForward",
+                    description: "Complete roadmap for DSA preparation",
+                    imageName: "tuf",
+                    createdAt: .now,
+                    type: .practice,
+                    upvotes: 1200,
+                    comments: 80,
+                    shares: 300,
+                    level: "Beginner → Intermediate",
+                    topic: "DSA, Patterns",
+                    format: "Practice",
+                    overViewDescription: "Structured roadmap for mastering DSA",
+                    link: "https://takeuforward.org/strivers-a2z-dsa-course/"
+                )
+            )
+            .environment(DataStore())
+        }
     }
-}
+    
+

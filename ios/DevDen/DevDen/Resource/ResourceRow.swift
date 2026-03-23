@@ -5,60 +5,46 @@
 //  Created by Manisha on 06/03/26.
 //
 
+
 import SwiftUI
 
 struct ResourceRow: View {
     
-    var image: String
-    var title: String
-    var subtitle: String
+    let resource: Resource   
     
     var body: some View {
-        
-        HStack {
+        HStack(spacing: 16) {
             
-            // Resource Logo
-            
-            Image(image)
+            Image(resource.imageName)
                 .resizable()
-                .scaledToFit()
-                .frame(width: 80, height: 80)
-               // .clipShape(Circle())
+                .scaledToFill()
+                .frame(width: 50, height: 50)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
             
-            
-            // Text
-            
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: 2) {
                 
-                Text(title)
-                    .foregroundColor(.white)
-                    .font(.headline)
+                Text(resource.title)
+                    .font(.subheadline.bold())
                 
-                Text(subtitle)
-                    .foregroundColor(.gray)
-                    .font(.subheadline)
+                Text(resource.source)
+                    .font(.caption.bold())
+                    .foregroundStyle(.secondary)
             }
             
             Spacer()
             
             Image(systemName: "chevron.right")
-                .foregroundColor(.gray)
+                .foregroundStyle(.secondary)
         }
-        .padding(.horizontal,15)
-        .frame(height: 60)
-//        .background(
-//            RoundedRectangle(cornerRadius: 18)
-//                .fill(Color.white.opacity(0.06))
-//        )
-        .glassEffect(.clear.interactive(), in: RoundedRectangle(cornerRadius: 18))
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: 22)
+                .fill(.background)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22)
+                .stroke(Color(.separator))
+        )
     }
 }
 
-#Preview {
-    ResourceRow(
-        image: "tuf",
-        title: "A2Z DSA Sheet",
-        subtitle: "TakeUForward"
-    )
-    .background(.black)
-}

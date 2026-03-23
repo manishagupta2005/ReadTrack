@@ -26,55 +26,51 @@ struct TopicCard: View {
         VStack(spacing: 10) {
             
             Image(systemName: icon)
-                .font(.system(size: 22))
+                .font(.system(size: 25, weight: .bold))
                 .foregroundColor(iconColor)
             
             Text(title)
-                .font(.system(size: 16, weight: .medium))
+                
+                .font(.title2)
+                .fontWeight(Font.Weight.bold)
                 .foregroundColor(iconColor)
         }
-        .frame(width: 120, height: 100)
+        .frame(width: 170, height: 150)
         
-        // Background for completed only
         .background(
             shape.fill(backgroundStyle)
         )
         
-        // Native iOS glass
-        .glassEffect(.clear.interactive(true), in: shape)
+        .glassEffect(.regular.interactive(true), in: shape)
         
-        // Border for current topic
         .overlay(
             shape.stroke(
                 state == .current
                 ? Color.orange
-                : Color.white.opacity(0.16),
+                : Color.white.opacity(0.22),
                 lineWidth: state == .current ? 2 : 1
             )
+            
         )
-        
-        // Locked fade
-        .opacity(state == .locked ? 0.35 : 1)
+        .overlay(
+            shape
+                .fill(Color.black.opacity(0.5))
+                .opacity(state == .locked ? 0.35 : 0)
+        )
     }
     
-    
-    // MARK: Icon Color
-    
-    var iconColor: Color {
+    private var iconColor: Color {
         switch state {
         case .completed:
             return .black
         case .current:
-            return .white
+            return .primary
         case .locked:
-            return .white.opacity(0.6)
+            return .secondary
         }
     }
     
-    
-    // MARK: Background
-    
-    var backgroundStyle: AnyShapeStyle {
+    private var backgroundStyle: AnyShapeStyle {
         
         switch state {
             
@@ -90,13 +86,6 @@ struct TopicCard: View {
         case .current, .locked:
             AnyShapeStyle(Color.clear)
         }
-    }
-    
-    
-    // MARK: Border
-    
-    var borderColor: Color {
-        state == .current ? .orange : .clear
     }
 }
 

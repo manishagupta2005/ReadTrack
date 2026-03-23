@@ -195,6 +195,20 @@ struct PostVote: Codable, Identifiable {
 
 // MARK: - Comment
 
+struct Comment: Codable, Identifiable {
+    let id: UUID
+    var postId: UUID
+    var authorId: UUID
+    
+    var parentCommentId: UUID?
+    
+    var content: String
+    
+    var likes: Int
+    
+    var createdAt: Date
+    var updatedAt: Date?
+}
 //struct Comment: Codable, Identifiable {
 //    let id: UUID
 //    var postId: UUID
@@ -257,13 +271,35 @@ struct RecommendationModel: Codable, Identifiable {
 
 
 // MARK: Manisha's Part
-// MARK: Resources
 
-//struct Resource: Codable, Identifiable {
-//    let id: UUID
-//    let createdBy: UUID
-//    let title: String
-//    let description: String
-//    let mediaURL: String?
-//    let createdAt: Date
-//}
+// MARK: - Resources
+
+enum ResourceType: String, Codable, CaseIterable {
+    case practice = "Practice"
+    case theory = "Theory"
+    case video = "Videos"
+}
+
+struct Resource: Codable, Identifiable {
+    let id: UUID
+    let createdBy: UUID
+    var title: String
+    var source: String
+    let description: String
+    
+    var imageName: String
+    let createdAt: Date
+    let type: ResourceType
+    
+    let upvotes: Int
+    let comments: Int
+    let shares: Int
+    
+    // resource over view
+    
+    var level: String?
+    var topic: String?
+    var format: String?
+    var overViewDescription: String?
+    var link: String?
+}
