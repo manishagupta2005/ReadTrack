@@ -7,7 +7,9 @@
 
 import Foundation
 
-// MARK: - User
+struct AppSession{
+    private var currentUserId: UUID
+}
 
 struct User: Codable, Identifiable {
     let id: UUID
@@ -16,7 +18,7 @@ struct User: Codable, Identifiable {
     var passwordHash: String
     var avatarURL: String?
     var bio: String?
-    var status: String
+    var status: Bool
     var createdAt: Date
     var updatedAt: Date
     
@@ -27,6 +29,7 @@ struct User: Codable, Identifiable {
 
 struct Channel: Codable, Identifiable {
     let id: UUID
+    var avatar: String?
     var name: String
     var description: String?
     var ownerId: UUID
@@ -60,14 +63,18 @@ enum ConversationType: String, Codable {
     case direct
 }
 
-struct Conversation: Codable, Identifiable {
+struct Conversation: Codable, Identifiable, Hashable{
     let id: UUID
     var type: ConversationType
     var channelId: UUID?
     var title: String?
+    var avatar: String?
     var createdBy: UUID
     var createdAt: Date
     var lastMessageAt: Date?
+    var lastMessagePreview: String?
+    var lastMessageSenderId: UUID
+
 }
 
 
@@ -87,7 +94,7 @@ struct Message: Codable, Identifiable {
     let id: UUID
     var conversationId: UUID
     var senderId: UUID
-    var content: String?
+    var content: String
     var mediaURL: String?
     var createdAt: Date
     var editedAt: Date?
@@ -131,6 +138,7 @@ struct Friend: Codable, Identifiable {
     var friendId: UUID
     var createdAt: Date
 }
+
 
 
 // MARK: - Priyanshu's Part

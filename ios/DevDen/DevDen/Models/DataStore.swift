@@ -17,6 +17,7 @@ class DataStore {
     
     var currentUser: User
     var users: [User]
+    var currentUserId: UUID
     
     // MARK: - Channels (Communities)
     
@@ -50,16 +51,16 @@ class DataStore {
     var communities: [Community]
     
     // MARK: - Comments
-    var comments: [Comment]
-    var commentLikes: [CommentLike]
+        var comments: [Comment]
+        var commentLikes: [CommentLike]
     
     // MARK: - Recommendations
     
     var recommendations: [RecommendationModel]
     
     // MARK: - Resources
-    
-    var resources: [Resource]
+     
+     var resources: [Resource]
     
     // MARK: - Init
     
@@ -78,7 +79,7 @@ class DataStore {
             passwordHash: "hashed_pw_1",
             avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=kartik",
             bio: "iOS dev • SwiftUI enthusiast • Building DevDen 🛠️",
-            status: "online",
+            status: true,
             createdAt: calendar.date(byAdding: .month, value: -6, to: now)!,
             updatedAt: now
         )
@@ -90,7 +91,7 @@ class DataStore {
             passwordHash: "hashed_pw_2",
             avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=priyanshu",
             bio: "Full-stack developer | Open-source contributor",
-            status: "online",
+            status: true,
             createdAt: calendar.date(byAdding: .month, value: -5, to: now)!,
             updatedAt: now
         )
@@ -102,7 +103,7 @@ class DataStore {
             passwordHash: "hashed_pw_3",
             avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=manisha",
             bio: "UI/UX + SwiftUI • DSA nerd 📚",
-            status: "idle",
+            status: true,
             createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
             updatedAt: now
         )
@@ -114,7 +115,7 @@ class DataStore {
             passwordHash: "hashed_pw_4",
             avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=devansh",
             bio: "Backend & systems • Data modeling guru",
-            status: "offline",
+            status: true,
             createdAt: calendar.date(byAdding: .month, value: -3, to: now)!,
             updatedAt: now
         )
@@ -126,13 +127,14 @@ class DataStore {
             passwordHash: "hashed_pw_5",
             avatarURL: "https://api.dicebear.com/7.x/avataaars/png?seed=aisha",
             bio: "ML engineer • Competitive programmer 🏆",
-            status: "online",
+            status: true,
             createdAt: calendar.date(byAdding: .month, value: -2, to: now)!,
             updatedAt: now
         )
         
         self.currentUser = userKartik
         self.users = [userKartik, userPriyanshu, userManisha, userDevansh, userAisha]
+        self.currentUserId = userKartik.id
         
         // ──────────────────────────────────
         // MARK: Mock Channels
@@ -140,7 +142,8 @@ class DataStore {
         
         let channelGeneral = Channel(
             id: UUID(),
-            name: "general",
+            avatar: "https://tinyurl.com/54eraw6e",
+            name: "Placements",
             description: "General discussion about anything and everything",
             ownerId: userKartik.id,
             createdBy: userKartik.id,
@@ -149,6 +152,7 @@ class DataStore {
         
         let channelSwiftUI = Channel(
             id: UUID(),
+            avatar: "https://shorturl.at/EcQ3y",
             name: "swiftui-help",
             description: "Get help with SwiftUI questions and share tips",
             ownerId: userKartik.id,
@@ -158,6 +162,7 @@ class DataStore {
         
         let channelDSA = Channel(
             id: UUID(),
+            avatar: "https://api.dicebear.com/9.x/bottts-neutral/png",
             name: "dsa-grind",
             description: "Daily DSA problems, solutions & discussions",
             ownerId: userManisha.id,
@@ -167,6 +172,7 @@ class DataStore {
         
         let channelProjects = Channel(
             id: UUID(),
+            avatar: "https://api.dicebear.com/9.x/bottts-neutral/png?eyes=bulging,dizzy,eva",
             name: "project-showcase",
             description: "Show off your projects and get feedback",
             ownerId: userPriyanshu.id,
@@ -210,56 +216,125 @@ class DataStore {
         
         let convGeneral = Conversation(
             id: UUID(),
-            type: .channel,
+            type: .group,
             channelId: channelGeneral.id,
-            title: "general",
+            title: "DSA Placements",
             createdBy: userKartik.id,
             createdAt: channelGeneral.createdAt,
-            lastMessageAt: calendar.date(byAdding: .minute, value: -15, to: now)
+            lastMessageAt: calendar.date(byAdding: .minute, value: -20, to: now),
+            lastMessagePreview: "This is the last message",
+            lastMessageSenderId: userAisha.id
+            
+        )
+        let convPlacements = Conversation(
+            id: UUID(),
+            type: .group,
+            channelId: channelGeneral.id,
+            title: "Placements",
+            createdBy: userKartik.id,
+            createdAt: channelGeneral.createdAt,
+            lastMessageAt: calendar.date(byAdding: .minute, value: -12, to: now),
+            lastMessagePreview: "This is the last message",
+            lastMessageSenderId: userAisha.id
+            
         )
         
         let convSwiftUI = Conversation(
             id: UUID(),
-            type: .channel,
+            type: .group,
             channelId: channelSwiftUI.id,
             title: "swiftui-help",
             createdBy: userKartik.id,
             createdAt: channelSwiftUI.createdAt,
-            lastMessageAt: calendar.date(byAdding: .hour, value: -1, to: now)
+            lastMessageAt: calendar.date(byAdding: .hour, value: -1, to: now),
+            lastMessageSenderId: userAisha.id
+
         )
         
         let convDSA = Conversation(
             id: UUID(),
-            type: .channel,
+            type: .group,
             channelId: channelDSA.id,
             title: "dsa-grind",
             createdBy: userManisha.id,
             createdAt: channelDSA.createdAt,
-            lastMessageAt: calendar.date(byAdding: .hour, value: -3, to: now)
+            lastMessageAt: calendar.date(byAdding: .hour, value: -3, to: now),
+            lastMessageSenderId: userAisha.id
+
         )
         
         let convDMKartikPriyanshu = Conversation(
             id: UUID(),
             type: .direct,
             channelId: nil,
-            title: nil,
+            title: userPriyanshu.username,
+            avatar: userPriyanshu.avatarURL,
             createdBy: userKartik.id,
             createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
-            lastMessageAt: calendar.date(byAdding: .minute, value: -30, to: now)
+            lastMessageAt: calendar.date(byAdding: .minute, value: -3, to: now),
+            lastMessagePreview: "You know there’s a way we can use segment tree to solve LC01-2sum",
+            lastMessageSenderId: userKartik.id
+            
+
+
         )
-        
+        let convDMKartikManisha = Conversation(
+            id: UUID(),
+            type: .direct,
+            channelId: nil,
+            title: userManisha.username,
+            avatar: userManisha.avatarURL,
+            createdBy: userKartik.id,
+            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
+            lastMessageAt: calendar.date(byAdding: .minute, value: -20, to: now),
+            lastMessagePreview: "You know there’s a way we can use segment tree to solve LC01-2sum",
+            lastMessageSenderId: userKartik.id
+            
+
+
+        )
+        let convDMKartikAisha = Conversation(
+            id: UUID(),
+            type: .direct,
+            channelId: nil,
+            title: userAisha.username,
+            avatar: userAisha.avatarURL,
+            createdBy: userKartik.id,
+            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
+            lastMessageAt: calendar.date(byAdding: .minute, value: -60, to: now),
+            lastMessagePreview: "You know there’s a way we can use segment tree to solve LC01-2sum",
+            lastMessageSenderId: userKartik.id
+            
+
+
+        )
+        let convDMKartikDevansh = Conversation(
+            id: UUID(),
+            type: .direct,
+            channelId: nil,
+            title: userDevansh.username,
+            createdBy: userKartik.id,
+            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
+            lastMessageAt: calendar.date(byAdding: .minute, value: -50, to: now),
+            lastMessagePreview: "You know there’s a way we can use segment tree to solve LC01-2sum",
+            lastMessageSenderId: userKartik.id
+            
+
+
+        )
         let convGroupProject = Conversation(
             id: UUID(),
-            type: .group,
+            type: .channel,
             channelId: nil,
             title: "DevDen Core Team",
             createdBy: userKartik.id,
             createdAt: calendar.date(byAdding: .month, value: -2, to: now)!,
-            lastMessageAt: calendar.date(byAdding: .hour, value: -2, to: now)
+            lastMessageAt: calendar.date(byAdding: .hour, value: -4, to: now),
+            lastMessageSenderId: userAisha.id
+
         )
         
-        self.conversations = [convGeneral, convSwiftUI, convDSA, convDMKartikPriyanshu, convGroupProject]
-        
+        self.conversations = [convGeneral, convSwiftUI, convDSA, convDMKartikPriyanshu, convGroupProject, convDMKartikManisha,convDMKartikAisha, convDMKartikDevansh, convPlacements]
         // ──────────────────────────────────
         // MARK: Mock Conversation Participants
         // ──────────────────────────────────
@@ -319,7 +394,7 @@ class DataStore {
             senderId: userDevansh.id,
             content: "Data models are all set. Let me know if you need any changes to the schema.",
             mediaURL: nil,
-            createdAt: calendar.date(byAdding: .hour, value: -2, to: now)!,
+            createdAt: calendar.date(byAdding: .hour, value: -10, to: now)!,
             editedAt: nil,
             isDeleted: false
         )
@@ -444,6 +519,7 @@ class DataStore {
             memberCount: 1240,
             createdBy: userKartik.id,
             createdAt: calendar.date(byAdding: .month, value: -6, to: now)!
+            
         )
         
         let communityCP = Community(
@@ -999,5 +1075,50 @@ class DataStore {
     /// Get pending friend requests for a user
     func pendingRequests(for userId: UUID) -> [FriendRequest] {
         friendRequests.filter { $0.receiverId == userId }
+    }
+    
+    var conversationsByChannel: [UUID: [Conversation]] {
+        Dictionary(grouping: self.conversations.compactMap { convo in
+            convo.channelId != nil ? convo : nil
+        }, by: { convo in
+            // Force unwrap is safe here because we filtered non-nil above
+            convo.channelId!
+        })
+    }
+
+    /// Active members count per channel (users with status == true)
+    var activeMembersMap: [UUID: Int] {
+        let userLookup: [UUID: User] = Dictionary(uniqueKeysWithValues: self.users.map { ($0.id, $0) })
+        let membersByChannel: [UUID: [ChannelMember]] = Dictionary(grouping: self.channelMembers, by: { $0.channelId })
+        
+        return membersByChannel.mapValues { members in
+            members.compactMap { userLookup[$0.userId] }
+                .filter { $0.status } // status is Bool
+                .count
+        }
+    }
+    // MARK: - Messages
+
+    func fetchMessages(for conversationId: UUID) -> [Message] {
+        messages.filter { $0.conversationId == conversationId }
+    }
+
+    func sendMessage(_ text: String, in conversationId: UUID) {
+//        let newMessage = Message(
+//            id: UUID(),
+//            conversationId: conversationId,
+//            senderId: currentUserId,
+//            text: text,
+//            createdAt: Date()
+//        )
+        let newMessage = Message(id: UUID(), conversationId: conversationId, senderId: currentUser.id, content : text, createdAt: Date(),isDeleted: false)
+
+        messages.append(newMessage)
+        
+        // Update the conversation's last message preview and timestamp
+        if let index = conversations.firstIndex(where: { $0.id == conversationId }) {
+            conversations[index].lastMessagePreview = text
+            conversations[index].lastMessageAt = Date()
+        }
     }
 }
