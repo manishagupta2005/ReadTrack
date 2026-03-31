@@ -8,14 +8,12 @@
 import SwiftUI
 
 struct DiscussionHeroPage: View {
-    
     @Environment(DataStore.self) private var dataStore
+
     @State private var expandedChannelIDs: Set<UUID> = []
     @State private var searchText: String = ""
     
-    // MARK: - Feed item
-
-    /// A unified list item that is either a direct conversation or a channel group.
+    // MARK: - Feed Item Definition
     enum FeedItem: Identifiable {
         case direct(Conversation)
         case channel(Channel)
@@ -27,7 +25,6 @@ struct DiscussionHeroPage: View {
             }
         }
 
-        
         func latestDate(convoMap: [UUID: [Conversation]]) -> Date {
             switch self {
             case .direct(let c):
@@ -40,20 +37,20 @@ struct DiscussionHeroPage: View {
         }
     }
 
-    // MARK: - Sorted feed
-
+    // MARK: - Sorted Feed Logic
     private var sortedFeed: [FeedItem] {
         let convoMap = dataStore.conversationsByChannel
         let directs = dataStore.conversations
             .filter { $0.type == ConversationType.direct }
             .map { FeedItem.direct($0) }
+        
         let channels = dataStore.channels.map { FeedItem.channel($0) }
+        
         return (directs + channels)
             .sorted { $0.latestDate(convoMap: convoMap) > $1.latestDate(convoMap: convoMap) }
     }
 
-    // MARK: - Body
-
+    // MARK: - Main Body
     var body: some View {
         let activeMap = dataStore.activeMembersMap
         let convoMap = dataStore.conversationsByChannel
@@ -61,14 +58,29 @@ struct DiscussionHeroPage: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 16) {
-
-//                    self.header
-
+                    
                     GlassSearchBar(text: $searchText)
-
+                    
                     BubbleFilter()
-
-                    self.unifiedFeed(activeMap: activeMap, convoMap: convoMap)
+                    
+                    // Unified Feed Generation
+                    ForEach(sortedFeed) { item in
+                        switch item {
+                        case .direct(let convo):
+                            NavigationLink(value: convo) {
+                                ConversationRow(convo: convo)
+                            }
+                            .buttonStyle(.plain)
+                            
+                        case .channel(let channel):
+                            ChannelCard(
+                                channel: channel,
+                                activeCount: activeMap[channel.id] ?? 0,
+                                conversations: convoMap[channel.id] ?? [],
+                                expandedChannelIDs: $expandedChannelIDs
+                            )
+                        }
+                    }
                 }
                 .padding()
             }
@@ -77,63 +89,39 @@ struct DiscussionHeroPage: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {} label: {
                         Image(systemName: "plus")
-                           
                     }
                 }
             }
             .navigationDestination(for: Conversation.self) { convo in
                 ChatDetailView(conversation: convo)
                     .environment(dataStore)
+
             }
         }
     }
+}
 
-//    private var header: some View {
-//        HStack {
-//            Text("Discussion")
-//                .font(.largeTitle.bold())
-//
-//            Spacer()
-//
-//            Button {} label: {
-//                Image(systemName: "plus")
-//                    .font(.title)
-//            }
-//        }
-//    }
-
-    // MARK: - Unified feed
-
-    @ViewBuilder
-    private func unifiedFeed(
-        activeMap: [UUID: Int],
-        convoMap: [UUID: [Conversation]]
-    ) -> some View {
-        ForEach(sortedFeed) { item in
-            switch item {
-            case .direct(let convo):
-                NavigationLink(value: convo) {
-                    ConversationRow(convo: convo)
-                }
-                .buttonStyle(.plain)
-
-            case .channel(let channel):
-                channelCard(channel: channel, activeMap: activeMap, convoMap: convoMap)
-            }
+// MARK: - Channel Card Component
+struct ChannelCard: View {
+    let channel: Channel
+    let activeCount: Int
+    let conversations: [Conversation]
+    
+    @Binding var expandedChannelIDs: Set<UUID>
+    
+    private var isExpanded: Bool {
+        expandedChannelIDs.contains(channel.id)
+    }
+    
+    private var sortedConvos: [Conversation] {
+        conversations.sorted {
+            ($0.lastMessageAt ?? .distantPast) > ($1.lastMessageAt ?? .distantPast)
         }
     }
 
-    // MARK: - Channel card
-
-    private func channelCard(
-        channel: Channel,
-        activeMap: [UUID: Int],
-        convoMap: [UUID: [Conversation]]
-    ) -> some View {
-        let isExpanded = expandedChannelIDs.contains(channel.id)
-
-        return VStack(alignment: .leading, spacing: 10) {
-            // Tappable header
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            // Tappable Header
             Button {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
                     if isExpanded {
@@ -144,10 +132,7 @@ struct DiscussionHeroPage: View {
                 }
             } label: {
                 HStack {
-                    ChannelHeader(
-                        channel: channel,
-                        activeCount: activeMap[channel.id] ?? 0
-                    )
+                    ChannelHeader(channel: channel, activeCount: activeCount)
                     Spacer()
                     Image(systemName: "chevron.right")
                         .font(.system(size: 14, weight: .semibold))
@@ -156,36 +141,15 @@ struct DiscussionHeroPage: View {
                 }
             }
             .buttonStyle(.plain)
-
-            // Expandable conversations — sorted by recency
+            
+            // Expandable Conversation List
             if isExpanded {
-                let sortedConvos = (convoMap[channel.id] ?? [])
-                    .sorted { ($0.lastMessageAt ?? .distantPast) > ($1.lastMessageAt ?? .distantPast) }
-
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(sortedConvos) { convo in
                         Divider()
-
+                        
                         NavigationLink(value: convo) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                HStack {
-                                    Text("#").foregroundStyle(.accent)
-                                    Text(convo.title ?? "User").bold()
-                                    Spacer()
-                                    if let time = convo.lastMessageAt {
-                                        Text(time, style: .time).font(.caption)
-                                    }
-                                }
-                                HStack {
-                                    if let preview = convo.lastMessagePreview {
-                                        Text("#").opacity(0)
-                                        Text(preview)
-                                            .font(.caption)
-                                            .foregroundStyle(.gray)
-                                            .lineLimit(1)
-                                    }
-                                }
-                            }
+                            ChannelConversationRow(convo: convo)
                         }
                         .buttonStyle(.plain)
                     }
@@ -197,92 +161,94 @@ struct DiscussionHeroPage: View {
         .background(.background.secondary.opacity(0.6))
         .clipShape(RoundedRectangle(cornerRadius: 20))
     }
+}
+
+// MARK: - Channel Header Sub-component
+struct ChannelHeader: View {
+    let channel: Channel
+    let activeCount: Int
     
-    struct ConversationRow: View {
-        let convo: Conversation
-        
-        var body: some View {
-            HStack(spacing: 12) {
-                
-                AvatarView(urlString: convo.avatar)
-                
-                VStack(alignment: .leading, spacing: 4) {
-                    
-                    HStack {
-                        Text(convo.title ?? "User")
-                            .bold()
-                        
-                        
-                        Spacer()
-                        
-                        if let time = convo.lastMessageAt {
-                            Text(time, style: .time)
-                                .font(.caption)
-                                .foregroundStyle(.accent)
-                        }
-                    }
-                    
-                    if let preview = convo.lastMessagePreview {
-                        Text(preview)
-                            .font(.caption)
-                            .foregroundStyle(.gray)
-                            .lineLimit(2)
-                            .multilineTextAlignment(.leading)
-                    }
-                }
-                
-            }
-            .padding()
-            .background(.background.secondary.opacity(0.7))
-            .clipShape(RoundedRectangle(cornerRadius: 20))
-        }
-    }
-    
-    struct ChannelHeader: View {
-        let channel: Channel
-        let activeCount: Int
-        
-        var body: some View {
-            HStack {
-                AvatarView(urlString: channel.avatar)
-                
-                VStack(alignment: .leading) {
-                    Text(channel.name)
-                        .font(.headline)
-                    Spacer()
-                    
-                    Text("\(activeCount) active")
-                        .font(.caption)
-                        .foregroundStyle(.gray)
-                }
-            }
-        }
-    }
-    
-    struct AvatarView: View {
-        let urlString: String?
-        
-        var body: some View {
-            if let urlString, let url = URL(string: urlString) {
-                AsyncImage(url: url) { image in
-                    image.resizable().scaledToFill()
-                        .frame(width: 45, height: 45)
-                        .clipShape(Circle())
-                } placeholder: {
-                    ProgressView()
-                        .frame(width: 45, height: 45)
-                        .clipShape(Circle())
-                }
-            } else {
-                Image(systemName: "person.circle.fill")
-                    .resizable()
-                    .frame(width: 45, height: 45)
-                    .clipShape(Circle())
+    var body: some View {
+        HStack {
+            AvatarView(urlString: channel.avatar)
+            
+            VStack(alignment: .leading) {
+                Text(channel.name)
+                    .font(.headline)
+                Spacer()
+                Text("\(activeCount) active")
+                    .font(.caption)
+                    .foregroundStyle(.gray)
             }
         }
     }
 }
 
+// MARK: - Direct Conversation Row
+struct ConversationRow: View {
+    let convo: Conversation
+    
+    var body: some View {
+        HStack(spacing: 12) {
+            AvatarView(urlString: convo.avatar)
+            
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(convo.title ?? "User")
+                        .bold()
+                    Spacer()
+                    if let time = convo.lastMessageAt {
+                        Text(time, style: .time)
+                            .font(.caption)
+                            .foregroundStyle(.accent)
+                    }
+                }
+                
+                if let preview = convo.lastMessagePreview {
+                    Text(preview)
+                        .font(.caption)
+                        .foregroundStyle(.gray)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                }
+            }
+        }
+        .padding()
+        .background(.background.secondary.opacity(0.7))
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+}
+
+// MARK: - Channel Conversation Row (Nested)
+struct ChannelConversationRow: View {
+    let convo: Conversation
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text("#").foregroundStyle(.accent)
+                Text(convo.title ?? "User").bold()
+                Spacer()
+                if let time = convo.lastMessageAt {
+                    Text(time, style: .time).font(.caption)
+                }
+            }
+            
+            if let preview = convo.lastMessagePreview {
+                HStack {
+                    Text("#").opacity(0) // Alignment spacer
+                    Text(preview)
+                        .font(.caption)
+                        .foregroundStyle(.gray)
+                        .lineLimit(1)
+                }
+            }
+        }
+        .contentShape(Rectangle()) // Ensures the whole row registers taps
+    }
+}
+
+// MARK: - Previews
 #Preview {
     DiscussionHeroPage()
         .environment(DataStore())

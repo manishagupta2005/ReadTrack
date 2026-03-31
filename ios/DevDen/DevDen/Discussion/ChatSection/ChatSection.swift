@@ -1,12 +1,25 @@
-//
-//  ChatDetailView.swift
-//  DevDen
-//
-
 import SwiftUI
 
+// MARK: - Formatters (Shared & Optimized)
+// Creating DateFormatters is expensive. By making them static, they are only created once.
+fileprivate enum Formatters {
+    static let groupDateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateStyle = .medium
+        f.timeStyle = .none
+        return f
+    }()
+    
+    static let bubbleTimeFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.timeStyle = .short
+        f.dateStyle = .none
+        return f
+    }()
+}
+
 // MARK: - Message Group
-private struct MessageGroup: Identifiable {
+struct MessageGroup: Identifiable {
     let id: String
     let messages: [Message]
     var dateLabel: String { id }
@@ -14,11 +27,11 @@ private struct MessageGroup: Identifiable {
 
 // MARK: - Main View
 struct ChatDetailView: View {
-    let conversation: Conversation
-
+    @State var conversation: Conversation
     @Environment(DataStore.self) private var dataStore
+    
     @State private var messageText: String = ""
-    @FocusState private var isInputFocused: Bool
+    @State private var showChannelInfo = false
 
     // MARK: - Derived data
     private var messages: [Message] {
@@ -28,10 +41,6 @@ struct ChatDetailView: View {
 
     private var groupedMessages: [MessageGroup] {
         let calendar = Calendar.current
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .none
-
         var groups: [MessageGroup] = []
         var currentLabel: String? = nil
         var currentMsgs: [Message] = []
@@ -43,7 +52,7 @@ struct ChatDetailView: View {
             } else if calendar.isDateInYesterday(msg.createdAt) {
                 label = "Yesterday"
             } else {
-                label = formatter.string(from: msg.createdAt)
+                label = Formatters.groupDateFormatter.string(from: msg.createdAt)
             }
 
             if currentLabel == label {
@@ -62,6 +71,7 @@ struct ChatDetailView: View {
         return groups
     }
 
+    // MARK: - Body
     var body: some View {
         VStack(spacing: 0) {
             ScrollViewReader { proxy in
@@ -71,8 +81,7 @@ struct ChatDetailView: View {
                             DatePill(label: group.dateLabel)
                                 .padding(.vertical, 12)
                             
-                            // Passing only the necessary data to the sub-struct
-                            MessageListView(messages: group.messages, currentUserId: dataStore.currentUserId)
+                            MessageGroupView(group: group, currentUserId: dataStore.currentUserId)
                         }
                     }
                     .padding(.horizontal, 14)
@@ -92,25 +101,69 @@ struct ChatDetailView: View {
                 }
             }
 
-            ChatInputBar(
-                text: $messageText,
-                isFocused: $isInputFocused,
-                onSend: sendMessage
-            )
+            ChatInputBar(messageText: $messageText) {
+                sendMessage()
+            }
         }
         .toolbar(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                ChatHeaderTitle(title: conversation.title, avatar: conversation.avatar)
-            }
+                    // Centre — avatar + name
+                    ToolbarItem(placement: .principal) {
+                        Button {
+                            // CHANGED: Now we just check if a channelId exists
+                            if conversation.channelId != nil {
+                                showChannelInfo = true
+                            }
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text(conversation.title ?? "Chat")
+                                    .font(.headline)
+                                    .foregroundStyle(.primary)
+                                
+                                // Show the chevron only if it belongs to a channel
+                                if conversation.channelId != nil {
+                                    Image(systemName: "chevron.down")
+                                        .font(.caption)
+                                        .foregroundStyle(.gray)
+                                }
+                            }
+                        }
+                    }
+                    
 
             ToolbarItem(placement: .navigationBarTrailing) {
-                ChatMenu()
-            }
-        }
+                            Menu {
+                                Button("View Profile", systemImage: "person") {}
+                                Button("Mute Notifications", systemImage: "bell.slash") {}
+                                Button("Search", systemImage: "magnifyingglass") {}
+                                Button("Clear Chat", systemImage: "trash") {}
+                                Button("Delete Conversation", systemImage: "xmark.bin", role: .destructive) {}
+                            } label: {
+                                Image(systemName: "ellipsis")
+                                    .foregroundStyle(.primary)
+                            }
+                        }
+                }
+                // MARK: - The Connected Sheet
+                .sheet(isPresented: $showChannelInfo) {
+                    // CHANGED: Safely unwrap the channelId directly
+                    if let channelId = conversation.channelId,
+                       let activeChannel = dataStore.channels.first(where: { $0.id == channelId }) {
+                        
+                        ChannelInfo(channel: activeChannel) { selectedConvo in
+                            self.conversation = selectedConvo
+                        }
+                        .presentationDetents([.large])
+                        
+                    } else {
+                        Text("Error: Channel not found.")
+                    }
+                }
+     
     }
 
+    // MARK: - Send Action
     private func sendMessage() {
         let trimmed = messageText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
@@ -119,15 +172,117 @@ struct ChatDetailView: View {
     }
 }
 
+// MARK: - Extracted Subviews
+
+struct MessageGroupView: View {
+    let group: MessageGroup
+    let currentUserId: UUID
+    
+    var body: some View {
+        ForEach(group.messages) { msg in
+            MessageBubble(
+                message: msg,
+                isMe: msg.senderId == currentUserId
+            )
+            .id(msg.id)
+        }
+    }
+}
+
+struct DatePill: View {
+    let label: String
+    
+    var body: some View {
+        Text(label)
+            .font(.caption.weight(.medium))
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 5)
+            .background(.quaternary)
+            .clipShape(Capsule())
+            .frame(maxWidth: .infinity)
+    }
+}
+
+struct ChatInputBar: View {
+    @Binding var messageText: String
+    @FocusState private var isInputFocused: Bool
+    var onSend: () -> Void
+    
+    var body: some View {
+
+        HStack(spacing: 12) {
+            // Plus Button
+//            Button { } label: {
+//                Image(systemName: "plus")
+//                    .font(.title3.weight(.semibold))
+//                    .frame(width: 44, height: 44)
+//                    .background(.quaternary, in: Circle()) // Replaced glassEffect for standard build
+//            }
+
+            // Text Field Pill
+            HStack(spacing: 8) {
+                TextField("Message", text: $messageText)
+                    .focused($isInputFocused)
+                    .font(.body)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .onSubmit { onSend() }
+                
+                // Mic / Send Button
+                Group {
+                    if messageText.isEmpty {
+                        Button { } label: {
+                            Image(systemName: "mic")
+                                .foregroundStyle(.secondary)
+                                .frame(width: 30, height: 44)
+                        }
+                    } else {
+                        Button { onSend() } label: {
+                            Image(systemName: "arrow.up.circle.fill")
+                                .font(.title2)
+                                .foregroundStyle(.orange)
+                                .frame(width: 30, height: 44)
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 14)
+            .background(Color.secondary.opacity(0.1))
+            .contentShape(Capsule())
+            .onTapGesture {
+                isInputFocused = true
+            }
+            .clipShape(Capsule())
+
+
+            Button {  } label: {
+                Image(systemName: "pencil")
+                    .font(.callout.weight(.semibold))
+                    .frame(width: 44, height: 44)
+                    .background(.quaternary, in: Circle())
+            }
+
+
+            Button {  } label: {
+                Image(systemName: "chevron.left.forwardslash.chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(Color.orange.opacity(0.8), in: Circle())
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+    }
+}
+
+// MARK: - Message Bubble
 struct MessageBubble: View {
     let message: Message
     let isMe: Bool
 
     private var timeString: String {
-        let f = DateFormatter()
-        f.timeStyle = .short
-        f.dateStyle = .none
-        return f.string(from: message.createdAt)
+        Formatters.bubbleTimeFormatter.string(from: message.createdAt)
     }
 
     var body: some View {
@@ -156,132 +311,38 @@ struct MessageBubble: View {
     }
 }
 
-private struct DatePill: View {
-    let label: String
+// MARK: - Preview Wrapper (Shows in Sheet)
+struct ChatDetailPreviewWrapper: View {
+    @State private var isSheetPresented = true
     
     var body: some View {
-        Text(label)
-            .font(.caption.weight(.medium))
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 5)
-            .background(.quaternary)
-            .clipShape(Capsule())
-            .frame(maxWidth: .infinity)
-    }
-}
-
-private struct MessageListView: View {
-    let messages: [Message]
-    let currentUserId: UUID?
-    
-    var body: some View {
-        ForEach(messages) { msg in
-            MessageBubble(
-                message: msg,
-                isMe: msg.senderId == currentUserId
-            )
-            .id(msg.id)
-        }
-    }
-}
-
-private struct ChatInputBar: View {
-    @Binding var text: String
-    @FocusState.Binding var isFocused: Bool
-    let onSend: () -> Void
-    
-    var body: some View {
-        GlassEffectContainer(spacing: 12) {
-            HStack(spacing: 12) {
-                Button { /* Action */ } label: {
-                    Image(systemName: "plus")
-                        .font(.title3.weight(.semibold))
-                        .frame(width: 44, height: 44)
-                }
-                .glassEffect(.regular.interactive(), in: .circle)
-
-                HStack(spacing: 8) {
-                    TextField("Message", text: $text)
-                        .focused($isFocused)
-                        .font(.body)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .onSubmit { onSend() }
-                    
-                    if text.isEmpty {
-                        Button { } label: {
-                            Image(systemName: "mic")
-                                .foregroundStyle(.secondary)
-                                .frame(width: 30, height: 44)
-                        }
-                    } else {
-                        Button { onSend() } label: {
-                            Image(systemName: "arrow.up.circle.fill")
-                                .font(.title2)
-                                .foregroundStyle(.orange)
-                                .frame(width: 30, height: 44)
-                        }
-                    }
-                }
-                .padding(.horizontal, 14)
-                .contentShape(Capsule())
-                .onTapGesture { isFocused = true }
-                .glassEffect(.regular, in: .capsule)
-
-                Button { /* Action */ } label: {
-                    Image(systemName: "pencil")
-                        .font(.callout.weight(.semibold))
-                        .frame(width: 44, height: 44)
-                }
-                .glassEffect(.regular.interactive(), in: .circle)
-
-                Button { /* Action */ } label: {
-                    Image(systemName: "chevron.left.forwardslash.chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
-                }
-                .glassEffect(.regular.tint(.orange).interactive(), in: .circle)
+        VStack {
+            Button("Open Chat Sheet") {
+                isSheetPresented = true
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            .buttonStyle(.borderedProminent)
+        }
+        .sheet(isPresented: $isSheetPresented) {
+            NavigationStack {
+                ChatDetailView(conversation: Conversation(
+                    id: UUID(),
+                    type: .direct,
+                    channelId: nil,
+                    title: "Manisha",
+                    avatar: nil,
+                    createdBy: UUID(),
+                    createdAt: Date(),
+                    lastMessageAt: Date(),
+                    lastMessagePreview: "Hey!",
+                    lastMessageSenderId: UUID()
+                ))
+                .environment(DataStore())
+            }
+            .presentationDetents([.large]) // Optional: controls sheet sizing
         }
     }
 }
 
-private struct ChatHeaderTitle: View {
-    let title: String?
-    let avatar: String?
-    
-    var body: some View {
-        HStack(spacing: 8) {
-            AvatarView(urlString: avatar)
-                .overlay(alignment: .bottomTrailing) {
-                    Circle()
-                        .fill(Color.green)
-                        .frame(width: 9, height: 9)
-                        .offset(x: 1, y: 1)
-                }
-            Text(title ?? "Chat")
-                .font(.headline)
-        }
-    }
-}
-
-private struct ChatMenu: View {
-    var body: some View {
-        Menu {
-            Button("View Profile", systemImage: "person") {}
-            Button("Mute Notifications", systemImage: "bell.slash") {}
-            Button("Search", systemImage: "magnifyingglass") {}
-            Button("Clear Chat", systemImage: "trash") {}
-            Button("Delete Conversation", systemImage: "xmark.bin", role: .destructive) {}
-        } label: {
-            Image(systemName: "ellipsis")
-                .foregroundStyle(.primary)
-        }
-    }
-}
 // MARK: - Preview
 
 #Preview {
@@ -289,6 +350,7 @@ private struct ChatMenu: View {
         ChatDetailView(conversation: Conversation(
             id: UUID(),
             type: .direct,
+            channelId: nil,
             title: "Manisha",
             avatar: nil,
             createdBy: UUID(),
@@ -300,4 +362,3 @@ private struct ChatMenu: View {
         .environment(DataStore())
     }
 }
-

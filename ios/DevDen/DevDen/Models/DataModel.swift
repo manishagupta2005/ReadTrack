@@ -7,12 +7,14 @@
 
 import Foundation
 
+// MARK: - User
 struct AppSession{
     private var currentUserId: UUID
 }
 
 struct User: Codable, Identifiable {
     let id: UUID
+    var name:String
     var username: String
     var email: String
     var passwordHash: String
@@ -35,6 +37,7 @@ struct Channel: Codable, Identifiable {
     var ownerId: UUID
     var createdBy: UUID
     var createdAt: Date
+    var members: [UUID]
 }
 
 
@@ -74,7 +77,6 @@ struct Conversation: Codable, Identifiable, Hashable{
     var lastMessageAt: Date?
     var lastMessagePreview: String?
     var lastMessageSenderId: UUID
-
 }
 
 

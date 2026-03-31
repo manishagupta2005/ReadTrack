@@ -15,9 +15,10 @@ struct BubbleFilter: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(filters, id: \.self) { filter in
-                        FilterChip(title: filter, isSelected: selected == filter, action: {
-                            selected = filter
-                        })
+                        FilterChip(title: filter, isSelected: selected == filter)
+                            .onTapGesture {
+                                selected = filter
+                            }
                     }
                 }
                 .padding(.horizontal)

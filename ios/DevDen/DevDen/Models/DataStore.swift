@@ -74,6 +74,7 @@ class DataStore {
         
         let userKartik = User(
             id: UUID(),
+            name: "Kartik Kaushik",
             username: "kartik_k",
             email: "kartik@devden.app",
             passwordHash: "hashed_pw_1",
@@ -86,6 +87,7 @@ class DataStore {
         
         let userPriyanshu = User(
             id: UUID(),
+            name: "Priyanshu Rathore",
             username: "priyanshu_dev",
             email: "priyanshu@devden.app",
             passwordHash: "hashed_pw_2",
@@ -98,6 +100,7 @@ class DataStore {
         
         let userManisha = User(
             id: UUID(),
+            name: "Manisha",
             username: "manisha_codes",
             email: "manisha@devden.app",
             passwordHash: "hashed_pw_3",
@@ -110,6 +113,7 @@ class DataStore {
         
         let userDevansh = User(
             id: UUID(),
+            name: "Devansh Pratap Singh",
             username: "devansh_ps",
             email: "devansh@devden.app",
             passwordHash: "hashed_pw_4",
@@ -122,6 +126,7 @@ class DataStore {
         
         let userAisha = User(
             id: UUID(),
+            name : "Aisha Khnna",
             username: "aisha_r",
             email: "aisha@devden.app",
             passwordHash: "hashed_pw_5",
@@ -147,7 +152,8 @@ class DataStore {
             description: "General discussion about anything and everything",
             ownerId: userKartik.id,
             createdBy: userKartik.id,
-            createdAt: calendar.date(byAdding: .month, value: -6, to: now)!
+            createdAt: calendar.date(byAdding: .month, value: -6, to: now)!,
+            members: [userKartik.id, userPriyanshu.id, userManisha.id, userDevansh.id, userAisha.id]
         )
         
         let channelSwiftUI = Channel(
@@ -157,7 +163,8 @@ class DataStore {
             description: "Get help with SwiftUI questions and share tips",
             ownerId: userKartik.id,
             createdBy: userKartik.id,
-            createdAt: calendar.date(byAdding: .month, value: -5, to: now)!
+            createdAt: calendar.date(byAdding: .month, value: -5, to: now)!,
+            members: [userKartik.id, userManisha.id, userAisha.id]
         )
         
         let channelDSA = Channel(
@@ -167,7 +174,8 @@ class DataStore {
             description: "Daily DSA problems, solutions & discussions",
             ownerId: userManisha.id,
             createdBy: userManisha.id,
-            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!
+            createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
+            members: [userManisha.id, userAisha.id, userDevansh.id]
         )
         
         let channelProjects = Channel(
@@ -177,7 +185,8 @@ class DataStore {
             description: "Show off your projects and get feedback",
             ownerId: userPriyanshu.id,
             createdBy: userPriyanshu.id,
-            createdAt: calendar.date(byAdding: .month, value: -3, to: now)!
+            createdAt: calendar.date(byAdding: .month, value: -3, to: now)!,
+            members: [userPriyanshu.id, userKartik.id, userDevansh.id]
         )
         
         self.channels = [channelGeneral, channelSwiftUI, channelDSA, channelProjects]
@@ -221,6 +230,7 @@ class DataStore {
             title: "DSA Placements",
             createdBy: userKartik.id,
             createdAt: channelGeneral.createdAt,
+
             lastMessageAt: calendar.date(byAdding: .minute, value: -20, to: now),
             lastMessagePreview: "This is the last message",
             lastMessageSenderId: userAisha.id
@@ -234,6 +244,7 @@ class DataStore {
             createdBy: userKartik.id,
             createdAt: channelGeneral.createdAt,
             lastMessageAt: calendar.date(byAdding: .minute, value: -12, to: now),
+
             lastMessagePreview: "This is the last message",
             lastMessageSenderId: userAisha.id
             
@@ -271,6 +282,7 @@ class DataStore {
             avatar: userPriyanshu.avatarURL,
             createdBy: userKartik.id,
             createdAt: calendar.date(byAdding: .month, value: -4, to: now)!,
+
             lastMessageAt: calendar.date(byAdding: .minute, value: -3, to: now),
             lastMessagePreview: "You know there’s a way we can use segment tree to solve LC01-2sum",
             lastMessageSenderId: userKartik.id
@@ -329,6 +341,7 @@ class DataStore {
             title: "DevDen Core Team",
             createdBy: userKartik.id,
             createdAt: calendar.date(byAdding: .month, value: -2, to: now)!,
+
             lastMessageAt: calendar.date(byAdding: .hour, value: -4, to: now),
             lastMessageSenderId: userAisha.id
 
@@ -964,7 +977,7 @@ class DataStore {
         // MARK: Mock Comment Likes
         // ──────────────────────────────────
         
-        // Since Comment is commented out in DataModel, we use placeholder UUIDs  
+        // Since Comment is commented out in DataModel, we use placeholder UUIDs
         let placeholderComment1 = UUID()
         let placeholderComment2 = UUID()
         
@@ -1121,7 +1134,7 @@ class DataStore {
     func messages(for conversationId: UUID) -> [Message] {
         messages
             .filter { $0.conversationId == conversationId }
-            .sorted { $0.createdAt < $1.createdAt }
+            .sorted { $0.createdAt < $1.createdAt}
     }
     
     /// Get all members of a channel
@@ -1167,6 +1180,7 @@ class DataStore {
         friendRequests.filter { $0.receiverId == userId }
     }
     
+    /// Conversations grouped by channel id
     var conversationsByChannel: [UUID: [Conversation]] {
         Dictionary(grouping: self.conversations.compactMap { convo in
             convo.channelId != nil ? convo : nil
@@ -1212,3 +1226,4 @@ class DataStore {
         }
     }
 }
+
