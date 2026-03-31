@@ -62,10 +62,6 @@ struct CodeBlockView: View {
                 }
                 .foregroundStyle(.secondary)
             }
-            .glassEffect(
-                .clear.interactive(),
-                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
-            )
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
 
@@ -109,6 +105,7 @@ struct CodeBlockView: View {
                 }
             }
         }
+        .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 12))
         .onTapGesture {
             onFocus()
             isEditing = true
