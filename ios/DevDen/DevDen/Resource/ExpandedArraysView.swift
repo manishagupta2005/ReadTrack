@@ -29,8 +29,8 @@ struct ExpandedArraysView: View {
                 Image(systemName: "square.grid.3x2.fill")
                     .font(.title2)
                     .foregroundStyle(.accent)
-                Image(systemName: "square.grid.3x2")
-                    .foregroundColor(.orange)
+//                Image(systemName: "square.grid.3x2")
+//                    .foregroundColor(.orange)
             }
             
             Text("Master dynamic arrays, memory layout and static array techniques.")
@@ -40,13 +40,14 @@ struct ExpandedArraysView: View {
             
             
             Button {
-                print("Resume tapped")
+                
             } label: {
                 HStack(spacing: 10) {
-                    Image(systemName: "play.fill")
-                    Text("Resume Learning")
-                        .font(.headline.bold())
+                    //Image(systemName: "play.fill")
+                    Text("Mark as Complete")
+                        
                 }
+                .font(.headline.bold())
                 .frame(maxWidth: .infinity)
                 .frame(height: 52)
                 .background(
@@ -84,7 +85,7 @@ struct ExpandedArraysView: View {
             NavigationLink(destination: ExploreResourcesView()) {
                 HStack {
                     Spacer()
-                    Text("Explore More Resources →")
+                    Text("Explore More Resources")
                         .font(.headline)
                         .foregroundStyle(.orange)
                     Spacer()
@@ -108,7 +109,8 @@ struct ExpandedArraysView: View {
         ScrollView {
             ExpandedArraysView()
                 .padding()
+                .environment(DataStore())
         }
-        .environment(DataStore())
+       
     }
 }

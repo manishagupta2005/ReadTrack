@@ -150,7 +150,7 @@ struct ShapeContent {
     var label: String?                      // optional text inside shape
 }
 
-enum ShapeType {
+enum ShapeType: CaseIterable {
     case rectangle
     case circle
     case triangle

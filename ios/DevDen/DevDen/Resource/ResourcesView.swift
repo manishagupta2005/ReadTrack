@@ -1,3 +1,10 @@
+//
+//  ResourcesView.swift
+//  DevDen
+//
+//  Created by Manisha on 05/03/26.
+//
+
 import SwiftUI
 
 struct ResourcesView: View {
@@ -6,107 +13,113 @@ struct ResourcesView: View {
     
     var body: some View {
         
-        ScrollView {
+        NavigationStack {
             
-            VStack(spacing: 25) {   // ✅ CENTERED
+            
+            ScrollView() {
                 
-                // MARK: Search
-                
-                HStack {
-                    
-                    Image(systemName: "magnifyingglass")
-                        .foregroundStyle(.secondary)
-                    
-                    TextField("Search Topics", text: .constant(""))
-                        .font(.system(size: 16))
-                    
-                    Spacer()
-                    
-                    Image(systemName: "mic.fill")
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.horizontal, 20)
-                .frame(height: 55)
-                .glassEffect(
-                    .clear.interactive(true),
-                    in: RoundedRectangle(cornerRadius: 26)
-                )
-                
-                
-                // MARK: Topics
-                
-                VStack(spacing: 12) {
-                    
-                    TopicCard(
-                        title: "Basics",
-                        icon: "bolt.fill",
-                        state: .completed
-                    )
-                    
-                    ConnectorLine()
+                VStack(alignment: .leading, spacing: 24) {
                     
                     
-                    if showArrays {
+                    
+                    //                        Text("Resources")
+                    //                            .font(.system(size: 34, weight: .bold))
+                    //                            .foregroundColor(.white)
+                    //                        
+                    HStack {
                         
-                        ExpandedArraysView()
-                            .transition(.opacity.combined(with: .move(edge: .top)))
+                        Image(systemName: "magnifyingglass")
+                            .foregroundColor(.gray)
                         
-                    } else {
+                        TextField("Search Topics", text: .constant(""))
+                        //                                .foregroundColor(.white)
+                        
+                        Spacer()
+                        
+                        Image(systemName: "mic.fill")
+                            .foregroundColor(.gray)
+                    }
+                    .padding(.horizontal, 16)
+                    .frame(height: 52)
+                    .glassEffect(.clear.interactive(true),
+                                 in: RoundedRectangle(cornerRadius: 26))
+                    
+                    VStack(spacing: 0) {
                         
                         TopicCard(
-                            title: "Arrays I",
-                            icon: "square.grid.3x2.fill",
-                            state: .current
+                            title: "Basics",
+                            icon: "bolt.fill",
+                            state: .completed
                         )
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            withAnimation(.spring(
-                                response: 0.4,
-                                dampingFraction: 0.85
-                            )) {
-                                showArrays = true
+                        
+                        ConnectorLine()
+                        
+                        
+                        if showArrays {
+                            
+                            ExpandedArraysView()
+                                .transition(.opacity)
+                            
+                        } else {
+                            
+                            TopicCard(
+                                title: "Arrays I",
+                                icon: "square.grid.3x2",
+                                state: .current
+                            )
+                            .onTapGesture {
+                                
+                                withAnimation(.spring(
+                                    response: 0.4,
+                                    dampingFraction: 0.85
+                                )) {
+                                    showArrays = true
+                                }
                             }
                         }
+                        
+                        ConnectorLine()
+                        
+                        
+                        TopicCard(
+                            title: "Strings I",
+                            icon: "chevron.left.forwardslash.chevron.right",
+                            state: .locked
+                        )
+                        
+                        ConnectorLine()
+                        
+                        TopicCard(
+                            title: "HashMap",
+                            icon: "tablecells",
+                            state: .locked
+                        )
+                        
+                        ConnectorLine()
+                        
+                        TopicCard(
+                            title: "Two Pointers",
+                            icon: "video.fill",
+                            state: .locked
+                        )
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 30)
                     
                     
-                    ConnectorLine()
-                    
-                    TopicCard(
-                        title: "Strings I",
-                        icon: "chevron.left.forwardslash.chevron.right",
-                        state: .locked
-                    )
-                    
-                    ConnectorLine()
-                    
-                    TopicCard(
-                        title: "HashMap",
-                        icon: "tablecells.fill",
-                        state: .locked
-                    )
-                    
-                    ConnectorLine()
-                    
-                    TopicCard(
-                        title: "Two Pointers",
-                        icon: "video.fill",
-                        state: .locked
-                    )
+                    Spacer()
+                        .frame(height: 120)
                 }
+                .padding(.horizontal, 24)
+                .padding(.top, 10)
+                //                }
+                
             }
-            .padding(.horizontal, 20)   // ✅ FIXED CENTER
-            .padding(.top, 10)
+            .navigationTitle("Learn")
         }
-        .navigationTitle("Resources")
-        .navigationBarTitleDisplayMode(.large)
     }
 }
 
-
 #Preview {
-    NavigationStack {
-        ResourcesView()
-            .environment(DataStore())
-    }
+    ResourcesView()
 }

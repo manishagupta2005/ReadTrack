@@ -144,7 +144,7 @@ struct GlassSearchBar: View {
             
         }
         .padding()
-        .glassEffect(.clear.interactive(), in: RoundedRectangle(cornerRadius: 34))
+        .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 34))
         
 //        .onChange(of: dictation.transcript) { _, newValue in
 //            if !newValue.isEmpty { text = newValue }

@@ -11,26 +11,21 @@ struct CanvasHomeView: View {
     @State private var isInCanvas: Bool = false
     @State private var searchText: String = ""
     var body: some View {
-        ScrollView(.vertical) {
-            GlassSearchBar(text: $searchText)
-                .padding(.horizontal)
-        }
-        .navigationTitle("Canvas")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink {
-                    CanvasView()
-                        .onAppear { isInCanvas = true }
-                        .onDisappear { isInCanvas = false }
-                } label: {
-                    Image(systemName: "square.and.pencil")
-                }
+        NavigationStack{
+            ScrollView(.vertical) {
+                GlassSearchBar(text: $searchText)
+                    .padding(.horizontal)
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    
-                } label: {
-                    Image(systemName: "ellipsis")
+            .navigationTitle("Canvas")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        StructuredCanvasView()
+                            .onAppear { isInCanvas = true }
+                            .onDisappear { isInCanvas = false }
+                    } label: {
+                        Image(systemName: "square.and.pencil")
+                    }
                 }
             }
         }

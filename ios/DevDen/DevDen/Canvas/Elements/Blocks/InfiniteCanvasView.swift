@@ -79,7 +79,13 @@ final class InfiniteCanvasUIView: UIView {
     }
 
     func setEditingMode(_ editing: Bool) {
-        gestureRecognizers?.forEach { $0.isEnabled = !editing }
+        gestureRecognizers?.forEach { g in
+            if g is UITapGestureRecognizer {
+                g.isEnabled = true
+            } else {
+                g.isEnabled = !editing
+            }
+        }
     }
 
     func updateTransform(offset: CGSize, scale: CGFloat) {
