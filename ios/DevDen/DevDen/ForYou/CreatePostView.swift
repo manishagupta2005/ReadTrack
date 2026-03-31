@@ -21,22 +21,37 @@ struct CreatePostView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 
-                Picker("Select Community", selection: $selectedCommunityId) {
+                Menu {
+                    Button {
+                        selectedCommunityId = nil
+                    } label: {
+                        Label("Select a Community", systemImage: "network")
+                    }
+
+                    Divider()
+
                     ForEach(dataStore.communities) { community in
-                        Label {
-                            Text(community.name)
-                        } icon: {
-                            Image(systemName: "network")  // add this community.iconURL ??
-                         }
-                        .tag(Optional(community.id))
+                        Button {
+                            selectedCommunityId = community.id
+                        } label: {
+                            Label(community.name, systemImage: "network")
+                        }
+                    }
+                } label: {
+                    Label {
+                        Text(selectedCommunityId == nil
+                             ? "Select a Community"
+                             : dataStore.communities.first(where: { $0.id == selectedCommunityId })?.name ?? "Select a Community"
+                        )
+                        .font(.subheadline)
+                    } icon: {
+                        Image(systemName: "network")
                     }
                 }
-                .pickerStyle(.menu)
-                .tint(.primary)
                 .buttonStyle(.glass)
                 .padding(.horizontal)
                 .padding(.top, 10)
-                
+                   
                 TextField("", text: $title, prompt: Text("Title"))
                     .font(.largeTitle.bold())
                     .padding(.horizontal)
@@ -51,7 +66,6 @@ struct CreatePostView: View {
                 .buttonStyle(.glass)
                 .padding(.horizontal)
                 
-                // MARK: - Body
                 ZStack(alignment: .topLeading) {
                     if bodyText.isEmpty {
                         Text("Start writing here")
@@ -67,9 +81,7 @@ struct CreatePostView: View {
                 .padding(.horizontal)
             }
         }
-
         .toolbar {
-            
             ToolbarItem(placement: .topBarLeading) {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark")
@@ -77,7 +89,9 @@ struct CreatePostView: View {
             }
             
             ToolbarItem(placement: .topBarTrailing) {
-                Button { } label: {
+                Button {
+                    
+                } label: {
                     Text("Post")
                 }
                 .buttonStyle(.glassProminent)
@@ -107,10 +121,10 @@ struct CreatePostView: View {
                 }
             }
         }
-        .onAppear {
-            if selectedCommunityId == nil {
-                selectedCommunityId = dataStore.communities.first?.id
-            }
-        }
     }
+}
+
+#Preview {
+    CreatePostView()
+        .environment(DataStore())
 }

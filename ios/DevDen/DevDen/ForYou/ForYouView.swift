@@ -5,49 +5,30 @@
 //  Created by Admin on 11/02/26.
 //
 
-
 import SwiftUI
 
-struct CommunityFeedView: View {
+struct ForYouPostView: View {
     @Environment(DataStore.self) private var dataStore
-    @State private var showCreatePost: Bool = false
-    
+    @State private var showCreatePost = false
+    @State private var selectedPost: PostModel? = nil
+
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    
-                    Text("Trending")
-                        .font(.headline)
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal)
-                        .padding(.top, 10)
-                    
-                    // Trending List
-                    LazyVStack(spacing: 16) {
-                        ForEach(dataStore.trendingPosts) { post in
-                            NavigationLink(destination: PostDetailView(post: post)) {
-                                if post.mediaURL != nil {
-                                    ImagePostCardView(post: post)
-                                } else {
-                                    TextPostCardView(post: post)
-                                }
-                            }
-                            .buttonStyle(.plain)
-                        }
+                LazyVStack(spacing: 20) {
+                    ForEach(dataStore.posts.prefix(3)) { post in
+                        PostCardView(post: post, onTap: {
+                            selectedPost = post
+                        })
                     }
-                    .padding(.horizontal)
-                    
-                    
-                    // Recommendations Horizontal Scroll
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 12) {
                         Text("Recommendations")
                             .font(.headline)
                             .foregroundStyle(.secondary)
+                            .padding(.horizontal)
 
-                        
                         ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 15) {
+                            HStack(spacing: 12) {
                                 ForEach(dataStore.recommendations) { rec in
                                     RecommendationCardView(rec: rec)
                                 }
@@ -56,55 +37,47 @@ struct CommunityFeedView: View {
                             .padding(.horizontal)
                         }
                     }
-                    Spacer()
-                    
-                    // Other Posts (Not Trending)
-                    LazyVStack(spacing: 16) {
-                        ForEach(dataStore.posts.filter { !$0.isTrending }) { post in
-                            NavigationLink(destination: PostDetailView(post: post)) {
-                                if post.mediaURL != nil {
-                                    ImagePostCardView(post: post)
-                                } else {
-                                    TextPostCardView(post: post)
-                                }
-                            }
-                            .buttonStyle(.plain)
-                        }
+
+                    ForEach(dataStore.posts.dropFirst(3)) { post in
+                        PostCardView(post: post, onTap: { selectedPost = post })
                     }
                 }
+                .padding(.horizontal)
             }
             .navigationTitle("For You")
-//            .navigationSubtitle("Trending")
-
+            .navigationDestination(item: $selectedPost) { post in
+                PostDetailView(post: post)
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    HStack(spacing: 16) {
-                        Button {
-                            showCreatePost = true
-                        } label: {
-                            Image(systemName: "plus")
-                                .foregroundStyle(.orange)
-                                .font(.title2)
-                        }
+                    Button {
+                        showCreatePost = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showCreatePost = true
+                    } label: {
                         Image("Image")
                             .resizable()
                             .scaledToFill()
                             .frame(width: 32, height: 32)
-                            .clipShape(Circle())
+                            .clipShape(.circle)
                             .overlay(Circle().stroke(Color.primary.opacity(0.1), lineWidth: 1))
                     }
                 }
             }
             .sheet(isPresented: $showCreatePost) {
-                NavigationStack{
+                NavigationStack {
                     CreatePostView()
                 }
             }
         }
     }
 }
-
 #Preview {
-    CommunityFeedView()
+    ForYouPostView()
         .environment(DataStore())
 }

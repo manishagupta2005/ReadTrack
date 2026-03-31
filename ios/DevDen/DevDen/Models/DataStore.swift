@@ -552,9 +552,10 @@ class DataStore {
             id: UUID(),
             authorId: userPriyanshu.id,
             communityId: communityiOS.id,
-            title: "WWDC 2026 Predictions Thread 🍎",
+            title: "WWDC 2026 Predictions Thread ",
             description: "What are your predictions for WWDC this year? I'm betting on major SwiftUI improvements and possibly a new framework for spatial computing.",
-            mediaURL: nil,
+//            mediaURL: nil,
+            mediaURL: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwnibB__pD_ZcOKwi4FIBKCvqvulFZGAhz1w&s",
             upvotes: 342,
             commentsCount: 89,
             shares: 56,
@@ -569,8 +570,8 @@ class DataStore {
             authorId: userManisha.id,
             communityId: communityCP.id,
             title: "Solved 500 LeetCode Problems — Here's What I Learned",
-            description: "After grinding for 6 months, here are the patterns that helped me the most. Thread 🧵",
-            mediaURL: nil,
+            description: "After grinding for 6 months, here are the patterns that helped me the most. Thread ",
+            mediaURL: "https://assets.leetcode.com/users/images/f9d85da8-764d-4cdc-a815-4644e049f5a9_1702026454.0211341.png",
             upvotes: 1250,
             commentsCount: 173,
             shares: 420,
@@ -584,9 +585,9 @@ class DataStore {
             id: UUID(),
             authorId: userKartik.id,
             communityId: communityiOS.id,
-            title: "Building a Canvas Editor in SwiftUI — DevDen BTS",
-            description: "A behind-the-scenes look at how we built the code snippet editor with live syntax highlighting. Check out the full breakdown.",
-            mediaURL: "https://example.com/canvas-demo.mp4",
+            title: "Redesigning the DevDen Profile Page 🎨",
+            description: "Just wrapped up the new profile page using SwiftUI 6 and the new Observation framework. What do you guys think of the Apple Fitness-style performance cards?",
+            mediaURL: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1000&auto=format&fit=crop",
             upvotes: 567,
             commentsCount: 42,
             shares: 98,
@@ -602,7 +603,7 @@ class DataStore {
             communityId: communityMLAI.id,
             title: "Transformer from Scratch in Swift?",
             description: "Has anyone tried implementing a basic transformer architecture using Accelerate or Metal? Looking for collaborators.",
-            mediaURL: nil,
+            mediaURL: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop",
             upvotes: 89,
             commentsCount: 31,
             shares: 12,
@@ -618,7 +619,7 @@ class DataStore {
             communityId: communityiOS.id,
             title: "Clean Architecture for SwiftUI Apps",
             description: "How I structure my SwiftUI projects with clear separation between data, domain, and presentation layers.",
-            mediaURL: nil,
+            mediaURL: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1000&auto=format&fit=crop",
             upvotes: 234,
             commentsCount: 55,
             shares: 78,
@@ -859,15 +860,104 @@ class DataStore {
 
         let c40 = Comment(id: UUID(), postId: resource5.id, authorId: userDevansh.id, parentCommentId: nil, content: "Solid roadmap", likes: 27, createdAt: now, updatedAt: nil)
 
+        // ──────────────────────────────────
+        // MARK: Mock Post Comments
+        // ──────────────────────────────────
 
-        // FINAL ARRAY
+        // ---------- POST 1: WWDC 2026 Predictions ----------
+
+        let pc1 = Comment(id: UUID(), postId: post1.id, authorId: userKartik.id, parentCommentId: nil, content: "Spatial computing framework is almost guaranteed at this point. Vision Pro needs more dev tools.", likes: 67, createdAt: calendar.date(byAdding: .hour, value: -7, to: now)!, updatedAt: nil)
+
+        let pc2 = Comment(id: UUID(), postId: post1.id, authorId: userAisha.id, parentCommentId: pc1.id, content: "Agreed. RealityKit 3 or something built on top of SwiftUI would make sense.", likes: 34, createdAt: calendar.date(byAdding: .hour, value: -6, to: now)!, updatedAt: nil)
+
+        let pc3 = Comment(id: UUID(), postId: post1.id, authorId: userDevansh.id, parentCommentId: nil, content: "I'm predicting a complete SwiftData overhaul. The current API has too many rough edges.", likes: 52, createdAt: calendar.date(byAdding: .hour, value: -6, to: now)!, updatedAt: nil)
+
+        let pc4 = Comment(id: UUID(), postId: post1.id, authorId: userPriyanshu.id, parentCommentId: pc3.id, content: "100%. SwiftData migrations are painful right now.", likes: 29, createdAt: calendar.date(byAdding: .hour, value: -5, to: now)!, updatedAt: nil)
+
+        let pc5 = Comment(id: UUID(), postId: post1.id, authorId: userManisha.id, parentCommentId: nil, content: "Hoping for better multiplatform support. Mac Catalyst still feels like an afterthought.", likes: 41, createdAt: calendar.date(byAdding: .hour, value: -5, to: now)!, updatedAt: nil)
+
+        let pc6 = Comment(id: UUID(), postId: post1.id, authorId: userKartik.id, parentCommentId: pc5.id, content: "SwiftUI on Mac has come a long way but yeah still not there yet.", likes: 18, createdAt: calendar.date(byAdding: .hour, value: -4, to: now)!, updatedAt: nil)
+
+        let pc7 = Comment(id: UUID(), postId: post1.id, authorId: userAisha.id, parentCommentId: nil, content: "My hot take — on-device AI APIs built into the OS. Apple Intelligence 2.0.", likes: 88, createdAt: calendar.date(byAdding: .hour, value: -3, to: now)!, updatedAt: nil)
+
+        let pc8 = Comment(id: UUID(), postId: post1.id, authorId: userDevansh.id, parentCommentId: pc7.id, content: "That would be huge for privacy-focused ML apps.", likes: 45, createdAt: calendar.date(byAdding: .hour, value: -2, to: now)!, updatedAt: nil)
+
+
+        // ---------- POST 2: 500 LeetCode Problems ----------
+
+        let pc9 = Comment(id: UUID(), postId: post2.id, authorId: userKartik.id, parentCommentId: nil, content: "The sliding window pattern alone unlocked like 40 problems for me. Game changer.", likes: 120, createdAt: calendar.date(byAdding: .hour, value: -11, to: now)!, updatedAt: nil)
+
+        let pc10 = Comment(id: UUID(), postId: post2.id, authorId: userAisha.id, parentCommentId: pc9.id, content: "Same. Once you see it you can't unsee it in every array problem.", likes: 74, createdAt: calendar.date(byAdding: .hour, value: -10, to: now)!, updatedAt: nil)
+
+        let pc11 = Comment(id: UUID(), postId: post2.id, authorId: userDevansh.id, parentCommentId: nil, content: "Did you track your solve rate over time? Curious how the first 100 compare to the last 100.", likes: 55, createdAt: calendar.date(byAdding: .hour, value: -10, to: now)!, updatedAt: nil)
+
+        let pc12 = Comment(id: UUID(), postId: post2.id, authorId: userManisha.id, parentCommentId: pc11.id, content: "First 100 took me 3 months. Last 100 took 3 weeks. Pattern recognition really does compound.", likes: 98, createdAt: calendar.date(byAdding: .hour, value: -9, to: now)!, updatedAt: nil)
+
+        let pc13 = Comment(id: UUID(), postId: post2.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "Which topics gave you the most trouble? Trees and graphs wrecked me for a while.", likes: 63, createdAt: calendar.date(byAdding: .hour, value: -8, to: now)!, updatedAt: nil)
+
+        let pc14 = Comment(id: UUID(), postId: post2.id, authorId: userManisha.id, parentCommentId: pc13.id, content: "DP honestly. Trees clicked after a week but DP still surprises me sometimes.", likes: 47, createdAt: calendar.date(byAdding: .hour, value: -7, to: now)!, updatedAt: nil)
+
+        let pc15 = Comment(id: UUID(), postId: post2.id, authorId: userKartik.id, parentCommentId: nil, content: "This is exactly the motivation I needed today. Just hit 200 and was feeling stuck.", likes: 82, createdAt: calendar.date(byAdding: .hour, value: -6, to: now)!, updatedAt: nil)
+
+
+        // ---------- POST 3: Canvas Editor in SwiftUI ----------
+
+        let pc16 = Comment(id: UUID(), postId: post3.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "The syntax highlighting looks incredible. Are you parsing the tokens manually or using a library?", likes: 71, createdAt: calendar.date(byAdding: .hour, value: -22, to: now)!, updatedAt: nil)
+
+        let pc17 = Comment(id: UUID(), postId: post3.id, authorId: userKartik.id, parentCommentId: pc16.id, content: "Built a lightweight tokenizer ourselves. Libraries had too much overhead for real-time rendering.", likes: 58, createdAt: calendar.date(byAdding: .hour, value: -21, to: now)!, updatedAt: nil)
+
+        let pc18 = Comment(id: UUID(), postId: post3.id, authorId: userManisha.id, parentCommentId: nil, content: "This is BTS content I actually want to see. More of this please!", likes: 93, createdAt: calendar.date(byAdding: .hour, value: -20, to: now)!, updatedAt: nil)
+
+        let pc19 = Comment(id: UUID(), postId: post3.id, authorId: userAisha.id, parentCommentId: nil, content: "How are you handling performance with large code files? Canvas with lots of text nodes?", likes: 44, createdAt: calendar.date(byAdding: .hour, value: -19, to: now)!, updatedAt: nil)
+
+        let pc20 = Comment(id: UUID(), postId: post3.id, authorId: userKartik.id, parentCommentId: pc19.id, content: "Lazy rendering + only redrawing dirty regions. Still optimizing but it holds up well so far.", likes: 37, createdAt: calendar.date(byAdding: .hour, value: -18, to: now)!, updatedAt: nil)
+
+        let pc21 = Comment(id: UUID(), postId: post3.id, authorId: userDevansh.id, parentCommentId: nil, content: "Will this be open source after launch? Would love to contribute.", likes: 66, createdAt: calendar.date(byAdding: .hour, value: -17, to: now)!, updatedAt: nil)
+
+        let pc22 = Comment(id: UUID(), postId: post3.id, authorId: userKartik.id, parentCommentId: pc21.id, content: "Definitely planning a public repo post-beta. Stay tuned 🚀", likes: 49, createdAt: calendar.date(byAdding: .hour, value: -16, to: now)!, updatedAt: nil)
+
+
+        // ---------- POST 4: Transformer from Scratch in Swift ----------
+
+        let pc23 = Comment(id: UUID(), postId: post4.id, authorId: userKartik.id, parentCommentId: nil, content: "Accelerate is perfect for the matrix ops. BLAS routines are seriously fast on Apple Silicon.", likes: 55, createdAt: calendar.date(byAdding: .day, value: -1, to: now)!, updatedAt: nil)
+
+        let pc24 = Comment(id: UUID(), postId: post4.id, authorId: userAisha.id, parentCommentId: pc23.id, content: "Yes! vDSP for attention score computation is something I've been experimenting with.", likes: 38, createdAt: calendar.date(byAdding: .day, value: -1, to: now)!, updatedAt: nil)
+
+        let pc25 = Comment(id: UUID(), postId: post4.id, authorId: userManisha.id, parentCommentId: nil, content: "I'd love to collaborate on this. Swift ML projects are so rare.", likes: 47, createdAt: calendar.date(byAdding: .day, value: -1, to: now)!, updatedAt: nil)
+
+        let pc26 = Comment(id: UUID(), postId: post4.id, authorId: userDevansh.id, parentCommentId: nil, content: "Have you looked at MLX? Apple's new ML framework could pair well with this.", likes: 60, createdAt: calendar.date(byAdding: .day, value: -1, to: now)!, updatedAt: nil)
+
+        let pc27 = Comment(id: UUID(), postId: post4.id, authorId: userAisha.id, parentCommentId: pc26.id, content: "MLX is Python-first but there's a Swift binding in the works. Worth watching.", likes: 42, createdAt: calendar.date(byAdding: .day, value: -1, to: now)!, updatedAt: nil)
+
+
+        // ---------- POST 5: Clean Architecture for SwiftUI ----------
+
+        let pc28 = Comment(id: UUID(), postId: post5.id, authorId: userKartik.id, parentCommentId: nil, content: "How do you handle navigation in your architecture? That's always where things get messy for me.", likes: 58, createdAt: calendar.date(byAdding: .day, value: -2, to: now)!, updatedAt: nil)
+
+        let pc29 = Comment(id: UUID(), postId: post5.id, authorId: userDevansh.id, parentCommentId: pc28.id, content: "Coordinator pattern with a NavigationPath works really well. Keeps views completely decoupled.", likes: 44, createdAt: calendar.date(byAdding: .day, value: -2, to: now)!, updatedAt: nil)
+
+        let pc30 = Comment(id: UUID(), postId: post5.id, authorId: userManisha.id, parentCommentId: nil, content: "Do you use ViewModels or go full Observable with the domain layer directly?", likes: 36, createdAt: calendar.date(byAdding: .day, value: -2, to: now)!, updatedAt: nil)
+
+        let pc31 = Comment(id: UUID(), postId: post5.id, authorId: userDevansh.id, parentCommentId: pc30.id, content: "Observable domain objects directly in smaller apps. ViewModels for anything with complex state.", likes: 29, createdAt: calendar.date(byAdding: .day, value: -2, to: now)!, updatedAt: nil)
+
+        let pc32 = Comment(id: UUID(), postId: post5.id, authorId: userAisha.id, parentCommentId: nil, content: "This is the post I'm sharing with every junior dev I mentor. Bookmarked.", likes: 77, createdAt: calendar.date(byAdding: .day, value: -2, to: now)!, updatedAt: nil)
+
+        let pc33 = Comment(id: UUID(), postId: post5.id, authorId: userPriyanshu.id, parentCommentId: nil, content: "Would love to see how you structure your folder layout as a follow-up.", likes: 51, createdAt: calendar.date(byAdding: .day, value: -2, to: now)!, updatedAt: nil)
 
         self.comments = [
             c1,c2,c3,c4,c5,c6,c7,c8,
             c9,c10,c11,c12,c13,c14,c15,c16,
             c17,c18,c19,c20,c21,c22,c23,c24,
             c25,c26,c27,c28,c29,c30,c31,c32,
-            c33,c34,c35,c36,c37,c38,c39,c40
+            c33,c34,c35,c36,c37,c38,c39,c40,
+            // Post comments
+            pc1,pc2,pc3,pc4,pc5,
+            pc6,pc7,pc8,pc9,
+            pc10,pc11,pc12,pc13,pc14,
+            pc15,pc16,pc17,
+            pc18,pc19,pc20,pc21,pc22,
+            pc23,pc24,pc25,pc26,pc27,
+            pc28,pc29,pc30,pc31,pc32,pc33
         ]
         
         // ──────────────────────────────────

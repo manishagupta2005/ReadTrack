@@ -146,7 +146,7 @@ struct Friend: Codable, Identifiable {
 
 // MARK: - Post
 
-struct PostModel: Codable, Identifiable {
+struct PostModel: Codable, Identifiable, Hashable{
     let id: UUID
     var authorId: UUID
     var communityId: UUID?

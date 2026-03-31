@@ -7,135 +7,147 @@
 
 import SwiftUI
 
-// Structs disabled as 'Comment' is commented out in DataModel.swift
-/*
-struct CommentNode: Identifiable {
-    let comment: Comment
-    var replies: [CommentNode]
-    var id: UUID { comment.id }
-}
-*/
-
 struct PostDetailView: View {
     let post: PostModel
-    @Environment(\.dismiss) private var dismiss
     @Environment(DataStore.self) private var dataStore
-    
-    @State private var replyingToId: UUID? = nil
+
     @State private var inputText: String = ""
     @FocusState private var isInputFocused: Bool
-    
+    @State private var showReportAlert = false
+
     var user: User? { dataStore.user(for: post.authorId) }
-    
-    /*
-    var commentTree: [CommentNode] { ... }
-    */
-    
+
     var body: some View {
         ZStack(alignment: .bottom) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+
                     HStack {
-//                        if let avatar = user?.avatarURL {
-                            Image(systemName: "photo.fill")
+                        if let avatarURL = user?.avatarURL, let url = URL(string: avatarURL) {
+                            AsyncImage(url: url) { phase in
+                                switch phase {
+                                case .success(let image):
+                                    image.resizable().scaledToFill()
+                                default:
+                                    Image(systemName: "person.circle.fill")
+                                        .resizable()
+                                }
+                            }
+                            .frame(width: 30, height: 30)
+                            .clipShape(Circle())
+                        } else {
+                            Image(systemName: "person.circle.fill")
                                 .resizable()
-                                .scaledToFill()
                                 .frame(width: 30, height: 30)
-                                .clipShape(Circle())
-//                        }
+                        }
+
                         Text(user?.username ?? "Unknown")
                             .font(.headline)
-                            .foregroundStyle(.primary)
+
+                        Text(post.createdAt.timeAgoDisplay)
+                            .font(.subheadline)
+
                         Spacer()
                     }
                     .padding(.horizontal)
-                    
-//                    if let mediaURL = post.mediaURL {
-                        Image("Image 1")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .cornerRadius(15)
-//                    }
-                    
+
+                    if let mediaURL = post.mediaURL, let url = URL(string: mediaURL) {
+                        AsyncImage(url: url) { phase in
+                            switch phase {
+                            case .success(let image):
+                                Color.clear
+                                    .frame(height:220)
+                                    .frame(maxWidth:.infinity)
+                                    .overlay{
+                                        image
+                                            .resizable()
+                                            .scaledToFill()
+                                    }
+                        
+                            case .failure:
+                                Image(systemName: "photo")
+                                    .foregroundStyle(.secondary)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            case .empty:
+                                ProgressView()
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            @unknown default:
+                                EmptyView()
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 220)
+                        .clipShape(RoundedRectangle(cornerRadius: 20))
+                        .padding(.horizontal)
+                    }
+
                     VStack(alignment: .leading, spacing: 8) {
                         Text(post.title)
                             .font(.title2)
                             .fontWeight(.bold)
-                            .foregroundStyle(.primary)
-                        
+
                         Text(post.description)
                             .font(.body)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.horizontal)
-                    
+
                     ActionButtonsRow(post: post)
                         .padding(.horizontal)
-                    
+
                     Divider()
-                    
-                    Text("Comments")
-                        .font(.title3)
-                        .fontWeight(.bold)
-                        .foregroundStyle(.primary)
-                        .padding(.horizontal)
-                    
-                    // Disabled Comment Tree Display
-//                    LazyVStack(alignment: .leading, spacing: 0) {
-//                        ForEach(commentTree) { node in
-//                            CommentTreeView(node: node, replyingToId: $replyingToId, isFocused: $isInputFocused)
-//                        }
-//                    }
-//                    .padding(.horizontal)
-//                    .padding(.bottom, 60)
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Comments")
+                            .font(.title3)
+                            .fontWeight(.bold)
+                            .padding(.horizontal)
+
+                        CommentCard(resourceId: post.id)
+                    }
+                    .padding(.horizontal)
+
+                    Color.clear.frame(height: 80)
                 }
                 .padding(.top)
             }
-            
-            if replyingToId != nil {
-                VStack(spacing: 0) {
-                    Divider()
-                    HStack {
-                        TextField("Add a reply...", text: $inputText)
-                            .padding(10)
-                            .background(.regularMaterial, in: Capsule())
-                            .foregroundStyle(.primary)
-                            .focused($isInputFocused)
-                        
-                        Button {
-                            inputText = ""
-                            replyingToId = nil
-                            isInputFocused = false
-                        } label: {
-                            Text("Post")
-                                .fontWeight(.bold)
-                                .foregroundStyle(inputText.isEmpty ? .gray : .orange)
-                        }
-                        .disabled(inputText.isEmpty)
-                    }
-                    .padding()
-                }
-            }
         }
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button { dismiss() } label: {
+                Menu {
+                    Section {
+                        Button(role: .destructive) {
+                            showReportAlert = true
+                        } label: {
+                            Label("Report", systemImage: "exclamationmark.bubble")
+                        }
+                    }
+                } label: {
                     Image(systemName: "ellipsis")
-                        .fontWeight(.bold)
                 }
             }
         }
-        .onAppear {
-            replyingToId = nil
-            inputText = ""
+        .alert("Report Post", isPresented: $showReportAlert) {
+            Button("Cancel", role: .cancel) {
+                
+            }
+            Button("Report", role: .destructive) {
+                
+            }
+        } message: {
+            Text("Are you sure you want to report this post?")
         }
     }
 }
 
-// Disabled Comment Views
-/*
-struct CommentTreeView: View { ... }
-struct CommentRowView: View { ... }
-*/
+#Preview {
+    let mockStore = DataStore()
+    NavigationStack {
+        PostDetailView(post: mockStore.posts[2])
+            .environment(mockStore)
+    }
+}
+

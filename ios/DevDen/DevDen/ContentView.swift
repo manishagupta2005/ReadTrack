@@ -15,7 +15,7 @@ struct ContentView: View {
             TabView(selection: $selectedTab) {
                 Tab("Discussion", systemImage: "person.2.fill", value: 0) {
                     NavigationStack {
-                        
+                        DiscussionHeroPage()
                     }
                 }
                 .badge(2)
@@ -36,7 +36,7 @@ struct ContentView: View {
 
                 Tab("For You", systemImage: "star.fill", value: 3) {
                     NavigationStack {
-                        CommunityFeedView()
+                        ForYouPostView()
                     }
                 }
             }
