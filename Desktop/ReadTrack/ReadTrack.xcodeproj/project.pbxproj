@@ -6,13 +6,50 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3BD5D4251332BF8B64D838D5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C84CC79C6001211ED93726E /* Foundation.framework */; };
+		51DC4EF080D29ECA5A331F58 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F40E72434D75A9C9DA257EE /* ShareViewController.swift */; };
+		C2A02A4AFA959D6C812BB0FB /* ReadTrackShare.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 0E6FE97D3F4C6EE823B97C1A /* ReadTrackShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		80B2E2343008A9565FE7FFC3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 13A026323008B9340025C826 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E731CF61539E2FBA73DDCFCB;
+			remoteInfo = ReadTrackShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B2BCC3937D770E2588D1ABCE /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C2A02A4AFA959D6C812BB0FB /* ReadTrackShare.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		0E6FE97D3F4C6EE823B97C1A /* ReadTrackShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ReadTrackShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		13A0263A3008B9350025C826 /* ReadTrack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReadTrack.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C84CC79C6001211ED93726E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		7F40E72434D75A9C9DA257EE /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		A134302046D186806E28A8B0 /* ReadTrackShare.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = ReadTrackShare.entitlements; sourceTree = "<group>"; };
+		B266E5585F6113470E41AFB9 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		13A0263C3008B9350025C826 /* ReadTrack */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = ReadTrack;
 			sourceTree = "<group>";
 		};
@@ -26,6 +63,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9789BFB8058099CEAC7779EE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BD5D4251332BF8B64D838D5 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -34,6 +79,8 @@
 			children = (
 				13A0263C3008B9350025C826 /* ReadTrack */,
 				13A0263B3008B9350025C826 /* Products */,
+				909CC9538DC3A46564349E65 /* Frameworks */,
+				F5C2D975BDF406E787056CFE /* ReadTrackShare */,
 			);
 			sourceTree = "<group>";
 		};
@@ -41,8 +88,36 @@
 			isa = PBXGroup;
 			children = (
 				13A0263A3008B9350025C826 /* ReadTrack.app */,
+				0E6FE97D3F4C6EE823B97C1A /* ReadTrackShare.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		909CC9538DC3A46564349E65 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A29AB80907111AED17D9781A /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A29AB80907111AED17D9781A /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				6C84CC79C6001211ED93726E /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		F5C2D975BDF406E787056CFE /* ReadTrackShare */ = {
+			isa = PBXGroup;
+			children = (
+				7F40E72434D75A9C9DA257EE /* ShareViewController.swift */,
+				B266E5585F6113470E41AFB9 /* Info.plist */,
+				A134302046D186806E28A8B0 /* ReadTrackShare.entitlements */,
+			);
+			name = ReadTrackShare;
+			path = ReadTrackShare;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -55,20 +130,37 @@
 				13A026363008B9340025C826 /* Sources */,
 				13A026373008B9340025C826 /* Frameworks */,
 				13A026383008B9340025C826 /* Resources */,
+				B2BCC3937D770E2588D1ABCE /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				3856D6D397691EB594E940B7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				13A0263C3008B9350025C826 /* ReadTrack */,
 			);
 			name = ReadTrack;
-			packageProductDependencies = (
-			);
 			productName = ReadTrack;
 			productReference = 13A0263A3008B9350025C826 /* ReadTrack.app */;
 			productType = "com.apple.product-type.application";
+		};
+		E731CF61539E2FBA73DDCFCB /* ReadTrackShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3507A296793E224D612EAE5B /* Build configuration list for PBXNativeTarget "ReadTrackShare" */;
+			buildPhases = (
+				8500F70775E77CBC9CC66902 /* Sources */,
+				9789BFB8058099CEAC7779EE /* Frameworks */,
+				7A2DE904CA8050FBFABF5383 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ReadTrackShare;
+			productName = ReadTrackShare;
+			productReference = 0E6FE97D3F4C6EE823B97C1A /* ReadTrackShare.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -100,12 +192,20 @@
 			projectRoot = "";
 			targets = (
 				13A026393008B9340025C826 /* ReadTrack */,
+				E731CF61539E2FBA73DDCFCB /* ReadTrackShare */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		13A026383008B9340025C826 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A2DE904CA8050FBFABF5383 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +222,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8500F70775E77CBC9CC66902 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51DC4EF080D29ECA5A331F58 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3856D6D397691EB594E940B7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ReadTrackShare;
+			target = E731CF61539E2FBA73DDCFCB /* ReadTrackShare */;
+			targetProxy = 80B2E2343008A9565FE7FFC3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		13A026433008B9360025C826 /* Debug */ = {
@@ -251,6 +368,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ReadTrack/ReadTrack.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ADF32G7YTR;
@@ -283,6 +401,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ReadTrack/ReadTrack.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ADF32G7YTR;
@@ -310,6 +429,53 @@
 			};
 			name = Release;
 		};
+		D484689C2D161FF065AF8172 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ReadTrackShare/ReadTrackShare.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ReadTrackShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../PlugIns",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = in.galgotias.ReadTrack.ReadTrackShare;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_NAME = ReadTrackShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DD8D41DC34B2C14DDB75DEDF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ReadTrackShare/ReadTrackShare.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ReadTrackShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../PlugIns",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = in.galgotias.ReadTrack.ReadTrackShare;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_NAME = ReadTrackShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -327,6 +493,15 @@
 			buildConfigurations = (
 				13A026463008B9360025C826 /* Debug */,
 				13A026473008B9360025C826 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3507A296793E224D612EAE5B /* Build configuration list for PBXNativeTarget "ReadTrackShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DD8D41DC34B2C14DDB75DEDF /* Release */,
+				D484689C2D161FF065AF8172 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

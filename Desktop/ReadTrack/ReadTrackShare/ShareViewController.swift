@@ -2,8 +2,7 @@
 //  ShareViewController.swift
 //  ReadTrackShare
 //
-//  Share Extension – saves a URL from Safari / any app into ReadTrack's
-//  shared App Group container so it appears in the main app's reading list.
+//  Created by Manisha on 16/07/26.
 //
 
 import UIKit
@@ -12,15 +11,11 @@ import LinkPresentation
 
 class ShareViewController: UIViewController {
 
-    // MARK: - Lifecycle
-
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .clear
         handleSharedContent()
     }
-
-    // MARK: - Extract Shared URL
 
     private func handleSharedContent() {
         guard let extensionItem = extensionContext?.inputItems.first as? NSExtensionItem,
@@ -29,7 +24,6 @@ class ShareViewController: UIViewController {
             return
         }
 
-        // Look for a URL first, then fall back to plain text
         if let provider = attachments.first(where: {
             $0.hasItemConformingToTypeIdentifier(UTType.url.identifier)
         }) {
@@ -57,8 +51,6 @@ class ShareViewController: UIViewController {
         }
     }
 
-    // MARK: - Fetch Title, Description & Save
-
     private func saveArticle(url: URL) {
         Task {
             let details = await Self.fetchDetails(for: url)
@@ -70,7 +62,6 @@ class ShareViewController: UIViewController {
         let fileURL = Self.sharedFileURL()
         var articles = Self.loadArticles(from: fileURL)
 
-        // Skip duplicates
         guard !articles.contains(where: { $0.url == url }) else {
             finish()
             return
@@ -95,15 +86,11 @@ class ShareViewController: UIViewController {
         finish()
     }
 
-    // MARK: - Dismiss
-
     private func finish() {
         DispatchQueue.main.async {
             self.extensionContext?.completeRequest(returningItems: nil)
         }
     }
-
-    // MARK: - Shared Storage Helpers
 
     private static let appGroupID = "group.in.galgotias.ReadTrack"
 
@@ -118,8 +105,6 @@ class ShareViewController: UIViewController {
         guard let data = try? Data(contentsOf: url) else { return [] }
         return (try? JSONDecoder().decode([ShareArticle].self, from: data)) ?? []
     }
-
-    // MARK: - HTML Summary Fetcher for Share Extension
 
     private static func fetchDetails(for url: URL) async -> (title: String, description: String) {
         async let lpTitle = fetchTitleViaLPMetadata(for: url)
@@ -138,7 +123,7 @@ class ShareViewController: UIViewController {
         }
 
         let resolvedDesc = descFromHTML?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return (resolvedTitle, resolvedDesc)
+        return (cleanConciseTitle(resolvedTitle), resolvedDesc)
     }
 
     private static func fetchTitleViaLPMetadata(for url: URL) async -> String? {
@@ -226,6 +211,28 @@ class ShareViewController: UIViewController {
         return paragraphs
     }
 
+    private static func cleanConciseTitle(_ raw: String) -> String {
+        var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let separators = [" — ", " – ", " | ", " - ", " : "]
+        for sep in separators {
+            if let range = text.range(of: sep, options: .backwards) {
+                let suffix = text[range.upperBound...]
+                if suffix.count < 40 {
+                    text = String(text[..<range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
+                }
+            }
+        }
+        if text.count > 46 {
+            let truncated = String(text.prefix(44))
+            if let lastSpace = truncated.range(of: " ", options: .backwards) {
+                text = String(truncated[..<lastSpace.lowerBound]) + "..."
+            } else {
+                text = truncated + "..."
+            }
+        }
+        return text.isEmpty ? "Untitled Article" : text
+    }
+
     private static func cleanHTML(_ raw: String) -> String {
         var text = raw.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
         let replacements: [String: String] = [
@@ -242,9 +249,6 @@ class ShareViewController: UIViewController {
     }
 }
 
-// MARK: - Codable Mirror of Article
-
-/// Matches the main app's Article struct exactly so JSON encoding is compatible.
 struct ShareArticle: Codable {
     let id: UUID
     let url: URL
