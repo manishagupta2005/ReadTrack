@@ -306,16 +306,7 @@ struct ArticleCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background {
-            RoundedRectangle(cornerRadius: 14)
-                .fill(colorScheme == .dark ? Color(hex: 0x2A2723).opacity(0.4) : Color.white.opacity(0.65))
-                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14))
-        }
-        .overlay {
-            RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(colorScheme == .dark ? Color.white.opacity(0.15) : Color.white.opacity(0.85), lineWidth: 1)
-        }
-        .shadow(color: colorScheme == .dark ? Color.black.opacity(0.3) : Color(hex: 0x3D2B1F).opacity(0.08), radius: 8, x: 0, y: 4)
+        .appCardStyle(colorScheme: colorScheme, cornerRadius: 14)
         .contentShape(RoundedRectangle(cornerRadius: 14))
     }
 }

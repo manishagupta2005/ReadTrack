@@ -92,3 +92,20 @@ extension Color {
         )
     }
 }
+
+extension View {
+    func appCardStyle(colorScheme: ColorScheme, cornerRadius: CGFloat = 14) -> some View {
+        self
+            .background {
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .fill(colorScheme == .dark ? Color(hex: 0x2A2723).opacity(0.4) : Color.white.opacity(0.65))
+                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius))
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .strokeBorder(colorScheme == .dark ? Color.white.opacity(0.15) : Color.white.opacity(0.85), lineWidth: 1)
+            }
+            .shadow(color: colorScheme == .dark ? Color.black.opacity(0.3) : Color(hex: 0x3D2B1F).opacity(0.08), radius: 8, x: 0, y: 4)
+    }
+}
+

@@ -25,13 +25,13 @@ enum MergeRule: String, CaseIterable, Codable {
     var explanation: String {
         switch self {
         case .equal:
-            "Memory = Disk → use either"
+            "Memory and disk values match."
         case .memoryAhead:
-            "Memory > Disk → trust memory (unflushed session)"
+            "Memory time is higher; trusts unsaved session."
         case .diskAhead:
-            "Disk > Memory → trust disk (crash recovery)"
+            "Disk time is higher; trusts saved recovery data."
         case .clampedNegative:
-            "Negative value → clamp to max(0, max(M, D))"
+            "Negative value detected; clamped to valid time."
         }
     }
 }
